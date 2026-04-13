@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>The ADHD Entrepreneur's Guide to Actually Finishing Stuff | PurpleLalu</title>
+</head>
+<body>
+
+<!-- Hero Section -->
+<div style="background: linear-gradient(135deg, #250537 0%, #401579 100%); color: #ffffff; padding: 3rem 2rem; text-align: center; margin-bottom: 2rem;">
+  <h1 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; margin: 0 0 1rem; line-height: 1.2;">The ADHD Entrepreneur's Guide to Actually Finishing Stuff</h1>
+  <a href="../worksheets/purplelalu-worksheet-bundle.html#tab6" style="display: inline-block; background: #0095b0; color: #ffffff; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 0.95rem; padding: 0.75rem 1.75rem; border-radius: 5px; text-decoration: none; letter-spacing: 0.03em; transition: background 0.2s ease;" onmouseover="this.style.background='#007a92'" onmouseout="this.style.background='#0095b0'">Get the Finish Framework Worksheet →</a>
+</div>
+
+<!-- =============================================
+     PURPLELALU BLOG POST — POST 6
+     "The ADHD Entrepreneur's Guide to Actually Finishing Stuff"
+
+     PASTE THIS INTO A WORDPRESS CUSTOM HTML BLOCK.
+
+     BRAND COLORS USED:
+       Deep purple:   #17142b
+       Mid purple:    #401579
+       Lavender:      #9d8dbd
+       Light lavender:#eae6f5
+       Teal accent:   #0095b0
+
+     TO-DO BEFORE PUBLISHING:
+       1. Replace href="#main-quest-worksheet" with your actual product URL when built
+       2. Confirm /shop and /services match your WooCommerce slugs
+     ============================================= -->
+
+<style>
+  .pl-post {
+    font-family: 'Inter', sans-serif;
+    color: #17142b;
+    max-width: 780px;
+    margin: 0 auto;
+    line-height: 1.75;
+    font-size: 1.05rem;
+  }
+
+  .pl-post h2 {
+    font-family: 'Playfair Display', serif;
+    color: #17142b;
+    font-size: 1.75rem;
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .pl-post h3 {
+    font-family: 'Playfair Display', serif;
+    color: #401579;
+    font-size: 1.3rem;
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .pl-post p { margin-bottom: 1.25rem; }
+  .pl-post a { color: #0095b0; text-decoration: underline; }
+  .pl-post a:hover { color: #401579; }
+
+  .pl-intro-box {
+    background-color: #eae6f5;
+    border-left: 5px solid #401579;
+    border-radius: 6px;
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0 2rem;
+    font-style: italic;
+    color: #250537;
+    font-size: 1.05rem;
+  }
+
+  .pl-section-label {
+    display: inline-block;
+    background-color: #401579;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 3px;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ---- ADHD cycle steps ---- */
+  .pl-cycle {
+    background: #ffffff;
+    border: 1px solid #eae6f5;
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin: 1.25rem 0 2rem;
+    counter-reset: cycle-counter;
+  }
+
+  .pl-cycle ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: cycle-counter;
+  }
+
+  .pl-cycle ol li {
+    counter-increment: cycle-counter;
+    padding: 0.55rem 0 0.55rem 2.75rem;
+    font-size: 0.95rem;
+    color: #250537;
+    position: relative;
+    border-bottom: 1px solid #eae6f5;
+  }
+
+  .pl-cycle ol li:last-child { border-bottom: none; }
+
+  .pl-cycle ol li::before {
+    content: counter(cycle-counter);
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    background: #eae6f5;
+    color: #401579;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* ---- Main quest examples ---- */
+  .pl-examples {
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .pl-examples li {
+    background: #ECF1F1;
+    border-radius: 6px;
+    padding: 0.7rem 1rem;
+    font-size: 0.95rem;
+    color: #17142b;
+  }
+
+  .pl-examples li::before {
+    content: '→ ';
+    color: #0095b0;
+    font-weight: 700;
+  }
+
+  /* ---- Framework timeline ---- */
+  .pl-timeline {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 2rem;
+    position: relative;
+  }
+
+  .pl-timeline::before {
+    content: '';
+    position: absolute;
+    left: 18px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #eae6f5;
+  }
+
+  .pl-timeline li {
+    position: relative;
+    padding: 0 0 1.25rem 50px;
+    margin: 0;
+  }
+
+  .pl-timeline li:last-child { padding-bottom: 0; }
+
+  .pl-timeline .tl-dot {
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 36px;
+    height: 36px;
+    background: #401579;
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    flex-shrink: 0;
+  }
+
+  .pl-timeline .tl-range {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: #17142b;
+    display: block;
+    font-size: 1rem;
+  }
+
+  .pl-timeline .tl-label {
+    font-weight: 600;
+    color: #401579;
+    font-size: 0.95rem;
+  }
+
+  .pl-timeline p {
+    margin: 0.25rem 0 0;
+    color: #250537;
+    font-size: 0.95rem;
+  }
+
+  .pl-timeline ul {
+    margin: 0.4rem 0 0;
+    padding-left: 1.15rem;
+    font-size: 0.93rem;
+    color: #250537;
+  }
+
+  .pl-timeline ul li { margin-bottom: 0.25rem; }
+
+  /* ---- Define done formula ---- */
+  .pl-formula {
+    background: #17142b;
+    color: #eae6f5;
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin: 1.25rem 0 1rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-style: italic;
+  }
+
+  .pl-formula .formula-row {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    padding: 0.3rem 0;
+    border-bottom: 1px solid rgba(157,141,189,0.2);
+  }
+
+  .pl-formula .formula-row:last-child { border-bottom: none; }
+
+  .pl-formula .formula-label {
+    color: #9d8dbd;
+    font-size: 0.78rem;
+    font-style: normal;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    width: 100px;
+    flex-shrink: 0;
+  }
+
+  .pl-formula .formula-val {
+    color: #eae6f5;
+    font-size: 0.95rem;
+  }
+
+  /* ---- Side quest parking lot ---- */
+  .pl-parking {
+    background: #eae6f5;
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin: 1.25rem 0 2rem;
+  }
+
+  .pl-parking p {
+    margin-bottom: 0.75rem;
+    font-size: 0.95rem;
+    color: #250537;
+  }
+
+  .pl-parking ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+  }
+
+  @media (max-width: 480px) { .pl-parking ul { grid-template-columns: 1fr; } }
+
+  .pl-parking ul li {
+    background: #ffffff;
+    border-radius: 5px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.88rem;
+    color: #17142b;
+    border-left: 3px solid #9d8dbd;
+  }
+
+  /* ---- Failure point traps ---- */
+  .pl-trap-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 1.5rem 0 2rem;
+  }
+
+  .pl-trap {
+    background: #fff8f8;
+    border: 1px solid #f0dde0;
+    border-left: 4px solid #c0445a;
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+  }
+
+  .pl-trap .trap-label {
+    font-weight: 700;
+    color: #c0445a;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  .pl-trap .trap-fix {
+    color: #17142b;
+    margin: 0.35rem 0 0;
+    font-size: 0.95rem;
+  }
+
+  .pl-trap .trap-fix strong { color: #401579; }
+
+  /* ---- Quick start checklist ---- */
+  .pl-checklist {
+    background: #eae6f5;
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin: 1.25rem 0 2rem;
+  }
+
+  .pl-checklist ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .pl-checklist ul li {
+    padding: 0.35rem 0;
+    font-size: 0.97rem;
+    color: #250537;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    border-bottom: 1px solid #d8d0ee;
+  }
+
+  .pl-checklist ul li:last-child { border-bottom: none; }
+
+  .pl-checklist ul li::before {
+    content: '✔';
+    color: #401579;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* ---- Tools grid ---- */
+  .pl-tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin: 1.25rem 0 2rem;
+  }
+
+  @media (max-width: 560px) { .pl-tools { grid-template-columns: 1fr; } }
+
+  .pl-tool {
+    background: #ffffff;
+    border: 1px solid #eae6f5;
+    border-radius: 6px;
+    padding: 0.85rem 1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .pl-tool .tool-icon { font-size: 1.3rem; flex-shrink: 0; }
+
+  .pl-tool .tool-text strong {
+    display: block;
+    font-size: 0.9rem;
+    color: #17142b;
+    margin-bottom: 0.15rem;
+  }
+
+  .pl-tool .tool-text span {
+    font-size: 0.82rem;
+    color: #5a5170;
+  }
+
+  /* ---- Emoji list ---- */
+  .pl-emoji-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0 1.25rem;
+  }
+
+  .pl-emoji-list li {
+    padding: 0.25rem 0;
+    font-size: 0.97rem;
+    color: #250537;
+  }
+
+  /* ---- Highlight ---- */
+  .pl-highlight {
+    background: #eae6f5;
+    border-radius: 3px;
+    padding: 1px 5px;
+    color: #401579;
+    font-weight: 600;
+  }
+
+  /* ---- CTA block ---- */
+  .pl-cta {
+    background: linear-gradient(135deg, #250537 0%, #401579 100%);
+    border-radius: 10px;
+    padding: 2rem;
+    margin: 2.5rem 0 1rem;
+    text-align: center;
+    color: #ffffff;
+  }
+
+  .pl-cta h2 {
+    font-family: 'Playfair Display', serif;
+    color: #ffffff !important;
+    font-size: 1.55rem;
+    margin: 0 0 0.75rem;
+  }
+
+  .pl-cta p {
+    color: #eae6f5;
+    font-size: 0.98rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .pl-cta a.pl-btn {
+    display: inline-block;
+    background: #0095b0;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0.75rem 1.75rem;
+    border-radius: 5px;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: background 0.2s ease;
+  }
+
+  .pl-cta a.pl-btn:hover { background: #007a92; color: #ffffff; }
+
+  .pl-cta .pl-cta-note {
+    display: block;
+    margin-top: 0.75rem;
+    font-size: 0.82rem;
+    color: #9d8dbd;
+  }
+
+  .pl-divider {
+    border: none;
+    border-top: 2px solid #eae6f5;
+    margin: 2.5rem 0;
+  }
+</style>
+
+<article class="pl-post">
+
+  <div class="pl-intro-box">
+    Because "almost done" does not, unfortunately, pay invoices
+  </div>
+
+  <p>If you're an ADHD entrepreneur, you probably have a museum of unfinished projects.</p>
+
+  <p>Half-built funnels. Draft products. Business ideas with logos but no revenue. Notion dashboards so elaborate they could run a small country but somehow not your Tuesday.</p>
+
+  <p>This is not because you don't care. Not because you lack ambition. Not because you're secretly lazy while somehow also being exhausted.</p>
+
+  <p>It's because your brain is optimized for <strong>starting fast</strong>, while most business advice assumes you can plod forward like a cheerful spreadsheet with legs.</p>
+
+  <p>Finishing isn't a personality trait. It's a system. And if your system relies on motivation, inspiration, or vibes, it will collapse the moment novelty wears off and real work begins.</p>
+
+  <hr class="pl-divider" />
+
+  <!-- ===== WHY FINISHING IS HARD ===== -->
+  <span class="pl-section-label">The Real Problem</span>
+  <h2>Why Finishing Is So Hard With ADHD</h2>
+
+  <p>Finishing requires a deeply inconvenient combination of skills: sustained attention, delayed reward tolerance, repetition without novelty, decision endurance, and emotional resilience to imperfection. ADHD brains struggle with exactly that cocktail.</p>
+
+  <p>Here's the classic cycle, running on a loop in entrepreneur brains everywhere:</p>
+
+  <div class="pl-cycle">
+    <ol>
+      <li>✨ New idea appears. Dopamine fireworks. Life has meaning again.</li>
+      <li>🚀 Hyperfocus sprint builds the first 30–40% at alarming speed.</li>
+      <li>🧩 Project hits the messy middle — decisions, edits, logistics, repetition.</li>
+      <li>📉 Dopamine drops like a stone. Project now feels heavy and vaguely pointless.</li>
+      <li>🔍 Brain scans the horizon for something new, exciting, and unfinished.</li>
+    </ol>
+  </div>
+
+  <p>This is not moral failure. It's neurochemistry plus lack of structure. The solution isn't <em>"try harder"</em> — that strategy has a long and unimpressive track record. The solution is designing a system that assumes motivation will disappear and still gets you to the finish line anyway.</p>
+
+  <hr class="pl-divider" />
+
+  <!-- ===== MAIN QUEST MODEL ===== -->
+  <span class="pl-section-label">The Model</span>
+  <h2>The Main Quest Model (One Container, Not Chaos)</h2>
+
+  <p>Imagine your business as a video game. Right now, you're accepting every side quest simultaneously while the main storyline sits untouched. No wonder progress feels random and exhausting.</p>
+
+  <p>A <span class="pl-highlight">Main Quest</span> is one outcome you commit to for a defined season — typically 90 days. Not forever. Not your identity. Not a prison sentence. Just your current priority container.</p>
+
+  <ul class="pl-examples">
+    <li>Finish and launch one digital product</li>
+    <li>Sign five clients for one clearly defined service</li>
+    <li>Publish four search-driven blog posts</li>
+    <li>Build one repeatable, documented offer</li>
+  </ul>
+
+  <p>The power of a main quest isn't focus in the abstract — it's <strong>decision filtering.</strong> When a shiny new idea appears (and it will, constantly), you ask one question: <em>Does this help my main quest?</em> If yes, it can stay. If no, it gets parked. Not deleted, not shamed — parked. Your brain relaxes because the idea isn't lost, just delayed.</p>
+
+  <hr class="pl-divider" />
+
+  <!-- ===== FINISH FRAMEWORK ===== -->
+  <span class="pl-section-label">The Framework</span>
+  <h2>The Finish Framework — Five Parts That Actually Work</h2>
+
+  <p>Finishing requires more than "stay consistent." It needs structural supports at each stage where ADHD brains typically fall off. These five parts work together — skip one and the others get harder.</p>
+
+  <ul class="pl-timeline">
+
+    <li>
+      <div class="tl-dot">01</div>
+      <span class="tl-range">Define Done</span>
+      <span class="tl-label">Stop Moving the Finish Line</span>
+      <p>Most unfinished projects aren't abandoned — they're undefined. If "done" isn't clear, your brain will keep expanding scope until the project collapses under its own ambition. Define done with three lines before you build anything else:</p>
+      <div style="margin-top:0.75rem;">
+        <div class="pl-formula">
+          <div class="formula-row">
+            <span class="formula-label">Deliverable</span>
+            <span class="formula-val">What exactly exists at the end?</span>
+          </div>
+          <div class="formula-row">
+            <span class="formula-label">Good Enough</span>
+            <span class="formula-val">What quality level counts as complete?</span>
+          </div>
+          <div class="formula-row">
+            <span class="formula-label">Ship Date</span>
+            <span class="formula-val">When will it be released or handed off?</span>
+          </div>
+        </div>
+      </div>
+      <p style="margin-top:0.5rem; font-size:0.9rem; color:#5a5170;">Notice what's missing from that formula: "perfect," "comprehensive," and "life-changing." Those three words are project poison.</p>
+    </li>
+
+    <li>
+      <div class="tl-dot">02</div>
+      <span class="tl-range">Shrink the Entry Step</span>
+      <span class="tl-label">The Two-Minute Door</span>
+      <p>Starting is the hardest part — especially when returning after a break. ADHD-friendly projects have one tiny entry point. Not "work on project." Something concrete and laughably small that you can do even on a low-energy day.</p>
+      <ul>
+        <li>Open the document and write three bullets</li>
+        <li>Edit one paragraph only</li>
+        <li>Rename the files in the folder</li>
+        <li>Record a two-minute voice note of your thoughts</li>
+      </ul>
+      <p style="margin-top:0.5rem; font-size:0.9rem; color:#5a5170;">The goal isn't productivity. It's re-entry. Once you're inside the project, momentum has a chance to exist.</p>
+    </li>
+
+    <li>
+      <div class="tl-dot">03</div>
+      <span class="tl-range">Build a Proof Loop</span>
+      <span class="tl-label">Visible Progress or Bust</span>
+      <p>Your brain needs evidence that effort equals progress. Invisible progress feels like failure even when you're working hard. Create a visible scoreboard and update it — yes, even for small steps. No proof equals no dopamine equals abandoned project. Options that work:</p>
+      <ul>
+        <li>A checklist with 5–10 milestones you can check off</li>
+        <li>A Kanban board (To Do → Doing → Done)</li>
+        <li>A progress bar or percentage tracker</li>
+        <li>A "days worked" streak counter</li>
+      </ul>
+    </li>
+
+    <li>
+      <div class="tl-dot">04</div>
+      <span class="tl-range">Protect the Project</span>
+      <span class="tl-label">Motivation Is Not Security</span>
+      <p>If your main quest lives in leftover time, it will die in leftover time. Protection means scheduled work blocks, fewer simultaneous builds, reduced decision noise, and explicit scope boundaries. The practical rule that changes everything: <span class="pl-highlight">one active build at a time.</span> You can maintain operations, clients, and life tasks — but only one creation project gets center stage. Everything else waits its turn like civilized citizens.</p>
+    </li>
+
+    <li>
+      <div class="tl-dot">05</div>
+      <span class="tl-range">Close the Loop</span>
+      <span class="tl-label">Ship → Review → Archive</span>
+      <p>Many entrepreneurs quietly avoid finishing because finishing requires exposure. Shipping means people can judge it, it's no longer hypothetical, and you can't keep improving forever. But closure matters — and so does what comes after. Once you ship: review what worked, note what to improve for next time, and archive the project completely. Archiving signals completion to your brain. Without it, finished projects linger as unresolved background stress taking up mental RAM you need for the next thing.</p>
+    </li>
+
+  </ul>
+
+  <hr class="pl-divider" />
+
+  <!-- ===== PARKING LOT ===== -->
+  <span class="pl-section-label">Handle New Ideas</span>
+  <h2>The Side Quest Parking Lot</h2>
+
+  <p>New ideas are not the enemy. Unmanaged ideas are. The parking lot is where ideas go to wait — not to die, not to be judged, just to be captured and held until the current main quest is done.</p>
+
+  <div class="pl-parking">
+    <p>Park anything that arrives during your main quest:</p>
+    <ul>
+      <li>New business ideas</li>
+      <li>Product feature additions</li>
+      <li>Future projects and expansions</li>
+      <li>Process improvements</li>
+      <li>Random 11pm brilliance</li>
+      <li>Improvements to existing things</li>
+    </ul>
+  </div>
+
+  <p>Capture immediately. Evaluate after the main quest ships. Your brain stops panicking about forgetting and lets you return to the work in front of you — which is the entire point.</p>
+
+  <hr class="pl-divider" />
+
+  <!-- ===== TOOLS ===== -->
+  <span class="pl-section-label">What Actually Helps</span>
+  <h2>Tools That Support Finishing (Not Just Impress)</h2>
+
+  <p>Tools are useful when they reduce thinking. They are not useful when they become the project. The best tool is the one you will use when tired, distracted, and mildly grumpy — which is real life capacity most days.</p>
+
+  <div class="pl-tools">
+    <div class="pl-tool">
+      <span class="tool-icon">📊</span>
+      <div class="tool-text">
+        <strong>Project Dashboard</strong>
+        <span>Notion, ClickUp — one place to see your main quest status at a glance</span>
+      </div>
+    </div>
+    <div class="pl-tool">
+      <span class="tool-icon">📅</span>
+      <div class="tool-text">
+        <strong>Calendar Blocks</strong>
+        <span>Scheduled, protected time for the main quest — not leftover time</span>
+      </div>
+    </div>
+    <div class="pl-tool">
+      <span class="tool-icon">🔄</span>
+      <div class="tool-text">
+        <strong>Weekly Review Ritual</strong>
+        <span>15 minutes to check progress, update the proof loop, plan the next session</span>
+      </div>
+    </div>
+    <div class="pl-tool">
+      <span class="tool-icon">📝</span>
+      <div class="tool-text">
+        <strong>Idea Capture System</strong>
+        <span>One frictionless place for side quests — voice notes, one doc, one page</span>
+      </div>
+    </div>
+    <div class="pl-tool">
+      <span class="tool-icon">✅</span>
+      <div class="tool-text">
+        <strong>Progress Tracker</strong>
+        <span>Visual milestones you can check off — proof that work is actually happening</span>
+      </div>
+    </div>
+    <div class="pl-tool">
+      <span class="tool-icon">⏱️</span>
+      <div class="tool-text">
+        <strong>Timer</strong>
+        <span>Pomodoro-style sprints for re-entry and protecting the two-minute door</span>
+      </div>
+    </div>
+  </div>
+
+  <p>High-maintenance systems fail exactly when you need them most — when you're tired, overwhelmed, or behind. Keep the toolkit boring and reliable on purpose.</p>
+
+  <hr class="pl-divider" />
+
+  <!-- ===== FAILURE POINTS ===== -->
+  <span class="pl-section-label">When Things Go Wrong</span>
+  <h2>Common Failure Points (And How to Patch Them)</h2>
+
+  <div class="pl-trap-list">
+
+    <div class="pl-trap">
+      <span class="trap-label">🪤 "I Got Bored"</span>
+      <p class="trap-fix">Boredom isn't a sign the project is wrong — it's a sign novelty ended, which is scheduled and predictable. <strong>Fix: Change the environment or time of day, not the project. New context restores enough novelty to re-enter.</strong></p>
+    </div>
+
+    <div class="pl-trap">
+      <span class="trap-label">🪤 "I Fell Behind"</span>
+      <p class="trap-fix">Missing sessions does not erase progress. The project is still further along than it was before you started. <strong>Fix: Re-enter using the two-minute step. Momentum returns faster than guilt fades — and guilt produces nothing useful.</strong></p>
+    </div>
+
+    <div class="pl-trap">
+      <span class="trap-label">🪤 "I Found a Better Idea"</span>
+      <p class="trap-fix">Of course you did. Your brain specializes in this at specifically inconvenient moments. <strong>Fix: Park it in the Side Quest Lot. Revisit it after the main quest ships. If it's still a great idea then, it will still be a great idea then.</strong></p>
+    </div>
+
+    <div class="pl-trap">
+      <span class="trap-label">🪤 "It Doesn't Feel Important Anymore"</span>
+      <p class="trap-fix">Importance is unreliable. Commitment is not. The project didn't stop mattering — dopamine just wandered off. <strong>Fix: Reconnect to the concrete outcome. Who benefits when this ships? What specifically improves?</strong></p>
+    </div>
+
+  </div>
+
+  <hr class="pl-divider" />
+
+  <!-- ===== CHECKLIST ===== -->
+  <span class="pl-section-label">Quick Start</span>
+  <h2>Your Quick Start Checklist</h2>
+
+  <p>No personality overhaul required. Just these six things:</p>
+
+  <div class="pl-checklist">
+    <ul>
+      <li>Choose one main quest for the next 90 days</li>
+      <li>Define done in three lines (deliverable, good enough, ship date)</li>
+      <li>Create a two-minute re-entry step you can do on a bad day</li>
+      <li>Build a visible progress tracker with 5–10 milestones</li>
+      <li>Schedule protected work time — not leftover time</li>
+      <li>Create a Side Quest Parking Lot and use it immediately</li>
+    </ul>
+  </div>
+
+  <hr class="pl-divider" />
+
+  <!-- ===== WRAP ===== -->
+  <span class="pl-section-label">The Point</span>
+  <h2>You Don't Need to Finish Perfectly. You Need to Finish.</h2>
+
+  <ul class="pl-emoji-list">
+    <li>👉 Pick one project that would meaningfully move your business forward if it were actually done.</li>
+    <li>👉 Define done in three lines before you do anything else.</li>
+    <li>👉 Create the tiny two-minute entry step.</li>
+    <li>👉 Schedule the first protected session before you close this tab.</li>
+  </ul>
+
+  <p>You don't need to finish perfectly. You just need to finish consistently enough that your ideas turn into assets instead of archives — and honestly, seeing something you started actually exist in the real world is one of the few genuinely satisfying experiences available. Might as well collect more of them.</p>
+
+  <div class="pl-cta">
+    <h2>Want a Structured Plan Instead of Vibes?</h2>
+    <p>The Main Quest Worksheet + Focus Funnel walks you through choosing a main quest, mapping the work, and building an execution plan your brain will actually follow. Because finishing isn't about becoming a different person — it's about giving your current brain an environment where completion is easier than abandonment.</p>
+    <!-- ⚠️ REPLACE href="#main-quest-worksheet" WITH YOUR ACTUAL PRODUCT URL WHEN BUILT -->
+    <a href="#main-quest-worksheet" class="pl-btn">Get the Main Quest Worksheet →</a>
+    <span class="pl-cta-note">Need system support? → <a href="/services" style="color:#eae6f5;">PurpleLalu ops services can help you build this</a></span>
+  </div>
+
+</article>
+
+</body>
+</html>
+

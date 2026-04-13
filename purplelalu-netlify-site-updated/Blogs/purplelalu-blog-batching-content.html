@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Batching Content When Your Kids Are Wild and Your Brain's on Fire | PurpleLalu</title>
+</head>
+<body>
+
+<!-- Hero Section -->
+<div style="background: linear-gradient(135deg, #250537 0%, #401579 100%); color: #ffffff; padding: 3rem 2rem; text-align: center; margin-bottom: 2rem;">
+  <h1 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; margin: 0 0 1rem; line-height: 1.2;">Batching Content When Your Kids Are Wild and Your Brain's on Fire</h1>
+  <a href="../worksheets/purplelalu-worksheet-bundle.html#tab5" style="display: inline-block; background: #0095b0; color: #ffffff; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 0.95rem; padding: 0.75rem 1.75rem; border-radius: 5px; text-decoration: none; letter-spacing: 0.03em; transition: background 0.2s ease;" onmouseover="this.style.background='#007a92'" onmouseout="this.style.background='#0095b0'">Get the Content Batching Worksheet →</a>
+</div>
+
+<!-- =============================================
+     PURPLELALU BLOG POST — POST 5
+     "Batching Content When Your Kids Are Wild and Your Brain's on Fire"
+
+     PASTE THIS INTO A WORDPRESS CUSTOM HTML BLOCK.
+
+     BRAND COLORS USED:
+       Deep purple:   #17142b
+       Mid purple:    #401579
+       Lavender:      #9d8dbd
+       Light lavender:#eae6f5
+       Teal accent:   #0095b0
+
+     TO-DO BEFORE PUBLISHING:
+       1. Replace href="#content-pipeline-template" with your actual product URL when built
+       2. Confirm /shop matches your WooCommerce shop slug
+     ============================================= -->
+
+<style>
+  .pl-post {
+    font-family: 'Inter', sans-serif;
+    color: #17142b;
+    max-width: 780px;
+    margin: 0 auto;
+    line-height: 1.75;
+    font-size: 1.05rem;
+  }
+
+  .pl-post h2 {
+    font-family: 'Playfair Display', serif;
+    color: #17142b;
+    font-size: 1.75rem;
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .pl-post h3 {
+    font-family: 'Playfair Display', serif;
+    color: #401579;
+    font-size: 1.3rem;
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .pl-post p { margin-bottom: 1.25rem; }
+
+  .pl-post a { color: #0095b0; text-decoration: underline; }
+  .pl-post a:hover { color: #401579; }
+
+  .pl-intro-box {
+    background-color: #eae6f5;
+    border-left: 5px solid #401579;
+    border-radius: 6px;
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0 2rem;
+    font-style: italic;
+    color: #250537;
+    font-size: 1.05rem;
+  }
+
+  .pl-section-label {
+    display: inline-block;
+    background-color: #401579;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 3px;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ---- Context-switching cost boxes ---- */
+  .pl-cost-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1.5rem 0 2rem;
+  }
+
+  @media (max-width: 560px) { .pl-cost-grid { grid-template-columns: 1fr; } }
+
+  .pl-cost-card {
+    background: #ffffff;
+    border: 1px solid #eae6f5;
+    border-left: 4px solid #9d8dbd;
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+    text-align: center;
+  }
+
+  .pl-cost-card .cost-icon {
+    font-size: 1.6rem;
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+
+  .pl-cost-card strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    color: #17142b;
+    font-size: 0.97rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .pl-cost-card p {
+    margin: 0;
+    font-size: 0.86rem;
+    color: #5a5170;
+  }
+
+  /* ---- Bucket cards ---- */
+  .pl-bucket-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 1.5rem 0 2rem;
+  }
+
+  .pl-bucket {
+    background: #ffffff;
+    border: 1px solid #eae6f5;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .pl-bucket .bucket-header {
+    background: #401579;
+    color: #ffffff;
+    padding: 0.6rem 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .pl-bucket .bucket-num {
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    flex-shrink: 0;
+  }
+
+  .pl-bucket .bucket-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .pl-bucket .bucket-tag {
+    margin-left: auto;
+    background: rgba(255,255,255,0.15);
+    font-size: 0.7rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.08em;
+    padding: 2px 8px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+
+  .pl-bucket .bucket-body {
+    padding: 0.9rem 1.1rem;
+  }
+
+  .pl-bucket .bucket-body p {
+    margin: 0 0 0.5rem;
+    font-size: 0.92rem;
+    color: #250537;
+  }
+
+  .pl-bucket .bucket-rule {
+    background: #eae6f5;
+    border-radius: 4px;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: #401579;
+    display: inline-block;
+  }
+
+  /* ---- Cadence two-col ---- */
+  .pl-cadence {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1.25rem 0 2rem;
+  }
+
+  @media (max-width: 560px) { .pl-cadence { grid-template-columns: 1fr; } }
+
+  .pl-cadence-card {
+    border-radius: 8px;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--border, #d8d0ee);
+  }
+
+  .pl-cadence-card.micro {
+    background: #eae6f5;
+    border-top: 3px solid #401579;
+  }
+
+  .pl-cadence-card.power {
+    background: #ECF1F1;
+    border-top: 3px solid #0095b0;
+  }
+
+  .pl-cadence-card .cadence-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+    display: block;
+    color: #17142b;
+  }
+
+  .pl-cadence-card strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: #17142b;
+    margin-bottom: 0.4rem;
+  }
+
+  .pl-cadence-card ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    font-size: 0.88rem;
+    color: #250537;
+  }
+
+  .pl-cadence-card ul li { margin-bottom: 0.25rem; }
+
+  /* ---- Sprint agenda timeline ---- */
+  .pl-timeline {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 2rem;
+    position: relative;
+  }
+
+  .pl-timeline::before {
+    content: '';
+    position: absolute;
+    left: 18px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #eae6f5;
+  }
+
+  .pl-timeline li {
+    position: relative;
+    padding: 0 0 1.25rem 50px;
+    margin: 0;
+  }
+
+  .pl-timeline li:last-child { padding-bottom: 0; }
+
+  .pl-timeline .tl-dot {
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 36px;
+    height: 36px;
+    background: #401579;
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    flex-shrink: 0;
+  }
+
+  .pl-timeline .tl-range {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: #17142b;
+    display: block;
+    font-size: 1rem;
+  }
+
+  .pl-timeline .tl-label {
+    font-weight: 600;
+    color: #401579;
+    font-size: 0.95rem;
+  }
+
+  .pl-timeline p {
+    margin: 0.25rem 0 0;
+    color: #250537;
+    font-size: 0.95rem;
+  }
+
+  .pl-timeline ul {
+    margin: 0.4rem 0 0;
+    padding-left: 1.15rem;
+    font-size: 0.93rem;
+    color: #250537;
+  }
+
+  .pl-timeline ul li { margin-bottom: 0.25rem; }
+
+  /* ---- Focus protection cards ---- */
+  .pl-filter-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 1.5rem 0 2rem;
+  }
+
+  .pl-filter-card {
+    background: #ffffff;
+    border: 1px solid #eae6f5;
+    border-left: 4px solid #9d8dbd;
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+  }
+
+  .pl-filter-card strong {
+    display: block;
+    color: #17142b;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .pl-filter-card p { margin: 0; color: #250537; font-size: 0.97rem; }
+
+  /* ---- Trap callouts ---- */
+  .pl-trap-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 1.5rem 0 2rem;
+  }
+
+  .pl-trap {
+    background: #fff8f8;
+    border: 1px solid #f0dde0;
+    border-left: 4px solid #c0445a;
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+  }
+
+  .pl-trap .trap-label {
+    font-weight: 700;
+    color: #c0445a;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  .pl-trap .trap-fix {
+    color: #17142b;
+    margin: 0.35rem 0 0;
+    font-size: 0.95rem;
+  }
+
+  .pl-trap .trap-fix strong { color: #401579; }
+
+  /* ---- Reset protocol ---- */
+  .pl-reset {
+    background: #ECF1F1;
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin: 1.25rem 0 2rem;
+  }
+
+  .pl-reset ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: reset-counter;
+  }
+
+  .pl-reset ol li {
+    counter-increment: reset-counter;
+    padding: 0.5rem 0 0.5rem 2.5rem;
+    font-size: 0.97rem;
+    color: #250537;
+    position: relative;
+    border-bottom: 1px solid #d8d0ee;
+  }
+
+  .pl-reset ol li:last-child { border-bottom: none; }
+
+  .pl-reset ol li::before {
+    content: counter(reset-counter);
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 26px;
+    height: 26px;
+    background: #0095b0;
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* ---- Emoji list ---- */
+  .pl-emoji-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0 1.25rem;
+  }
+
+  .pl-emoji-list li {
+    padding: 0.25rem 0;
+    font-size: 0.97rem;
+    color: #250537;
+  }
+
+  /* ---- Highlight ---- */
+  .pl-highlight {
+    background: #eae6f5;
+    border-radius: 3px;
+    padding: 1px 5px;
+    color: #401579;
+    font-weight: 600;
+  }
+
+  /* ---- CTA block ---- */
+  .pl-cta {
+    background: linear-gradient(135deg, #250537 0%, #401579 100%);
+    border-radius: 10px;
+    padding: 2rem;
+    margin: 2.5rem 0 1rem;
+    text-align: center;
+    color: #ffffff;
+  }
+
+  .pl-cta h2 {
+    font-family: 'Playfair Display', serif;
+    color: #ffffff !important;
+    font-size: 1.55rem;
+    margin: 0 0 0.75rem;
+  }
+
+  .pl-cta p {
+    color: #eae6f5;
+    font-size: 0.98rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .pl-cta a.pl-btn {
+    display: inline-block;
+    background: #0095b0;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0.75rem 1.75rem;
+    border-radius: 5px;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: background 0.2s ease;
+  }
+
+  .pl-cta a.pl-btn:hover { background: #007a92; color: #ffffff; }
+
+  .pl-cta .pl-cta-note {
+    display: block;
+    margin-top: 0.75rem;
+    font-size: 0.82rem;
+    color: #9d8dbd;
+  }
+
+  .pl-divider {
+    border: none;
+    border-top: 2px solid #eae6f5;
+    margin: 2.5rem 0;
+  }
+</style>
+
+<article class="pl-post">
+
+  <div class="pl-intro-box">
+    Or: how to produce words while tiny humans conduct full-contact interpretive dance behind you
+  </div>
+
+  <p>Content batching is usually sold like a wellness retreat brochure.</p>
+
+  <p><em>"Just sit down for eight uninterrupted hours and write a month of content like a calm, hydrated woodland creature."</em></p>
+
+  <p>If you have kids, ADHD, pets, neighbors with leaf blowers, or a pulse — absolutely not.</p>
+
+  <p>You don't need more discipline. You need <strong>fewer transitions.</strong></p>
+
+  <p>The real reason batching works has nothing to do with motivation or moral superiority. It works because it reduces the cognitive tax of switching contexts every five minutes. Your brain isn't lazy. It's overloaded. Batching is simply damage control — and it works even when your house sounds like a theme park.</p>
+
+  <hr class="pl-divider" />
+
+  <!-- ===== WHY BATCHING WORKS ===== -->
+  <span class="pl-section-label">The Science Part</span>
+  <h2>Why Batching Works (Even When Life Is Loud)</h2>
+
+  <p>Every time you switch tasks — idea to outline to draft to edit to publish, then back again — your brain has to reload the entire project from scratch. That reload cost is expensive for anyone and borderline catastrophic for ADHD brains.</p>
+
+  <p>Context switching drains four things simultaneously:</p>
+
+  <div class="pl-cost-grid">
+    <div class="pl-cost-card">
+      <span class="cost-icon">🧠</span>
+      <strong>Working Memory</strong>
+      <p>Every switch clears the mental whiteboard you just spent ten minutes filling up.</p>
+    </div>
+    <div class="pl-cost-card">
+      <span class="cost-icon">⚡</span>
+      <strong>Focus Momentum</strong>
+      <p>Re-entering deep work takes 15–23 minutes. Interruptions make that math brutal.</p>
+    </div>
+    <div class="pl-cost-card">
+      <span class="cost-icon">🎯</span>
+      <strong>Decision Energy</strong>
+      <p>Every micro-transition requires a micro-decision. They add up faster than they should.</p>
+    </div>
+    <div class="pl-cost-card">
+      <span class="cost-icon">😤</span>
+      <strong>Emotional Tolerance</strong>
+      <p>By the third reload of the day, everything feels harder and more irritating than it actually is.</p>
+    </div>
+  </div>
+
+  <p>Batching works because you stop reloading the operating system. You do <span class="pl-highlight">one type of thinking at a time</span> — and your brain finally gets to stay in one gear long enough to actually go somewhere.</p>
+
+  <hr class="pl-divider" />
+
+  <!-- ===== 4-BUCKET MODEL ===== -->
+  <span class="pl-section-label">The Model</span>
+  <h2>The 4-Bucket Batching System (Sanity Edition)</h2>
+
+  <p>Instead of trying to "finish a post" in one heroic sitting, you separate the work into four distinct buckets. Not glamorous. Extremely effective. When you sit down to work, you pick <span class="pl-highlight">one bucket</span> — not all four like an overachieving chaos gremlin.</p>
+
+  <div class="pl-bucket-list">
+
+    <div class="pl-bucket">
+      <div class="bucket-header">
+        <span class="bucket-num">1</span>
+        <span class="bucket-title">Ideas</span>
+        <span class="bucket-tag">Capture Only</span>
+      </div>
+      <div class="bucket-body">
+        <p>No filtering. No judging. No organizing. Dump topic ideas, questions people ask, rants you wish were blog posts, and half-formed thoughts at 2am. Your only job is extraction. Trying to outline during capture is how good ideas vanish into the void permanently.</p>
+        <span class="bucket-rule">✘ No outlining. No editing. Just capture.</span>
+      </div>
+    </div>
+
+    <div class="pl-bucket">
+      <div class="bucket-header">
+        <span class="bucket-num">2</span>
+        <span class="bucket-title">Outlines</span>
+        <span class="bucket-tag">Structure Only</span>
+      </div>
+      <div class="bucket-body">
+        <p>Turn raw ideas into a skeleton: headline, key sections, main points, logical flow. No writing paragraphs. No editing. No "just tweaking one thing." Structure mode only — the moment you start drafting, you've left this bucket without permission.</p>
+        <span class="bucket-rule">✘ No drafting. No polishing. Just structure.</span>
+      </div>
+    </div>
+
+    <div class="pl-bucket">
+      <div class="bucket-header">
+        <span class="bucket-num">3</span>
+        <span class="bucket-title">Drafts</span>
+        <span class="bucket-tag">Messy Writing Only</span>
+      </div>
+      <div class="bucket-body">
+        <p>Now you produce actual words. Ugly is allowed. Repetition is allowed. Placeholder text in brackets is allowed. Perfection is banned. Editing while drafting is precisely how drafts die young and projects stall for three weeks.</p>
+        <span class="bucket-rule">✘ No editing. No formatting. Just words.</span>
+      </div>
+    </div>
+
+    <div class="pl-bucket">
+      <div class="bucket-header">
+        <span class="bucket-num">4</span>
+        <span class="bucket-title">Polish + Publish</span>
+        <span class="bucket-tag">Edit &amp; Ship</span>
+      </div>
+      <div class="bucket-body">
+        <p>This is where you edit for clarity, add formatting, optimize for SEO, insert images, and schedule or publish. Completely different brain mode from the others — which is exactly why mixing it with drafting produces neither good drafts nor good edits.</p>
+        <span class="bucket-rule">✘ No new drafting. Just refine and release.</span>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="pl-divider" />
+
+  <!-- ===== CADENCE ===== -->
+  <span class="pl-section-label">Pick Your Pace</span>
+  <h2>Choose a Batching Cadence That Fits Your Actual Life</h2>
+
+  <p>Batching doesn't mean "do everything in one legendary day." It means grouping similar tasks to reduce switching. There are two practical approaches — and the right one is whichever one you will actually do consistently.</p>
+
+  <div class="pl-cadence">
+    <div class="pl-cadence-card micro">
+      <span class="cadence-label">🏠 Chaotic House Champion</span>
+      <strong>Micro-Batching</strong>
+      <ul>
+        <li>15–25 minutes per session</li>
+        <li>3–5 days per week</li>
+        <li>One bucket per session</li>
+        <li>Works around interruptions</li>
+        <li>Best when nap time is a myth</li>
+      </ul>
+    </div>
+    <div class="pl-cadence-card power">
+      <span class="cadence-label">✨ When Miracles Occur</span>
+      <strong>Power Sessions</strong>
+      <ul>
+        <li>90–120 minutes per session</li>
+        <li>1–2 times per week</li>
+        <li>Multiple items within one bucket</li>
+        <li>Ideal for school hours or nap windows</li>
+        <li>Best when the universe briefly cooperates</li>
+      </ul>
+    </div>
+  </div>
+
+  <p>Consistency beats heroic one-day marathons followed by three weeks of burnout and resentment every single time. Pick the cadence that survives your Tuesday, not your best-case Saturday.</p>
+
+  <hr class="pl-divider" />
+
+  <!-- ===== 2-HOUR SPRINT ===== -->
+  <span class="pl-section-label">The Agenda</span>
+  <h2>A Realistic 2-Hour Batching Sprint</h2>
+
+  <p>If you get a two-hour window, do not waste the first thirty minutes deciding what to do. Decision time eats the entire session. Use this agenda instead and start moving before your brain realizes what's happening.</p>
+
+  <ul class="pl-timeline">
+
+    <li>
+      <div class="tl-dot">10m</div>
+      <span class="tl-range">Target Selection</span>
+      <span class="tl-label">Pick 2 posts from your Ideas bucket</span>
+      <p>Write ugly working headlines — not final titles, just enough to know what you're making. This is not the time for clever wordplay. That's bucket 4's problem.</p>
+    </li>
+
+    <li>
+      <div class="tl-dot">25m</div>
+      <span class="tl-range">Outline Post #1</span>
+      <span class="tl-label">Structure only — no polishing</span>
+      <p>Headline, sections, main points. Set a timer. When it goes off, you're done regardless of how it feels. Structure mode closes.</p>
+    </li>
+
+    <li>
+      <div class="tl-dot">25m</div>
+      <span class="tl-range">Outline Post #2</span>
+      <span class="tl-label">Same rules, second post</span>
+      <p>Again — structure only. Resist the urge to start writing actual sentences. That's a different bucket and a different brain state.</p>
+    </li>
+
+    <li>
+      <div class="tl-dot">10m</div>
+      <span class="tl-range">Break + Reset</span>
+      <span class="tl-label">Move your body, check human survival status</span>
+      <p>Water. Bathroom. Snack logistics. Brief check that all small people are still accounted for. This break is not optional — it's the reset that makes the next 40 minutes possible.</p>
+    </li>
+
+    <li>
+      <div class="tl-dot">40m</div>
+      <span class="tl-range">Draft Key Sections</span>
+      <span class="tl-label">Plant flags, not finish masterpieces</span>
+      <p>Draft the intro and one main section for each post, or one full section across both. You are moving the work forward in clean chunks, not finishing anything. Stopping mid-progress is strategic — it gives future-you a starting ramp instead of a blank page.</p>
+    </li>
+
+    <li>
+      <div class="tl-dot">10m</div>
+      <span class="tl-range">Close the Loop</span>
+      <span class="tl-label">Capture next steps before you close anything</span>
+      <p>Write down which bucket each post is now in, what the next action is for each, and when you'll return. Future-you will open this and feel an emotion that is the opposite of dread.</p>
+    </li>
+
+  </ul>
+
+  <hr class="pl-divider" />
+
+  <!-- ===== PROTECTING FOCUS ===== -->
+  <span class="pl-section-label">Chaos Management</span>
+  <h2>Protecting Focus When Interruptions Are Inevitable</h2>
+
+  <p>You cannot eliminate chaos. You can blunt it. The goal isn't a perfect environment — it's reducing the number of interruptions enough that your session produces something real.</p>
+
+  <div class="pl-filter-grid">
+
+    <div class="pl-filter-card">
+      <strong>Pre-Session Prep (2 Minutes)</strong>
+      <p>Before you open a single tab: bathroom break for everyone involved, snacks deployed strategically, water within your reach, tabs pre-opened, materials ready. Every interruption prevented before the session is a gift to your future focus. Do this even when it feels unnecessary.</p>
+    </div>
+
+    <div class="pl-filter-card">
+      <strong>Environmental Signals</strong>
+      <p>Tell your brain — and ideally the other humans in the space — that focus mode is active. Headphones on, specific playlist running, timer visible, door closed if physically possible. Brains respond to ritual more reliably than to intention. The signal matters even when you're working alone.</p>
+    </div>
+
+    <div class="pl-filter-card">
+      <strong>Realistic Boundaries</strong>
+      <p>Instead of "no interruptions" (a fantasy), try: <em>"Interruptions only for bleeding, fire, or missing limbs."</em> Achievable. Clear. Occasionally enforced. You are not aiming for a silent monastery — you're aiming for enough protected time to move something forward. Lower the bar to something real.</p>
+    </div>
+
+  </div>
+
+  <hr class="pl-divider" />
+
+  <!-- ===== TRAPS ===== -->
+  <span class="pl-section-label">Common Mistakes</span>
+  <h2>ADHD Batching Traps (And How to Escape Them)</h2>
+
+  <div class="pl-trap-list">
+
+    <div class="pl-trap">
+      <span class="trap-label">🪤 Trap: Mixing Buckets Mid-Session</span>
+      <p class="trap-fix">You start outlining, spot a typo, start editing, then get pulled into rewriting the whole intro. Now it's been 45 minutes and you have half an outline. <strong>Fix: Set a timer per bucket. When it ends, the bucket closes. No exceptions, no "just one more thing."</strong></p>
+    </div>
+
+    <div class="pl-trap">
+      <span class="trap-label">🪤 Trap: Waiting for the Perfect Window</span>
+      <p class="trap-fix">Two quiet hours almost never materializes on schedule. Waiting for them means not batching for three weeks. <strong>Fix: Micro-batch in 20-minute windows. Consistent small sessions beat the mythical perfect block every time.</strong></p>
+    </div>
+
+    <div class="pl-trap">
+      <span class="trap-label">🪤 Trap: No Capture System</span>
+      <p class="trap-fix">Ideas arrive at the worst possible times and disappear just as fast. If your capture method is "I'll remember it," you will absolutely not remember it. <strong>Fix: One frictionless capture tool — voice notes, one Notion page, one running doc. Zero barrier to entry.</strong></p>
+    </div>
+
+    <div class="pl-trap">
+      <span class="trap-label">🪤 Trap: Rebuilding the System Weekly</span>
+      <p class="trap-fix">Every Monday starts with reorganizing the workflow instead of using it. The system becomes the project. <strong>Fix: Use a template with pre-built buckets and statuses. Your only job is to move content through it, not redesign it.</strong></p>
+    </div>
+
+  </div>
+
+  <hr class="pl-divider" />
+
+  <!-- ===== RESET PROTOCOL ===== -->
+  <span class="pl-section-label">When You Fall Off</span>
+  <h2>What to Do When You Miss a Week (Because You Will)</h2>
+
+  <p>Perfection is not required. Recovery is. Missing sessions doesn't erase your progress — it just means you're a human living in a world that refuses to cooperate on schedule. The only wrong move is spending the missed time feeling guilty instead of restarting.</p>
+
+  <p>The three-step reset:</p>
+
+  <div class="pl-reset">
+    <ol>
+      <li><strong>Review all four buckets</strong> — see what exists without judgment. You are gathering data, not building a case against yourself. Something is always further along than you remember.</li>
+      <li><strong>Choose ONE next action</strong> — not "catch up on everything," not "fix the whole system." One small move in one bucket. That is the entire assignment.</li>
+      <li><strong>Do a 10-minute restart sprint</strong> — momentum returns faster than motivation. Start the timer, work the one action, stop when it ends. You're back in the system.</li>
+    </ol>
+  </div>
+
+  <hr class="pl-divider" />
+
+  <!-- ===== WRAP ===== -->
+  <span class="pl-section-label">Your Next Move</span>
+  <h2>Small Chunks Survive Chaos. Massive Efforts Do Not.</h2>
+
+  <p>Batching transforms content creation from <em>"produce brilliance on demand"</em> into <em>"move pieces forward in predictable chunks."</em> That shift is the whole thing.</p>
+
+  <ul class="pl-emoji-list">
+    <li>👉 Create your four buckets today — even a simple doc with four headers works.</li>
+    <li>👉 Pick a cadence that fits your actual life, not someone else's morning routine video.</li>
+    <li>👉 Move one piece of content forward in the next 20 minutes.</li>
+    <li>👉 Set a timer for your next session before you close this tab.</li>
+  </ul>
+
+  <p>You don't need to finish everything. You need a system that survives your actual life — and actually, you might already have everything you need to build one right now.</p>
+
+  <div class="pl-cta">
+    <h2>Want a Plug-and-Play Pipeline?</h2>
+    <p>The Content Pipeline Template includes a ready-made bucket system, status tracking from idea to publish, sprint planning views, and zero blank-page moments. Because batching isn't about becoming superhuman — it's about making progress even when your house sounds like a theme park and your brain feels like it's buffering.</p>
+    <!-- ⚠️ REPLACE href="#content-pipeline-template" WITH YOUR ACTUAL PRODUCT URL WHEN BUILT -->
+    <a href="#content-pipeline-template" class="pl-btn">Get the Content Pipeline Template →</a>
+    <span class="pl-cta-note">Not ready yet? → <a href="/shop" style="color:#eae6f5;">Browse all PurpleLalu templates in the shop</a></span>
+  </div>
+
+</article>
+
+</body>
+</html>
+

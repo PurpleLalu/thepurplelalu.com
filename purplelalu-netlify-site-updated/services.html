@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Productivity systems and workflow support for real life. Book sessions for clarity, structure, and momentum without the overwhelm.">
+<title>Services — PurpleLalu</title>
+<link rel="icon" type="image/png" href="purplelalu-favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pl-purple-main:#401579;
+  --pl-purple-accent:#9d8dbd;
+  --pl-purple-mid:#250537;
+  --pl-purple-soft:#9d8dbd;
+  --pl-purple-pale:#eeecf1;
+  --pl-purple-ghost:#f3f1f7;
+  --pl-teal:#0095b0;
+  --pl-teal-hover:#007f93;
+  --pl-teal-link:#008da0;
+  --pl-teal-light:#a5f1f4;
+  --pl-teal-pale:#daf5f6;
+  --pl-bg-main:#edf4f3;
+  --pl-bg-secondary:#eeecf1;
+  --pl-bg-alt1:#f4eff9;
+  --pl-bg-alt2:#e8f2f3;
+  --pl-bg-alt3:#eef1f7;
+  --pl-bg-dark:#250537;
+  --pl-bg-dark-2:#401579;
+  --pl-card-bg:#ffffff;
+  --pl-border:#d0c9dd;
+  --pl-card-border:#d8d0ea;
+  --pl-text-dark:#2B2340;
+  --pl-text-heading:#250537;
+  --pl-text-muted:#5e5b75;
+  --pl-text-light:#eae8f3;
+  --pl-text-light-2:#f8f7fc;
+  --pl-gold:#D4A844;
+  --font-head:'Playfair Display',serif;
+  --font-body:'Inter',sans-serif;
+  --r-sm:8px;--r-md:12px;--r-lg:18px;--r-xl:24px;--r-pill:100px;
+  --shadow-xs:0 2px 6px rgba(45,27,105,.06);
+  --shadow-sm:0 4px 12px rgba(45,27,105,.08);
+  --shadow-md:0 8px 28px rgba(45,27,105,.11);
+  --shadow-lg:0 16px 44px rgba(45,27,105,.14);
+  --shadow-xl:0 24px 60px rgba(45,27,105,.18);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--pl-bg-main);color:var(--pl-text-dark);overflow-x:hidden;line-height:1.6}
+h1,h2,h3,h4,h5,h6{font-family:var(--font-head);}
+a{text-decoration:none;color:var(--pl-teal);transition:color .2s}
+a:hover{color:var(--pl-teal-link)}
+img{max-width:100%;display:block}
+
+.announce{background:linear-gradient(90deg,var(--pl-purple-main),var(--pl-purple-mid));text-align:center;padding:.6rem 1.5rem;font-family:var(--font-head);font-size:.8rem;font-weight:500;color:rgba(230,225,245,.8)}
+.announce a{color:var(--pl-gold);font-weight:700;border-bottom:1px solid rgba(212,168,68,.35)}
+.announce a:hover{border-color:var(--pl-gold);color:var(--pl-gold)}
+
+nav{position:sticky;top:0;z-index:100;background:linear-gradient(180deg,var(--pl-purple-main),var(--pl-purple-mid));display:flex;align-items:center;justify-content:space-between;padding:0 4rem;height:80px;box-shadow:0 2px 20px rgba(0,0,0,.25);transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 4px 32px rgba(0,0,0,.35)}
+.nav-logo img{height:56px;width:auto;display:block}
+.nav-links{display:flex;align-items:center;gap:.1rem;list-style:none}
+.nav-links a{color:var(--pl-text-light);font-family:var(--font-head);font-size:.88rem;font-weight:500;padding:.45rem .95rem;border-radius:var(--r-sm);transition:background .2s,color .2s}
+.nav-links a:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav-cta{background:var(--pl-teal)!important;color:#0D3232!important;font-weight:700!important;padding:.5rem 1.4rem!important;border-radius:var(--r-md)!important;box-shadow:0 3px 14px rgba(0,149,176,.32)}
+.nav-cta:hover{background:var(--pl-teal-hover)!important;color:#0D3232!important;transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,149,176,.4)!important}
+
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--font-head);font-weight:600;font-size:.95rem;padding:.8rem 1.85rem;border-radius:var(--r-md);cursor:pointer;transition:all .2s;border:none;text-decoration:none}
+.btn-primary{background:var(--pl-teal);color:#0D3232;box-shadow:0 4px 18px rgba(0,149,176,.3)}
+.btn-primary:hover{background:var(--pl-teal-hover);color:#0D3232;transform:translateY(-2px);box-shadow:0 8px 26px rgba(0,149,176,.4)}
+.btn-secondary{background:transparent;color:var(--pl-purple-accent);border:2px solid var(--pl-purple-accent)}
+.btn-secondary:hover{background:var(--pl-bg-secondary);color:var(--pl-purple-accent);transform:translateY(-1px)}
+.btn-light{background:rgba(255,255,255,.12);color:var(--pl-text-light-2);border:1.5px solid rgba(255,255,255,.18)}
+.btn-light:hover{background:rgba(255,255,255,.2);color:#fff;transform:translateY(-1px)}
+.btn-sm{font-size:.82rem;padding:.5rem 1.15rem}
+
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--font-head);font-size:.7rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--pl-teal);margin-bottom:.85rem}
+.eyebrow::before{content:'';width:22px;height:2px;background:var(--pl-teal);border-radius:2px}
+.eyebrow.light{color:var(--pl-teal-light)}
+.eyebrow.light::before{background:var(--pl-teal-light)}
+
+.page-hero{background:linear-gradient(160deg,rgba(64,21,121,.96) 0%,rgba(37,5,55,.95) 55%,rgba(64,21,121,.95) 100%);padding:6rem 4rem 7rem;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;top:-15%;left:-8%;width:55%;height:140%;background:radial-gradient(ellipse,rgba(0,149,176,.08) 0%,transparent 70%);pointer-events:none}
+.page-hero::after{content:'';position:absolute;bottom:-25%;right:8%;width:50%;height:130%;background:radial-gradient(ellipse,rgba(157,141,189,.22) 0%,transparent 70%);pointer-events:none}
+.ph-inner{max-width:800px;margin:0 auto;position:relative;z-index:1}
+.page-hero h1{font-family:var(--font-head);font-size:clamp(2.2rem,4vw,3.2rem);font-weight:800;line-height:1.15;color:var(--pl-text-light-2);margin-bottom:1rem;letter-spacing:-.025em}
+.page-hero .hero-sub{font-size:1rem;color:rgba(255,255,255,.75);line-height:1.8;margin-bottom:0;max-width:700px;text-align:center}
+
+.section-lg{padding:5.5rem 4rem}
+.section-md{padding:4rem 4rem}
+.section-inner{max-width:1240px;margin:0 auto}
+.section-dark{background:linear-gradient(180deg,var(--pl-bg-dark),var(--pl-purple-mid))}
+.section-main{background:var(--pl-bg-main)}
+.section-secondary{background:var(--pl-bg-secondary)}
+.section-alt1{background:var(--pl-bg-alt1)}
+.section-alt2{background:var(--pl-bg-alt2)}
+.section-alt3{background:var(--pl-bg-alt3)}
+
+.sh{margin-bottom:3rem}
+.sh h2{font-family:var(--font-head);font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;color:var(--pl-text-heading);letter-spacing:-.022em;margin-bottom:.6rem;line-height:1.2}
+.sh p{color:var(--pl-text-muted);font-size:.97rem;max-width:700px;line-height:1.72;margin-bottom:.6rem}
+.sh.center{text-align:center}
+.sh.center h2,.sh.center p{margin-left:auto;margin-right:auto}
+
+.cta-section{background:linear-gradient(180deg,var(--pl-bg-dark),var(--pl-purple-mid));padding:5rem 4rem;text-align:center;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;top:-20%;left:30%;width:40%;height:140%;background:radial-gradient(ellipse,rgba(157,141,189,.18) 0%,transparent 70%);pointer-events:none}
+.cta-inner{position:relative;z-index:1;max-width:760px;margin:0 auto}
+.cta-section h2{font-family:var(--font-head);font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;color:var(--pl-text-light-2);margin-bottom:.75rem;letter-spacing:-.02em;line-height:1.2}
+.cta-section p{color:rgba(255,255,255,.62);font-size:.97rem;line-height:1.72;margin-bottom:2rem}
+
+/* Services Page Specific */
+.service-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2.5rem;margin-top:2.5rem}
+.service-card{background:var(--pl-card-bg);border:1px solid var(--pl-card-border);border-radius:var(--r-lg);padding:2.5rem;box-shadow:var(--shadow-xs);transition:all .3s;position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--pl-teal),#008da0);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.service-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:rgba(0,149,176,.2)}
+.service-card:hover::before{transform:scaleX(1)}
+.service-duration{font-family:var(--font-head);font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--pl-teal);margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
+.service-duration::before{content:'';width:16px;height:2px;background:var(--pl-teal);border-radius:2px}
+.service-card h3{font-family:var(--font-head);font-size:1.25rem;font-weight:700;color:var(--pl-text-heading);margin-bottom:1rem;line-height:1.3}
+.service-card p{font-size:.95rem;color:var(--pl-text-muted);line-height:1.75;margin-bottom:1.5rem}
+.service-details{display:flex;flex-direction:column;gap:.8rem;margin-bottom:2rem}
+.service-detail{display:flex;gap:.8rem;align-items:flex-start;padding:.6rem .8rem;background:rgba(0,149,176,.04);border-left:3px solid var(--pl-teal);border-radius:var(--r-sm);font-size:.9rem;color:var(--pl-text-dark);line-height:1.6}
+.service-detail::before{content:'→';font-size:.8rem;flex-shrink:0;margin-top:.1rem}
+.service-outcome{font-size:.95rem;color:var(--pl-text-heading);line-height:1.7;margin-bottom:1.5rem;font-weight:600}
+.service-outcome::before{content:'🎯';margin-right:.5rem}
+.service-link{font-family:var(--font-head);font-size:.9rem;font-weight:700;color:var(--pl-teal);display:inline-flex;align-items:center;gap:.4rem;transition:gap .2s,color .2s}
+.service-card:hover .service-link{gap:.7rem;color:var(--pl-teal-link)}
+
+
+footer{background:var(--pl-bg-dark);padding:4rem 4rem 2rem;border-top:1px solid rgba(255,255,255,.05)}
+.ft-grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.ft-logo{height:44px;width:auto;margin-bottom:.65rem;filter:brightness(0) invert(1);opacity:.7}
+.ft-brand p{font-size:.83rem;line-height:1.76;color:rgba(255,255,255,.35);max-width:255px;margin-bottom:1.4rem}
+.ft-nl-lbl{font-family:var(--font-head);font-size:.67rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.32);display:block;margin-bottom:.5rem}
+.ft-nl{display:flex;gap:.4rem;margin-bottom:1.3rem}
+.ft-nl input{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-sm);color:#fff;font-family:var(--font-body);font-size:.79rem;padding:.48rem .78rem;outline:none;transition:border-color .2s}
+.ft-nl input::placeholder{color:rgba(255,255,255,.22)}
+.ft-nl input:focus{border-color:var(--pl-teal)}
+.ft-nl button{background:var(--pl-teal);color:#0D3232;border:none;border-radius:var(--r-sm);font-family:var(--font-head);font-weight:700;font-size:.75rem;padding:.48rem .85rem;cursor:pointer;transition:background .2s;white-space:nowrap}
+.ft-nl button:hover{background:var(--pl-teal-hover)}
+.ft-soc{display:flex;gap:.45rem}
+.soc{width:32px;height:32px;background:rgba(255,255,255,.05);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:.78rem;transition:background .2s;text-decoration:none;color:rgba(255,255,255,.4)}
+.soc:hover{background:var(--pl-teal);color:#0D3232}
+.ft-col h5{color:rgba(255,255,255,.72);font-family:var(--font-head);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.1rem}
+.ft-col ul{list-style:none}
+.ft-col li{margin-bottom:.52rem}
+.ft-col a{color:rgba(255,255,255,.37);font-size:.82rem;transition:color .2s}
+.ft-col a:hover{color:var(--pl-teal-light)}
+.ft-btm{max-width:1240px;margin:0 auto;border-top:1px solid rgba(255,255,255,.06);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+.ft-btm p{font-size:.74rem;color:rgba(255,255,255,.22)}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:1100px){
+  .service-grid{grid-template-columns:1fr}
+  .kit-items{grid-template-columns:1fr}
+}
+@media(max-width:960px){
+  nav{padding:0 1.5rem}
+  .page-hero{padding:4rem 1.5rem 5rem}
+  .section-lg,.section-md{padding-left:1.5rem;padding-right:1.5rem}
+  footer{padding:3rem 1.5rem 1.5rem}
+  .ft-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  nav .nav-links{display:none}
+  .ft-grid{grid-template-columns:1fr}
+  .kit-form{max-width:100%}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img src="purplelalu-logo.png" alt="PurpleLalu">
+  </a>
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="https://cal.com/purplelalu/systems-audit-clarity-session?overlayCalendar=true" class="btn btn-light nav-cta">Book a Call</a>
+</nav>
+
+<section class="page-hero">
+  <div class="ph-inner">
+    <h1>Productivity systems & workflow support for real life</h1>
+    <p class="hero-sub">Clarity, structure, and momentum without the overwhelm. Whether you're building your first system or optimizing what you have, I help you create workflows that actually work for how you live and work.</p>
+    <div style="margin-top:2rem;"><a href="https://cal.com/purplelalu/systems-audit-clarity-session?overlayCalendar=true" class="btn btn-primary">Book Free Consultation</a></div>
+  </div>
+</section>
+
+<section class="section-lg section-main">
+  <div class="section-inner">
+    <div class="sh center">
+      <div class="eyebrow">Services</div>
+      <h2>Choose your starting point</h2>
+      <p>Every business needs systems, but not every business needs the same approach. Pick the session that matches where you are right now.</p>
+    </div>
+
+    <div class="service-grid">
+      <div class="service-card reveal">
+        <div class="service-duration">60 minutes</div>
+        <h3>Systems Audit Clarity Session</h3>
+        <p>Start with a focused review of your current workflows and leave with a clear set of next actions.</p>
+        <div class="service-details">
+          <div class="service-detail">Identify your biggest productivity blockers</div>
+          <div class="service-detail">Clarify what systems are missing</div>
+          <div class="service-detail">Get a simple, practical next-step plan</div>
+        </div>
+        <div class="service-outcome">A quick clarity session designed to turn overwhelm into confidence.</div>
+        <a href="https://cal.com/purplelalu/systems-audit-clarity-session?overlayCalendar=true" class="service-link">Book Systems Audit →</a>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-duration">90 minutes</div>
+        <h3>Operations Reset Session</h3>
+        <p>Reset the behind-the-scenes operations that are slowing you down and restore practical momentum.</p>
+        <div class="service-details">
+          <div class="service-detail">Clarify priorities and task ownership</div>
+          <div class="service-detail">Fix admin and process gaps</div>
+          <div class="service-detail">Build operating habits that stick</div>
+        </div>
+        <div class="service-outcome">A refreshed operations plan to keep your business running smoothly.</div>
+        <a href="https://cal.com/purplelalu/operations-reset-session?overlayCalendar=true" class="service-link">Book Operations Reset →</a>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-duration">2 hours</div>
+        <h3>Workflow + SOP Design Session</h3>
+        <p>Design your workflow and create the SOP structure that makes repeatable work easier and more consistent.</p>
+        <div class="service-details">
+          <div class="service-detail">Map your workflow from start to finish</div>
+          <div class="service-detail">Create SOPs for repeatable tasks</div>
+          <div class="service-detail">Set up the right tool layout and handoff process</div>
+        </div>
+        <div class="service-outcome">A usable workflow design plus the documentation you need to execute it.</div>
+        <a href="https://cal.com/purplelalu/workflow-sop-design-session?overlayCalendar=true" class="service-link">Book Workflow + SOP Design →</a>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-duration">90 minutes</div>
+        <h3>Content Visibility Strategy Session</h3>
+        <p>Turn your content process into a system that supports consistency, momentum, and audience growth.</p>
+        <div class="service-details">
+          <div class="service-detail">Plan content that aligns with your goals</div>
+          <div class="service-detail">Build a realistic publishing rhythm</div>
+          <div class="service-detail">Set up your workflow for reliable consistency</div>
+        </div>
+        <div class="service-outcome">A content workflow designed to keep your ideas moving forward.</div>
+        <a href="https://cal.com/purplelalu/content-visibility-strategy-session?overlayCalendar=true" class="service-link">Book Content Strategy →</a>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-duration">60 minutes</div>
+        <h3>Guided Focus Session</h3>
+        <p>ADHD-friendly support for overwhelmed creators who need help getting unstuck, gaining clarity, and moving forward.</p>
+        <div class="service-details">
+          <div class="service-detail">Get guided focus around your most important next step</div>
+          <div class="service-detail">Create a short-term action plan</div>
+          <div class="service-detail">Build momentum with structure that fits your brain</div>
+        </div>
+        <div class="service-outcome">A focused, practical session that helps you move from stuck to started.</div>
+        <a href="https://cal.com/purplelalu/guided-focus-session-for-adhd-overwhelmed-creators?overlayCalendar=true" class="service-link">Book Guided Focus →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2>Ready to build systems that actually work?</h2>
+    <p>Let's create workflows that support your success without the overwhelm. Book your session today and start building momentum.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;align-items:center;max-width:640px;margin:0 auto;">
+      <a href="https://cal.com/purplelalu/systems-audit-clarity-session?overlayCalendar=true" class="btn btn-primary">Book Free Consultation</a>
+      <a href="https://cal.com/purplelalu/systems-audit-clarity-session?overlayCalendar=true" class="btn btn-light">Book Your Session</a>
+    </div>
+    <div style="margin-top:2rem;text-align:center">
+      <p style="color:rgba(255,255,255,.8);font-size:.9rem;margin-bottom:1rem">Prefer to start with a free resource?</p>
+      <a href="shop.html#freebies" class="btn btn-outline">Grab Free Tools</a>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="ft-grid">
+    <div class="ft-brand">
+      <img src="purplelalu-logo.png" alt="PurpleLalu" class="ft-logo">
+      <p>Productivity systems & workflow support for entrepreneurs who want clarity without the overwhelm.</p>
+      <div class="ft-nl-lbl">Stay in the loop</div>
+      <form class="ft-nl" name="newsletter-signup" method="POST" data-netlify="true">
+        <input type="email" name="email" placeholder="Your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+    <div class="ft-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="https://cal.com/purplelalu/systems-audit-clarity-session?overlayCalendar=true" target="_blank">Systems Audit</a></li>
+        <li><a href="https://cal.com/purplelalu/operations-reset-session?overlayCalendar=true" target="_blank">Operations Reset</a></li>
+        <li><a href="https://cal.com/purplelalu/workflow-sop-design-session?overlayCalendar=true" target="_blank">Workflow + SOP Design</a></li>
+        <li><a href="https://cal.com/purplelalu/content-visibility-strategy-session?overlayCalendar=true" target="_blank">Content Strategy</a></li>
+        <li><a href="https://cal.com/purplelalu/guided-focus-session-for-adhd-overwhelmed-creators?overlayCalendar=true" target="_blank">Guided Focus</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h5>Resources</h5>
+      <ul>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="shop.html">Free Resources</a></li>
+        <li><a href="course.html">Finally Focused Course</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h5>Connect</h5>
+      <ul>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="https://cal.com/purplelalu/systems-audit-clarity-session?overlayCalendar=true" target="_blank">Book a Call</a></li>
+        <li><a href="https://linkedin.com/in/purplelalu" target="_blank">LinkedIn</a></li>
+        <li><a href="https://twitter.com/purplelalu" target="_blank">X</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-btm">
+    <p>&copy; 2024 PurpleLalu. All rights reserved.</p>
+    <div class="ft-soc">
+      <a href="https://linkedin.com/in/purplelalu" class="soc" target="_blank">in</a>
+      <a href="https://twitter.com/purplelalu" class="soc" target="_blank">𝕏</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Reveal animations
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.reveal').forEach(el => {
+    observer.observe(el);
+  });
+
+  // Nav scroll effect
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+  });
+});
+</script>
+</body>
+</html>
+
+

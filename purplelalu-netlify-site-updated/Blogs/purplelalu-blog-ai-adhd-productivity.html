@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>How I Use AI to Outsmart My Own ADHD (Spoiler: It's Not Magic) | PurpleLalu</title>
+</head>
+<body>
+
+<!-- Hero Section -->
+<div style="background: linear-gradient(135deg, #250537 0%, #401579 100%); color: #ffffff; padding: 3rem 2rem; text-align: center; margin-bottom: 2rem;">
+  <h1 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; margin: 0 0 1rem; line-height: 1.2;">How I Use AI to Outsmart My Own ADHD</h1>
+  <p style="font-size: 1.1rem; margin: 0 0 1.5rem; opacity: 0.9;">(Spoiler: It's Not Magic)</p>
+  <a href="../worksheets/purplelalu-worksheet-bundle.html#tab4" style="display: inline-block; background: #0095b0; color: #ffffff; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 0.95rem; padding: 0.75rem 1.75rem; border-radius: 5px; text-decoration: none; letter-spacing: 0.03em; transition: background 0.2s ease;" onmouseover="this.style.background='#007a92'" onmouseout="this.style.background='#0095b0'">Get the AI Workflow Worksheet →</a>
+</div>
+
+<!-- =============================================
+     PURPLELALU BLOG POST
+     "How I Use AI to Outsmart My Own ADHD (Spoiler: It's Not Magic)"
+
+     PASTE THIS INTO A WORDPRESS CUSTOM HTML BLOCK.
+
+     BRAND COLORS USED:
+       Deep purple:   #17142b
+       Mid purple:    #401579
+       Lavender:      #9d8dbd
+       Light lavender:#eae6f5
+       Teal accent:   #0095b0
+
+     TO-DO BEFORE PUBLISHING:
+       1. Replace href="#ai-workflow-kit" with your actual product URL when built
+       2. Confirm /shop matches your WooCommerce shop slug
+     ============================================= -->
+
+<style>
+  /* ---- Post wrapper ---- */
+  .pl-post {
+    font-family: 'Inter', sans-serif;
+    color: #17142b;
+    max-width: 780px;
+    margin: 0 auto;
+    line-height: 1.75;
+    font-size: 1.05rem;
+  }
+
+  /* ---- Typography ---- */
+  .pl-post h2 {
+    font-family: 'Playfair Display', serif;
+    color: #17142b;
+    font-size: 1.75rem;
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .pl-post h3 {
+    font-family: 'Playfair Display', serif;
+    color: #401579;
+    font-size: 1.3rem;
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .pl-post p {
+    margin-bottom: 1.25rem;
+  }
+
+  .pl-post a {
+    color: #0095b0;
+    text-decoration: underline;
+  }
+
+  .pl-post a:hover {
+    color: #401579;
+  }
+
+  /* ---- Intro callout box ---- */
+  .pl-intro-box {
+    background-color: #eae6f5;
+    border-left: 5px solid #401579;
+    border-radius: 6px;
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0 2rem;
+    font-style: italic;
+    color: #250537;
+    font-size: 1.05rem;
+  }
+
+  /* ---- Section divider label ---- */
+  .pl-section-label {
+    display: inline-block;
+    background-color: #401579;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 3px;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ---- Two-column good/bad grid ---- */
+  .pl-reality {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1.25rem 0 2rem;
+  }
+
+  @media (max-width: 560px) {
+    .pl-reality { grid-template-columns: 1fr; }
+  }
+
+  .pl-reality-col {
+    background: #ECF1F1;
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+  }
+
+  .pl-reality-col.pl-reality-col--yes {
+    background: #eae6f5;
+    border-top: 3px solid #401579;
+  }
+
+  .pl-reality-col.pl-reality-col--no {
+    border-top: 3px solid #c0445a;
+  }
+
+  .pl-reality-col .col-title {
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.6rem;
+    display: block;
+    color: #17142b;
+  }
+
+  .pl-reality-col ul {
+    margin: 0;
+    padding-left: 1.15rem;
+    font-size: 0.93rem;
+    color: #250537;
+  }
+
+  .pl-reality-col ul li {
+    margin-bottom: 0.3rem;
+  }
+
+  /* ---- ADHD failure point cards ---- */
+  .pl-failure-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1.5rem 0 2rem;
+  }
+
+  @media (max-width: 600px) {
+    .pl-failure-grid { grid-template-columns: 1fr; }
+  }
+
+  .pl-failure-card {
+    background: #ffffff;
+    border: 1px solid #eae6f5;
+    border-left: 4px solid #9d8dbd;
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+  }
+
+  .pl-failure-card .fc-number {
+    display: inline-block;
+    background: #401579;
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.08em;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-bottom: 0.5rem;
+  }
+
+  .pl-failure-card strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    color: #17142b;
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .pl-failure-card p {
+    margin: 0 0 0.5rem;
+    font-size: 0.9rem;
+    color: #250537;
+  }
+
+  .pl-failure-card ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    font-size: 0.88rem;
+    color: #401579;
+    font-weight: 600;
+  }
+
+  .pl-failure-card ul li {
+    margin-bottom: 0.2rem;
+  }
+
+  /* ---- Workflow timeline ---- */
+  .pl-timeline {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 2rem;
+    position: relative;
+  }
+
+  .pl-timeline::before {
+    content: '';
+    position: absolute;
+    left: 18px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #eae6f5;
+  }
+
+  .pl-timeline li {
+    position: relative;
+    padding: 0 0 1.25rem 50px;
+    margin: 0;
+  }
+
+  .pl-timeline li:last-child {
+    padding-bottom: 0;
+  }
+
+  .pl-timeline .tl-dot {
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 36px;
+    height: 36px;
+    background: #401579;
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.02em;
+    flex-shrink: 0;
+  }
+
+  .pl-timeline .tl-range {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: #17142b;
+    display: block;
+    font-size: 1rem;
+  }
+
+  .pl-timeline .tl-label {
+    font-weight: 600;
+    color: #401579;
+    font-size: 0.95rem;
+  }
+
+  .pl-timeline p {
+    margin: 0.25rem 0 0;
+    color: #250537;
+    font-size: 0.95rem;
+  }
+
+  .pl-timeline ul {
+    margin: 0.4rem 0 0;
+    padding-left: 1.15rem;
+    font-size: 0.93rem;
+    color: #250537;
+  }
+
+  .pl-timeline ul li {
+    margin-bottom: 0.25rem;
+  }
+
+  /* ---- Prompt cards ---- */
+  .pl-prompt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 1.5rem 0 2rem;
+  }
+
+  .pl-prompt-card {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #eae6f5;
+  }
+
+  .pl-prompt-card .prompt-label {
+    background: #401579;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+  }
+
+  .pl-prompt-card .prompt-use {
+    background: #eae6f5;
+    padding: 0.6rem 1rem;
+    font-size: 0.88rem;
+    color: #250537;
+    font-style: italic;
+    border-bottom: 1px solid #d8d0ee;
+  }
+
+  .pl-prompt-card .prompt-text {
+    background: #17142b;
+    color: #eae6f5;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    padding: 1rem 1.1rem;
+    margin: 0;
+    line-height: 1.6;
+    font-style: normal;
+  }
+
+  /* ---- Guardrail filter cards ---- */
+  .pl-filter-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 1.5rem 0 2rem;
+  }
+
+  .pl-filter-card {
+    background: #ffffff;
+    border: 1px solid #eae6f5;
+    border-left: 4px solid #9d8dbd;
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+  }
+
+  .pl-filter-card strong {
+    display: block;
+    color: #17142b;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .pl-filter-card p {
+    margin: 0;
+    color: #250537;
+    font-size: 0.97rem;
+  }
+
+  /* ---- Quick start steps ---- */
+  .pl-quickstart {
+    background: #eae6f5;
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin: 1.25rem 0 2rem;
+    counter-reset: qs-counter;
+  }
+
+  .pl-quickstart ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: qs-counter;
+  }
+
+  .pl-quickstart ol li {
+    counter-increment: qs-counter;
+    padding: 0.5rem 0 0.5rem 2.5rem;
+    font-size: 0.97rem;
+    color: #250537;
+    position: relative;
+    border-bottom: 1px solid #d8d0ee;
+  }
+
+  .pl-quickstart ol li:last-child {
+    border-bottom: none;
+  }
+
+  .pl-quickstart ol li::before {
+    content: counter(qs-counter);
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 26px;
+    height: 26px;
+    background: #401579;
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* ---- Trap callouts ---- */
+  .pl-trap-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 1.5rem 0 2rem;
+  }
+
+  .pl-trap {
+    background: #fff8f8;
+    border: 1px solid #f0dde0;
+    border-left: 4px solid #c0445a;
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+  }
+
+  .pl-trap .trap-label {
+    font-weight: 700;
+    color: #c0445a;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  .pl-trap .trap-fix {
+    color: #17142b;
+    margin: 0.35rem 0 0;
+    font-size: 0.95rem;
+  }
+
+  .pl-trap .trap-fix strong {
+    color: #401579;
+  }
+
+  /* ---- CTA block ---- */
+  .pl-cta {
+    background: linear-gradient(135deg, #250537 0%, #401579 100%);
+    border-radius: 10px;
+    padding: 2rem 2rem;
+    margin: 2.5rem 0 1rem;
+    text-align: center;
+    color: #ffffff;
+  }
+
+  .pl-cta h2 {
+    font-family: 'Playfair Display', serif;
+    color: #ffffff !important;
+    font-size: 1.55rem;
+    margin: 0 0 0.75rem;
+  }
+
+  .pl-cta p {
+    color: #eae6f5;
+    font-size: 0.98rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .pl-cta a.pl-btn {
+    display: inline-block;
+    background: #0095b0;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0.75rem 1.75rem;
+    border-radius: 5px;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: background 0.2s ease;
+  }
+
+  .pl-cta a.pl-btn:hover {
+    background: #007a92;
+    color: #ffffff;
+  }
+
+  .pl-cta .pl-cta-note {
+    display: block;
+    margin-top: 0.75rem;
+    font-size: 0.82rem;
+    color: #9d8dbd;
+  }
+
+  /* ---- Inline highlight ---- */
+  .pl-highlight {
+    background: #eae6f5;
+    border-radius: 3px;
+    padding: 1px 5px;
+    color: #401579;
+    font-weight: 600;
+  }
+
+  /* ---- Emoji list ---- */
+  .pl-emoji-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0 1.25rem;
+  }
+
+  .pl-emoji-list li {
+    padding: 0.25rem 0;
+    font-size: 0.97rem;
+    color: #250537;
+  }
+
+  /* ---- Horizontal rule ---- */
+  .pl-divider {
+    border: none;
+    border-top: 2px solid #eae6f5;
+    margin: 2.5rem 0;
+  }
+</style>
+
+<article class="pl-post">
+
+  <!-- ===== INTRO ===== -->
+  <div class="pl-intro-box">
+    It's more like a very fast intern who never sleeps and occasionally makes things up
+  </div>
+
+  <p>AI will not cure ADHD.</p>
+
+  <p>It will not turn you into a serene productivity monk who color-codes their sock drawer for fun and wakes up at 5am feeling refreshed and purposeful.</p>
+
+  <p>What it <em>can</em> do is act like <strong>external executive function</strong> — when you use it with actual constraints instead of pure vibes. The real benefit of AI for ADHD productivity isn't brilliance. It's friction reduction.</p>
+
+  <p>Less time staring at blank screens while your brain hums elevator music. Fewer <em>"wait, what was I doing?"</em> resets every four minutes. Less decision paralysis dressed up as research. More clear starting points, faster transitions from idea to action, and fewer abandoned half-projects haunting you at 2am.</p>
+
+  <p>AI isn't magic. It's scaffolding for a brain that prefers parkour.</p>
+
+  <hr class="pl-divider" />
+
+  <!-- ===== WHAT AI IS GOOD AT ===== -->
+  <span class="pl-section-label">Know Your Tool</span>
+  <h2>What AI Is Actually Good At (And Where It Will Betray You)</h2>
+
+  <p>Treat AI like a junior assistant who is extremely fast, weirdly confident, occasionally wrong, and shockingly helpful when properly supervised. Understanding both sides of that equation is what separates a useful workflow from a very confident mess.</p>
+
+  <div class="pl-reality">
+    <div class="pl-reality-col pl-reality-col--yes">
+      <span class="col-title">✅ AI Is Great At</span>
+      <ul>
+        <li>Organizing messy thoughts</li>
+        <li>Turning notes into outlines</li>
+        <li>Summarizing long content</li>
+        <li>Drafting first-pass writing</li>
+        <li>Generating options when you're stuck</li>
+        <li>Breaking big tasks into steps</li>
+      </ul>
+    </div>
+    <div class="pl-reality-col pl-reality-col--no">
+      <span class="col-title">❌ AI Is Terrible At</span>
+      <ul>
+        <li>Being a reliable source of truth</li>
+        <li>Knowing your actual priorities</li>
+        <li>Making decisions for you</li>
+        <li>Understanding nuance without context</li>
+        <li>Being correct without verification</li>
+      </ul>
+    </div>
+  </div>
+
+  <p>Left unsupervised, it will confidently hand you nonsense wrapped in excellent grammar. Use it as a collaborator, not a replacement brain. You still have a job — it just got less annoying.</p>
+
+  <hr class="pl-divider" />
+
+  <!-- ===== 4 FAILURE POINTS ===== -->
+  <span class="pl-section-label">Where Things Break</span>
+  <h2>The Four Places ADHD Usually Goes Wrong</h2>
+
+  <p>Most productivity advice assumes you struggle with discipline. ADHD doesn't struggle with discipline — it struggles with <span class="pl-highlight">execution mechanics.</span> These are four specific places the wheels come off, and where AI can quietly intervene.</p>
+
+  <div class="pl-failure-grid">
+
+    <div class="pl-failure-card">
+      <span class="fc-number">01</span>
+      <strong>Initiation</strong>
+      <p>Starting feels physically impossible. Your brain treats a blank document like it's trying to lift a car with its mind.</p>
+      <ul>
+        <li>AI gives you a concrete first step</li>
+        <li>Turns blank page into "edit this"</li>
+        <li>Reduces start from scratch to refine</li>
+      </ul>
+    </div>
+
+    <div class="pl-failure-card">
+      <span class="fc-number">02</span>
+      <strong>Working Memory</strong>
+      <p>Holding every step in your head is like carrying groceries without bags. Painful, messy, something always falls.</p>
+      <ul>
+        <li>AI externalizes the load</li>
+        <li>Generates checklists and step plans</li>
+        <li>Pulls action items from chaos</li>
+      </ul>
+    </div>
+
+    <div class="pl-failure-card">
+      <span class="fc-number">03</span>
+      <strong>Prioritization</strong>
+      <p>When everything feels equally urgent, the brain short-circuits and picks nothing. Or doomscrolls. Usually doomscrolls.</p>
+      <ul>
+        <li>AI proposes top 3 priorities</li>
+        <li>Narrows the field for you</li>
+        <li>You still decide — it just pre-filters</li>
+      </ul>
+    </div>
+
+    <div class="pl-failure-card">
+      <span class="fc-number">04</span>
+      <strong>Follow-Through</strong>
+      <p>Novelty fades. Resistance arrives. The boring middle of any project is where ADHD brains quietly stage a coup.</p>
+      <ul>
+        <li>AI generates what comes next</li>
+        <li>Breaks work into sprints</li>
+        <li>Reduces friction at each stage</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <hr class="pl-divider" />
+
+  <!-- ===== WORKFLOW STACK ===== -->
+  <span class="pl-section-label">The System</span>
+  <h2>My AI Workflow Stack: Capture → Clarify → Plan → Execute</h2>
+
+  <p>This is the four-step system that keeps my brain from wandering off to reorganize kitchen cabinets mid-project. It works specifically because it respects the order of operations — and because trying to do all four steps at once is how nothing gets done.</p>
+
+  <ul class="pl-timeline">
+
+    <li>
+      <div class="tl-dot">01</div>
+      <span class="tl-range">Capture</span>
+      <span class="tl-label">Zero Formatting Allowed</span>
+      <p>Dump everything in one place. Ideas, tasks, random obligations, half-sentences, panic thoughts about things you forgot three weeks ago. No organizing. No editing. Just extraction. Trying to structure while capturing is how nothing actually gets captured — your brain can't do both simultaneously and it will choose neither.</p>
+    </li>
+
+    <li>
+      <div class="tl-dot">02</div>
+      <span class="tl-range">Clarify</span>
+      <span class="tl-label">AI Cleans the Mess</span>
+      <p>Hand the chaos to AI with constraints. The key is asking it to ask <em>you</em> questions first — this forces it to think before organizing instead of guessing wildly and producing a beautifully formatted list of wrong categories.</p>
+      <ul>
+        <li>Output: tasks grouped by theme</li>
+        <li>Duplicates removed automatically</li>
+        <li>Missing details surfaced before they become problems</li>
+        <li>Suddenly chaos becomes a menu</li>
+      </ul>
+    </li>
+
+    <li>
+      <div class="tl-dot">03</div>
+      <span class="tl-range">Plan</span>
+      <span class="tl-label">Reality-Based, Not Fantasy-Based</span>
+      <p>The critical addition here is a <span class="pl-highlight">time constraint.</span> Without it, AI assumes you are a tireless productivity cyborg with infinite hours and no need for sleep, lunch, or the occasional existential stare out a window. Always tell it how much time you actually have.</p>
+    </li>
+
+    <li>
+      <div class="tl-dot">04</div>
+      <span class="tl-range">Execute</span>
+      <span class="tl-label">Kill the Blank Page</span>
+      <p>During execution, AI handles the starting problem. Use it for outlines, rough drafts, email replies, SOP first passes, checklists, and rewording confusing thoughts into something a human can act on. Editing is dramatically easier than inventing. Your job becomes refinement, not creation from absolute zero.</p>
+    </li>
+
+  </ul>
+
+  <hr class="pl-divider" />
+
+  <!-- ===== PROMPTS ===== -->
+  <span class="pl-section-label">Use These</span>
+  <h2>Prompts That Actually Reduce Friction</h2>
+
+  <p>Vague prompts produce vague results. These are specific enough to be useful and flexible enough to work across most situations. Copy them, tweak the brackets, and stop writing prompts from scratch every single time.</p>
+
+  <div class="pl-prompt-list">
+
+    <div class="pl-prompt-card">
+      <div class="prompt-label">Brain Dump → Task List</div>
+      <div class="prompt-use">Use when: you've captured a mess and need to make it actionable</div>
+      <p class="prompt-text">"Convert this into actionable tasks grouped by category. Ask me up to 5 clarifying questions before organizing. Highlight anything that still needs more information."</p>
+    </div>
+
+    <div class="pl-prompt-card">
+      <div class="prompt-label">Idea → Outline</div>
+      <div class="prompt-use">Use when: you have a concept but can't figure out where to start</div>
+      <p class="prompt-text">"Generate a clear outline for a [blog post / project / guide] aimed at [audience] that achieves [outcome]. Keep it practical and skip anything decorative."</p>
+    </div>
+
+    <div class="pl-prompt-card">
+      <div class="prompt-label">Long Content → Next Steps</div>
+      <div class="prompt-use">Use when: you skimmed a meeting, email, or article and need to know what to do</div>
+      <p class="prompt-text">"Summarize this and list the concrete next steps I should take. Flag anything with a deadline or dependency."</p>
+    </div>
+
+    <div class="pl-prompt-card">
+      <div class="prompt-label">Priority Planning</div>
+      <div class="prompt-use">Use when: everything feels equally urgent and you need a tiebreaker</div>
+      <p class="prompt-text">"Given these tasks and [X] minutes available today, propose the top 3 priorities and the first specific action for each. Assume I will get interrupted."</p>
+    </div>
+
+    <div class="pl-prompt-card">
+      <div class="prompt-label">Email or Reply Draft</div>
+      <div class="prompt-use">Use when: you've been staring at the same blank reply for eleven minutes</div>
+      <p class="prompt-text">"Draft a professional but direct reply that communicates [goal] in under 150 words. Tone: [friendly / firm / neutral]. No filler phrases."</p>
+    </div>
+
+  </div>
+
+  <hr class="pl-divider" />
+
+  <!-- ===== NOTION ===== -->
+  <span class="pl-section-label">Your Workspace</span>
+  <h2>AI + Notion: Design for Clarity, Not Aesthetics</h2>
+
+  <p>AI works best when your workspace isn't a digital junk drawer. It relies on patterns — if your system is chaotic, its output will be chaotic too. Think of it like labeling drawers so your future self doesn't open every cabinet looking for scissors while something is on fire.</p>
+
+  <p>You don't need an elaborate Notion setup. You need a <span class="pl-highlight">minimum viable structure</span> that AI can actually navigate:</p>
+
+  <ul class="pl-emoji-list">
+    <li>📥 <strong>One capture inbox</strong> — everything goes here first, sorted later</li>
+    <li>🏷️ <strong>Clear, consistent page names</strong> — no mystery folders called "stuff"</li>
+    <li>📑 <strong>Templates with headings</strong> — so AI knows where things belong</li>
+    <li>✅ <strong>A dedicated Next Actions section</strong> — the one place that tells you what to do right now</li>
+    <li>🚫 <strong>One inbox, not six</strong> — multiple capture points means things disappear and you lose three hours finding them</li>
+  </ul>
+
+  <p>A simple, consistent structure beats an elaborate beautiful one you can't maintain. Future you — who is tired and has seventeen browser tabs open — will thank present you for keeping it boring on purpose.</p>
+
+  <hr class="pl-divider" />
+
+  <!-- ===== GUARDRAILS ===== -->
+  <span class="pl-section-label">Stay Safe</span>
+  <h2>Guardrails That Prevent AI Chaos</h2>
+
+  <div class="pl-filter-grid">
+
+    <div class="pl-filter-card">
+      <strong>Always Add Constraints</strong>
+      <p>Specify audience, tone, format, length, and purpose in every prompt. Vague in, vague out — every single time. The more specific your instructions, the less cleanup you do on the other end.</p>
+    </div>
+
+    <div class="pl-filter-card">
+      <strong>Verify Anything Consequential</strong>
+      <p>AI is not a legal department, medical professional, or accountant. It will sound exactly like one. Check any fact, figure, or claim before you publish, send, or act on it. Trust but verify is wildly insufficient — just verify.</p>
+    </div>
+
+    <div class="pl-filter-card">
+      <strong>Keep Humans in the Loop</strong>
+      <p>You decide. AI suggests. The moment you fully delegate judgment to a robot is the moment things get weird. Use it to narrow options and reduce friction — not to make calls that actually matter.</p>
+    </div>
+
+    <div class="pl-filter-card">
+      <strong>Protect Sensitive Information</strong>
+      <p>Avoid pasting confidential client data, personal identifiers, or anything you wouldn't want floating around the internet. Common sense, tragically uncommon in practice. When in doubt, anonymize it first.</p>
+    </div>
+
+  </div>
+
+  <hr class="pl-divider" />
+
+  <!-- ===== QUICK START ===== -->
+  <span class="pl-section-label">Start Today</span>
+  <h2>One Workflow You Can Set Up Right Now</h2>
+
+  <p>If you do nothing else from this entire post, try this. Four steps, under five minutes, no elaborate system required.</p>
+
+  <div class="pl-quickstart">
+    <ol>
+      <li><strong>Brain dump</strong> — write everything currently living rent-free in your head</li>
+      <li><strong>Ask AI for the top 3 priorities</strong> given the time you actually have today</li>
+      <li><strong>Ask for the first specific step</strong> for Priority #1 — not the goal, the first physical action</li>
+      <li><strong>Do a 10-minute sprint</strong> on that one step before you do anything else</li>
+    </ol>
+  </div>
+
+  <p>That's it. You've just outsourced initiation, prioritization, and planning in under five minutes. Suspiciously effective for something that simple — and yet here we are.</p>
+
+  <hr class="pl-divider" />
+
+  <!-- ===== WRAP ===== -->
+  <span class="pl-section-label">The Real Point</span>
+  <h2>AI Doesn't Replace Discipline. It Replaces Friction.</h2>
+
+  <p>When the path to action is short, clear, and low-effort, your brain is significantly less likely to wander off to reorganize the spice rack or research obscure 14th-century trade routes for no reason.</p>
+
+  <p>You still have to show up. But you don't have to invent the entire path from scratch every single time — and for an ADHD brain, that difference is not small. It's the whole thing.</p>
+
+  <!-- ===== CTA ===== -->
+  <div class="pl-cta">
+    <h2>Want the Exact Prompts + System?</h2>
+    <p>The AI Workflow Kit includes proven prompts for task management and planning, AI-ready Notion structures, and capture → plan → execute templates built for distractible brains. Skip the trial-and-error phase. Strongly recommended if you value your sanity.</p>
+    <!-- ⚠️ REPLACE href="#ai-workflow-kit" WITH YOUR ACTUAL PRODUCT URL WHEN BUILT -->
+    <a href="#ai-workflow-kit" class="pl-btn">Get the AI Workflow Kit →</a>
+    <span class="pl-cta-note">Not ready? → <a href="/shop" style="color:#eae6f5;">Browse all PurpleLalu templates in the shop</a></span>
+  </div>
+
+</article>
+
+</body>
+</html>
+

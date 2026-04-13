@@ -1,0 +1,491 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn about Sabrina — Workflow Architect & Productivity Systems Designer. Discover the story behind PurpleLalu and how I help overwhelmed, creative humans build systems that actually work.">
+<title>About Sabrina — PurpleLalu</title>
+<link rel="icon" type="image/png" href="purplelalu-favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pl-purple-main:#401579;
+  --pl-purple-accent:#9d8dbd;
+  --pl-purple-mid:#250537;
+  --pl-purple-soft:#9d8dbd;
+  --pl-purple-pale:#eeecf1;
+  --pl-purple-ghost:#f3f1f7;
+  --pl-teal:#0095b0;
+  --pl-teal-hover:#007f93;
+  --pl-teal-link:#008da0;
+  --pl-teal-light:#a5f1f4;
+  --pl-teal-pale:#daf5f6;
+  --pl-bg-main:#edf4f3;
+  --pl-bg-secondary:#eeecf1;
+  --pl-bg-alt1:#f4eff9;
+  --pl-bg-alt2:#e8f2f3;
+  --pl-bg-alt3:#eef1f7;
+  --pl-bg-dark:#250537;
+  --pl-bg-dark-2:#401579;
+  --pl-card-bg:#ffffff;
+  --pl-border:#d0c9dd;
+  --pl-card-border:#d8d0ea;
+  --pl-text-dark:#2B2340;
+  --pl-text-heading:#250537;
+  --pl-text-muted:#5e5b75;
+  --pl-text-light:#eae8f3;
+  --pl-text-light-2:#f8f7fc;
+  --pl-gold:#D4A844;
+  --font-head:'Playfair Display',serif;
+  --font-body:'Inter',sans-serif;
+  --r-sm:8px;--r-md:12px;--r-lg:18px;--r-xl:24px;--r-pill:100px;
+  --shadow-xs:0 2px 6px rgba(45,27,105,.06);
+  --shadow-sm:0 4px 12px rgba(45,27,105,.08);
+  --shadow-md:0 8px 28px rgba(45,27,105,.11);
+  --shadow-lg:0 16px 44px rgba(45,27,105,.14);
+  --shadow-xl:0 24px 60px rgba(45,27,105,.18);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--pl-bg-main);color:var(--pl-text-dark);overflow-x:hidden;line-height:1.6}
+h1,h2,h3,h4,h5,h6{font-family:var(--font-head);}
+a{text-decoration:none;color:var(--pl-teal);transition:color .2s}
+a:hover{color:var(--pl-teal-link)}
+img{max-width:100%;display:block}
+
+.announce{background:linear-gradient(90deg,var(--pl-purple-main),var(--pl-purple-mid));text-align:center;padding:.6rem 1.5rem;font-family:var(--font-head);font-size:.8rem;font-weight:500;color:rgba(230,225,245,.8)}
+.announce a{color:var(--pl-gold);font-weight:700;border-bottom:1px solid rgba(212,168,68,.35)}
+.announce a:hover{border-color:var(--pl-gold);color:var(--pl-gold)}
+
+nav{position:sticky;top:0;z-index:100;background:linear-gradient(180deg,var(--pl-purple-main),var(--pl-purple-mid));display:flex;align-items:center;justify-content:space-between;padding:0 4rem;height:80px;box-shadow:0 2px 20px rgba(0,0,0,.25);transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 4px 32px rgba(0,0,0,.35)}
+.nav-logo img{height:56px;width:auto;display:block}
+.nav-links{display:flex;align-items:center;gap:.1rem;list-style:none}
+.nav-links a{color:var(--pl-text-light);font-family:var(--font-head);font-size:.88rem;font-weight:500;padding:.45rem .95rem;border-radius:var(--r-sm);transition:background .2s,color .2s}
+.nav-links a:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav-cta{background:var(--pl-teal)!important;color:#0D3232!important;font-weight:700!important;padding:.5rem 1.4rem!important;border-radius:var(--r-md)!important;box-shadow:0 3px 14px rgba(0,149,176,.32)}
+.nav-cta:hover{background:var(--pl-teal-hover)!important;color:#0D3232!important;transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,149,176,.4)!important}
+
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--font-head);font-weight:600;font-size:.95rem;padding:.8rem 1.85rem;border-radius:var(--r-md);cursor:pointer;transition:all .2s;border:none;text-decoration:none}
+.btn-primary{background:var(--pl-teal);color:#0D3232;box-shadow:0 4px 18px rgba(0,149,176,.3)}
+.btn-primary:hover{background:var(--pl-teal-hover);color:#0D3232;transform:translateY(-2px);box-shadow:0 8px 26px rgba(0,149,176,.4)}
+.btn-secondary{background:transparent;color:var(--pl-purple-accent);border:2px solid var(--pl-purple-accent)}
+.btn-secondary:hover{background:var(--pl-bg-secondary);color:var(--pl-purple-accent);transform:translateY(-1px)}
+.btn-light{background:rgba(255,255,255,.12);color:var(--pl-text-light-2);border:1.5px solid rgba(255,255,255,.18)}
+.btn-light:hover{background:rgba(255,255,255,.2);color:#fff;transform:translateY(-1px)}
+.btn-sm{font-size:.82rem;padding:.5rem 1.15rem}
+
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--font-head);font-size:.7rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--pl-teal);margin-bottom:.85rem}
+.eyebrow::before{content:'';width:22px;height:2px;background:var(--pl-teal);border-radius:2px}
+.eyebrow.light{color:var(--pl-teal-light)}
+.eyebrow.light::before{background:var(--pl-teal-light)}
+
+.page-hero{background:linear-gradient(160deg,rgba(64,21,121,.96) 0%,rgba(37,5,55,.95) 55%,rgba(64,21,121,.95) 100%);padding:6rem 4rem 7rem;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;top:-15%;left:-8%;width:55%;height:140%;background:radial-gradient(ellipse,rgba(0,149,176,.08) 0%,transparent 70%);pointer-events:none}
+.page-hero::after{content:'';position:absolute;bottom:-25%;right:8%;width:50%;height:130%;background:radial-gradient(ellipse,rgba(157,141,189,.22) 0%,transparent 70%);pointer-events:none}
+.ph-inner{max-width:800px;margin:0 auto;position:relative;z-index:1}
+.page-hero h1{font-family:var(--font-head);font-size:clamp(2.2rem,4vw,3.2rem);font-weight:800;line-height:1.15;color:var(--pl-text-light-2);margin-bottom:1rem;letter-spacing:-.025em}
+.page-hero .hero-sub{font-size:1rem;color:rgba(255,255,255,.75);line-height:1.8;margin-bottom:0;max-width:700px;text-align:center}
+
+.section-lg{padding:5.5rem 4rem}
+.section-md{padding:4rem 4rem}
+.section-inner{max-width:1240px;margin:0 auto}
+.section-dark{background:linear-gradient(180deg,var(--pl-bg-dark),var(--pl-purple-mid))}
+.section-main{background:var(--pl-bg-main)}
+.section-secondary{background:var(--pl-bg-secondary)}
+.section-alt1{background:var(--pl-bg-alt1)}
+.section-alt2{background:var(--pl-bg-alt2)}
+.section-alt3{background:var(--pl-bg-alt3)}
+
+.sh{margin-bottom:3rem}
+.sh h2{font-family:var(--font-head);font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;color:var(--pl-text-heading);letter-spacing:-.022em;margin-bottom:.6rem;line-height:1.2}
+.sh p{color:var(--pl-text-muted);font-size:.97rem;max-width:700px;line-height:1.72;margin-bottom:.6rem}
+.sh.center{text-align:center}
+.sh.center h2,.sh.center p{margin-left:auto;margin-right:auto}
+
+.cta-section{background:linear-gradient(180deg,var(--pl-bg-dark),var(--pl-purple-mid));padding:5rem 4rem;text-align:center;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;top:-20%;left:30%;width:40%;height:140%;background:radial-gradient(ellipse,rgba(157,141,189,.18) 0%,transparent 70%);pointer-events:none}
+.cta-inner{position:relative;z-index:1;max-width:760px;margin:0 auto}
+.cta-section h2{font-family:var(--font-head);font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;color:var(--pl-text-light-2);margin-bottom:.75rem;letter-spacing:-.02em;line-height:1.2}
+.cta-section p{color:rgba(255,255,255,.62);font-size:.97rem;line-height:1.72;margin-bottom:2rem}
+
+/* About Page Specific */
+.section-content{margin-bottom:2rem}
+.section-content h2{font-family:var(--font-head);font-size:clamp(1.9rem,3.2vw,2.6rem);font-weight:800;color:var(--pl-text-heading);letter-spacing:-.025em;margin-bottom:1.2rem;line-height:1.2;position:relative;padding-bottom:.8rem}
+.section-content h2::after{content:'';position:absolute;bottom:0;left:0;width:60px;height:3px;background:linear-gradient(90deg,var(--pl-teal),transparent);border-radius:2px}
+.section-dark .section-content h2{color:var(--pl-text-light-2)}
+.section-dark .section-content h2::after{background:linear-gradient(90deg,var(--pl-teal-light),transparent)}
+.section-content p{font-size:.98rem;color:var(--pl-text-muted);line-height:1.8;margin-bottom:1.1rem}
+.section-dark .section-content p{color:rgba(255,255,255,.68)}
+
+.content-list{display:flex;flex-direction:column;gap:1rem;margin:1.8rem 0 2rem}
+.content-li{display:flex;gap:.9rem;align-items:flex-start;padding:1.1rem 1.2rem;background:linear-gradient(135deg,rgba(0,149,176,.06),rgba(157,141,189,.03));border-left:3px solid var(--pl-teal);border-radius:var(--r-md);font-size:.95rem;color:var(--pl-text-dark);line-height:1.6;box-shadow:var(--shadow-xs);transition:all .2s}
+.content-li:hover{transform:translateX(4px);background:linear-gradient(135deg,rgba(0,149,176,.1),rgba(157,141,189,.06))}
+.section-dark .content-li{background:linear-gradient(135deg,rgba(165,241,244,.08),rgba(157,141,189,.04));color:rgba(255,255,255,.78)}
+.content-li strong{color:var(--pl-text-heading);font-weight:700}
+.section-dark .content-li strong{color:var(--pl-teal-light)}
+
+.intro-box{background:linear-gradient(135deg,var(--pl-purple-pale),var(--pl-teal-pale));border-radius:var(--r-xl);padding:2.5rem;margin-bottom:2rem;border:1px solid rgba(0,149,176,.15);box-shadow:var(--shadow-sm)}
+.intro-box p:last-child{margin-bottom:0}
+
+.philosophy-grid{display:grid;grid-template-columns:1fr;gap:1.5rem;margin-top:2rem}
+.philosophy-item{background:var(--pl-card-bg);border:1px solid var(--pl-card-border);border-radius:var(--r-lg);padding:2.2rem;box-shadow:var(--shadow-xs);transition:all .3s;position:relative;overflow:hidden}
+.philosophy-item::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--pl-teal),var(--pl-purple-accent));transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.philosophy-item:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:rgba(0,149,176,.2)}
+.philosophy-item:hover::before{transform:scaleX(1)}
+.philosophy-item h3{font-family:var(--font-head);font-size:1.15rem;font-weight:700;color:var(--pl-text-heading);margin-bottom:.75rem;display:flex;align-items:center;gap:.8rem}
+.philosophy-item h3::before{content:'✓';width:32px;height:32px;background:linear-gradient(135deg,var(--pl-teal),#008da0);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;flex-shrink:0;box-shadow:0 2px 8px rgba(0,149,176,.3)}
+.philosophy-item p{font-size:.95rem;color:var(--pl-text-muted);line-height:1.75}
+
+.work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem;margin-top:2rem}
+.work-card{background:var(--pl-card-bg);border:1px solid var(--pl-card-border);border-radius:var(--r-lg);padding:2.2rem;box-shadow:var(--shadow-xs);transition:all .3s;position:relative;overflow:hidden}
+.work-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--card-bar,linear-gradient(90deg,var(--pl-teal),#008da0));transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.work-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:rgba(0,149,176,.2)}
+.work-card:hover::before{transform:scaleX(1)}
+.work-card h3{font-family:var(--font-head);font-size:1.15rem;font-weight:700;color:var(--pl-text-heading);margin-bottom:1rem;display:flex;align-items:center;gap:.7rem}
+.work-card h3::before{content:'→';width:32px;height:32px;background:linear-gradient(135deg,var(--pl-purple-pale),var(--pl-teal-pale));color:var(--pl-text-heading);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:700;flex-shrink:0}
+.work-card p{font-size:.95rem;color:var(--pl-text-muted);line-height:1.75}
+
+.who-grid{display:grid;grid-template-columns:1fr;gap:1.4rem;margin-top:2rem}
+.who-item{background:var(--pl-card-bg);border:1px solid var(--pl-card-border);border-radius:var(--r-lg);padding:1.8rem;display:flex;gap:1.2rem;align-items:flex-start;transition:all .2s;box-shadow:var(--shadow-xs)}
+.who-item:hover{transform:translateX(3px);box-shadow:var(--shadow-sm);border-color:rgba(0,149,176,.15)}
+.who-item::before{content:'→';font-size:1.5rem;flex-shrink:0;opacity:.6}
+.who-item p{font-size:.95rem;color:var(--pl-text-muted);line-height:1.75}
+.who-item strong{color:var(--pl-teal);font-weight:700}
+
+.cta-actions{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:2.5rem}
+footer{background:var(--pl-bg-dark);padding:4rem 4rem 2rem;border-top:1px solid rgba(255,255,255,.05)}
+.ft-grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.ft-logo{height:44px;width:auto;margin-bottom:.65rem;filter:brightness(0) invert(1);opacity:.7}
+.ft-brand p{font-size:.83rem;line-height:1.76;color:rgba(255,255,255,.35);max-width:255px;margin-bottom:1.4rem}
+.ft-nl-lbl{font-family:var(--font-head);font-size:.67rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.32);display:block;margin-bottom:.5rem}
+.ft-nl{display:flex;gap:.4rem;margin-bottom:1.3rem}
+.ft-nl input{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-sm);color:#fff;font-family:var(--font-body);font-size:.79rem;padding:.48rem .78rem;outline:none;transition:border-color .2s}
+.ft-nl input::placeholder{color:rgba(255,255,255,.22)}
+.ft-nl input:focus{border-color:var(--pl-teal)}
+.ft-nl button{background:var(--pl-teal);color:#0D3232;border:none;border-radius:var(--r-sm);font-family:var(--font-head);font-weight:700;font-size:.75rem;padding:.48rem .85rem;cursor:pointer;transition:background .2s;white-space:nowrap}
+.ft-nl button:hover{background:var(--pl-teal-hover)}
+.ft-soc{display:flex;gap:.45rem}
+.soc{width:32px;height:32px;background:rgba(255,255,255,.05);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:.78rem;transition:background .2s;text-decoration:none;color:rgba(255,255,255,.4)}
+.soc:hover{background:var(--pl-teal);color:#0D3232}
+.ft-col h5{color:rgba(255,255,255,.72);font-family:var(--font-head);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.1rem}
+.ft-col ul{list-style:none}
+.ft-col li{margin-bottom:.52rem}
+.ft-col a{color:rgba(255,255,255,.37);font-size:.82rem;transition:color .2s}
+.ft-col a:hover{color:var(--pl-teal-light)}
+.ft-btm{max-width:1240px;margin:0 auto;border-top:1px solid rgba(255,255,255,.06);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+.ft-btm p{font-size:.74rem;color:rgba(255,255,255,.22)}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:960px){
+  nav{padding:0 1.5rem}
+  .page-hero{padding:4rem 1.5rem 5rem}
+  .section-lg,.section-md{padding-left:1.5rem;padding-right:1.5rem}
+  .work-grid{grid-template-columns:1fr}
+  footer{padding:3rem 1.5rem 1.5rem}
+  .ft-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  nav .nav-links{display:none}
+  .ft-grid{grid-template-columns:1fr}
+  .cta-actions{flex-direction:column;align-items:center}
+  .cta-actions .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="announce">✨ Free Resource: <a href="https://thepurplelalulife.notion.site/i-tried-my-best-productivity-pack" target="_blank">The "I Tried My Best" Productivity Pack — grab it free →</a></div>
+
+<nav id="nav">
+  <a href="index.html" class="nav-logo"><img src="purplelalu-logo-transparent.png" alt="PurpleLalu"></a>
+  <ul class="nav-links">
+    <li><a href="services.html">Services</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="course.html">Course</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html" class="nav-cta">Work With Me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="page-hero">
+  <div class="ph-inner">
+    <h1>About Sabrina — Workflow Architect &amp; Productivity Systems Designer</h1>
+    <p class="hero-sub">I design practical, flexible systems that help real people get their work, life, and ideas under control.</p>
+  </div>
+</div>
+
+<!-- SECTION 1: HERO INTRO -->
+<section class="section-lg section-main">
+  <div class="section-inner reveal">
+    <div class="intro-box">
+      <div class="section-content">
+        <h2>I'm Sabrina, the creator of PurpleLalu.</h2>
+        <p>I help overwhelmed, creative, ambitious humans build workflows and productivity systems that actually work in real life—not just in a perfectly lit planner or a YouTube routine.</p>
+        <p style="margin-bottom:0"><strong>My work sits at the intersection of:</strong></p>
+      </div>
+    </div>
+    <div class="content-list">
+      <div class="content-li"><strong>Clear, logical workflows</strong> that flow naturally from chaos to clarity</div>
+      <div class="content-li"><strong>Flexible, modular systems</strong> that adapt when life gets weird</div>
+      <div class="content-li"><strong>Realistic expectations</strong> about energy, time, and focus</div>
+    </div>
+    <p style="font-size:1.02rem;color:var(--pl-text-heading);line-height:1.8"><strong>I don't believe in "fixing" you.</strong> I believe in designing systems that fit you.</p>
+  </div>
+</section>
+
+<!-- SECTION 2: DEEPER STORY -->
+<section class="section-lg section-secondary">
+  <div class="section-inner reveal">
+    <div class="section-content">
+      <h2>How I Got Here</h2>
+      <p>I didn't become a "productivity person" because everything in my life was neat and color‑coded. I became obsessed with systems because, without them, everything fell apart.</p>
+      <p style="margin-bottom:2rem;font-weight:600;color:var(--pl-text-heading)">I've been the person with:</p>
+    </div>
+    <div class="content-list">
+      <div class="content-li">47 tabs open</div>
+      <div class="content-li">6 notebooks half‑filled</div>
+      <div class="content-li">3 project management tools abandoned</div>
+      <div class="content-li">A brain full of ideas and zero follow‑through</div>
+    </div>
+    <p style="margin-top:2rem;margin-bottom:1.5rem">I tried every planner, app, and method I could find. Some worked for a week. Most didn't work at all.</p>
+    <p style="margin-bottom:2rem;font-weight:600;color:var(--pl-text-heading)">So instead of forcing myself into systems that weren't built for me, I started building my own—ones that:</p>
+    <div class="content-list">
+      <div class="content-li">Respected my energy</div>
+      <div class="content-li">Reduced decision fatigue</div>
+      <div class="content-li">Made it easier to start</div>
+      <div class="content-li">Made it harder to drop the ball</div>
+    </div>
+    <p style="margin-top:2rem">PurpleLalu grew out of that process: a place to turn messy, overloaded lives into something more structured, sustainable, and calm.</p>
+  </div>
+</section>
+
+<!-- SECTION 3: PHILOSOPHY -->
+<section class="section-lg section-alt1">
+  <div class="section-inner reveal">
+    <div class="section-content">
+      <h2>My Philosophy on Productivity</h2>
+      <p>Most productivity advice assumes you're a robot with unlimited focus and zero interruptions. I assume you're a human—with a brain, a body, responsibilities, and days that don't go as planned.</p>
+      <p style="margin-bottom:2rem">So my systems are built around a few core beliefs:</p>
+      
+      <div class="philosophy-grid">
+        <div class="philosophy-item reveal">
+          <h3>Systems should bend, not break</h3>
+          <p>If your routine collapses the moment life gets weird, it's not a good system. Good systems are designed with slack built in.</p>
+        </div>
+        <div class="philosophy-item reveal">
+          <h3>Clarity beats complexity</h3>
+          <p>You don't need a 27‑step workflow. You need to know what to do next. Simplicity is a feature, not a limitation.</p>
+        </div>
+        <div class="philosophy-item reveal">
+          <h3>Your brain is not the problem</h3>
+          <p>The problem is trying to use tools and methods that weren't designed for how you think. The right system fits you, not the other way around.</p>
+        </div>
+        <div class="philosophy-item reveal">
+          <h3>Small, repeatable workflows win</h3>
+          <p>Tiny, consistent systems beat big, dramatic overhauls every time. Momentum compounds.</p>
+        </div>
+        <div class="philosophy-item reveal">
+          <h3>My goal isn't to make you "more disciplined"</h3>
+          <p>My goal is to make it easier for you to do what matters. When friction drops, momentum rises.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: WHAT I BUILD -->
+<section class="section-lg section-alt2">
+  <div class="section-inner reveal">
+    <div class="section-content">
+      <h2>What I Build</h2>
+      <p>I design systems that connect the dots between your ideas, your responsibilities, and your actual capacity. That usually looks like:</p>
+      
+      <div class="work-grid">
+        <div class="work-card reveal">
+          <h3>Workflow Maps</h3>
+          <p>Show how your tasks, projects, and responsibilities flow from idea → action → done. No more lost threads.</p>
+        </div>
+        <div class="work-card reveal">
+          <h3>Dashboards &amp; Command Centers</h3>
+          <p>Give you a clear view of what matters right now. One place to look, not five tabs.</p>
+        </div>
+        <div class="work-card reveal">
+          <h3>Templates &amp; Checklists</h3>
+          <p>Reduce decision fatigue and make starting easier. Decision-making energy goes to creative work.</p>
+        </div>
+        <div class="work-card reveal">
+          <h3>Routines &amp; Rhythms</h3>
+          <p>Support your energy instead of fighting it. Systems that work with your natural cycles, not against them.</p>
+        </div>
+        <div class="work-card reveal">
+          <h3>Implementation Support</h3>
+          <p>Your system doesn't just look good—it actually gets used. Accountability and guidance included.</p>
+        </div>
+        <div class="work-card reveal">
+          <h3>Custom Solutions</h3>
+          <p>Sometimes it's a full life dashboard. Sometimes it's a business command center. Sometimes it's one powerful workflow that changes everything.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: WHO I WORK WITH -->
+<section class="section-lg section-alt3">
+  <div class="section-inner reveal">
+    <div class="section-content">
+      <h2>Who I Work With</h2>
+      <p>I work best with people who are smart, creative, and a little overloaded. People who are capable—but tired of feeling behind.</p>
+      <p style="margin-bottom:1.8rem">That often includes:</p>
+      
+      <div class="who-grid">
+        <div class="who-item reveal">
+          <p><strong>Solopreneurs and service providers</strong> building a business without a team behind them</p>
+        </div>
+        <div class="who-item reveal">
+          <p><strong>Content creators and multi‑passionate builders</strong> juggling multiple projects and audiences</p>
+        </div>
+        <div class="who-item reveal">
+          <p><strong>Parents juggling family, work, and life admin</strong> who need their system to bend with their life</p>
+        </div>
+        <div class="who-item reveal">
+          <p><strong>People who've tried "all the systems"</strong> and none of them stuck (yet)</p>
+        </div>
+      </div>
+      <p style="margin-top:1.8rem"><strong>You don't have to be organized to work with me.</strong> You just have to be ready to stop doing it the hard way.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: ADHD-FRIENDLY -->
+<section class="section-lg section-main">
+  <div class="section-inner reveal">
+    <div class="section-content">
+      <h2>ADHD‑Friendly by Design</h2>
+      <p>A lot of my work is naturally ADHD‑friendly—not because I set out to build "ADHD systems," but because I design for real brains, real distractions, and real emotional cycles.</p>
+      <p style="margin-bottom:2rem;font-weight:600;color:var(--pl-text-heading)">I think about:</p>
+    </div>
+    <div class="content-list">
+      <div class="content-li">How hard it is to start <strong>(activation energy is real)</strong></div>
+      <div class="content-li">How easy it is to forget <strong>(external systems, not willpower)</strong></div>
+      <div class="content-li">How quickly overwhelm can shut everything down <strong>(reset buttons matter)</strong></div>
+      <div class="content-li">How motivation comes in waves, not schedules <strong>(systems that work with energy rhythms)</strong></div>
+    </div>
+    
+    <p style="margin-top:2rem;font-size:1rem;color:var(--pl-text-heading);line-height:1.8">If you have ADHD (diagnosed or suspected), you'll probably feel <strong>seen</strong> in the way I design systems. If you don't, you'll still get systems that are flexible, forgiving, and sustainable.</p>
+  </div>
+</section>
+
+<!-- SECTION 7: SOFT CTA -->
+<section class="cta-section">
+  <div class="cta-inner reveal">
+    <div class="eyebrow light">Let's Build Your System</div>
+    <h2>Ready to Stop Doing It the Hard Way?</h2>
+    <p>If you're tired of trying to "be more disciplined" and ready to build workflows that actually support you, we can do this together.</p>
+    
+    <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-xl);padding:2.5rem;margin:2.8rem 0;text-align:left;backdrop-filter:blur(10px)">
+      <p style="color:rgba(255,255,255,.9);margin-bottom:1.8rem;font-size:1rem"><strong style="color:var(--pl-teal-light);font-size:1.05rem">You can:</strong></p>
+      <div style="display:grid;grid-template-columns:1fr;gap:1.3rem;margin-bottom:0">
+        <div style="display:flex;align-items:flex-start;gap:1rem;padding:1.2rem 1.4rem;background:rgba(255,255,255,.04);border-left:3px solid var(--pl-teal-light);border-radius:var(--r-md);color:rgba(255,255,255,.88)">
+          <span style="width:28px;height:28px;background:linear-gradient(135deg,var(--pl-teal),#008da0);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:800;flex-shrink:0;box-shadow:0 2px 8px rgba(0,149,176,.4)">✓</span>
+          <div>
+            <div style="font-weight:700;font-family:var(--font-head);margin-bottom:.3rem">Book a Workflow Audit</div>
+            <div style="font-size:.9rem;color:rgba(255,255,255,.7)">Untangle your current chaos</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:1rem;padding:1.2rem 1.4rem;background:rgba(255,255,255,.04);border-left:3px solid var(--pl-teal-light);border-radius:var(--r-md);color:rgba(255,255,255,.88)">
+          <span style="width:28px;height:28px;background:linear-gradient(135deg,var(--pl-teal),#008da0);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:800;flex-shrink:0;box-shadow:0 2px 8px rgba(0,149,176,.4)">✓</span>
+          <div>
+            <div style="font-weight:700;font-family:var(--font-head);margin-bottom:.3rem">Build a Custom System</div>
+            <div style="font-size:.9rem;color:rgba(255,255,255,.7)">For your life or business</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:1rem;padding:1.2rem 1.4rem;background:rgba(255,255,255,.04);border-left:3px solid var(--pl-teal-light);border-radius:var(--r-md);color:rgba(255,255,255,.88)">
+          <span style="width:28px;height:28px;background:linear-gradient(135deg,var(--pl-teal),#008da0);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:800;flex-shrink:0;box-shadow:0 2px 8px rgba(0,149,176,.4)">✓</span>
+          <div>
+            <div style="font-weight:700;font-family:var(--font-head);margin-bottom:.3rem">Start with Templates</div>
+            <div style="font-size:.9rem;color:rgba(255,255,255,.7)">Something you can plug in today</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="cta-actions">
+      <a href="contact.html" class="btn btn-primary">Explore Ways to Work Together</a>
+      <div style="margin-top:2rem;text-align:center">
+        <p style="color:rgba(255,255,255,.8);font-size:.9rem;margin-bottom:1rem">Or get started with free tools:</p>
+        <a href="shop.html#freebies" class="btn btn-outline">Free Resources</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-grid">
+    <div class="ft-brand">
+      <img src="purplelalu-logo.png" alt="PurpleLalu" class="ft-logo">
+      <p>Productivity systems & workflow support for entrepreneurs who want clarity without the overwhelm.</p>
+      <div class="ft-nl-lbl">Stay in the loop</div>
+      <form class="ft-nl" name="newsletter-signup" method="POST" data-netlify="true">
+        <input type="email" name="email" placeholder="Your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+    <div class="ft-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="https://cal.com/purplelalu/systems-audit-clarity-session?overlayCalendar=true" target="_blank">Systems Audit</a></li>
+        <li><a href="https://cal.com/purplelalu/operations-reset-session?overlayCalendar=true" target="_blank">Operations Reset</a></li>
+        <li><a href="https://cal.com/purplelalu/workflow-sop-design-session?overlayCalendar=true" target="_blank">Workflow + SOP Design</a></li>
+        <li><a href="https://cal.com/purplelalu/content-visibility-strategy-session?overlayCalendar=true" target="_blank">Content Strategy</a></li>
+        <li><a href="https://cal.com/purplelalu/guided-focus-session-for-adhd-overwhelmed-creators?overlayCalendar=true" target="_blank">Guided Focus</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h5>Resources</h5>
+      <ul>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="shop.html">Free Resources</a></li>
+        <li><a href="course.html">Finally Focused Course</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h5>Connect</h5>
+      <ul>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="https://cal.com/purplelalu/systems-audit-clarity-session?overlayCalendar=true" target="_blank">Book a Call</a></li>
+        <li><a href="https://linkedin.com/in/purplelalu" target="_blank">LinkedIn</a></li>
+        <li><a href="https://twitter.com/purplelalu" target="_blank">X</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-btm">
+    <p>&copy; 2024 PurpleLalu. All rights reserved.</p>
+    <div class="ft-soc">
+      <a href="https://linkedin.com/in/purplelalu" class="soc" target="_blank">in</a>
+      <a href="https://twitter.com/purplelalu" class="soc" target="_blank">𝕏</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const nav=document.getElementById('nav');
+  window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>40));
+  const reveals=document.querySelectorAll('.reveal');
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>{e.target.classList.add('visible');obs.unobserve(e.target)},(i%4)*80)}});
+  },{threshold:.1});
+  reveals.forEach(r=>obs.observe(r));
+</script>
+</body>
+</html>
+
+

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A practical 6-module course for building follow-through, calmer systems, and ADHD-friendly support in real life.">
+<title>Finally Focused Course | PurpleLalu</title>
+<link rel="icon" type="image/png" href="purplelalu-favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --purple:#2D1B69;--purple-accent:#4A33A5;--purple-mid:#3A2385;
+  --purple-soft:#7B5EA7;--purple-pale:#E8E2F5;
+  --teal:#2ABFBF;--teal-hover:#23A6A6;--teal-light:#7ADEDB;--teal-pale:#E6F8F8;
+  --bg-main:#F4F1FA;--bg-secondary:#E8E2F5;--bg-dark:#2D1B69;--bg-dark-2:#241557;
+  --card-bg:#F9F7FD;--card-border:#E6E1F5;
+  --text-dark:#2B2B2B;--text-heading:#2D1B69;--text-muted:#6B6080;
+  --text-light:#CEBFE9;--text-light-2:#E6E1F5;--gold:#D4A844;
+  --font-head:'Outfit',sans-serif;--font-body:'Inter',sans-serif;
+  --r-sm:8px;--r-md:12px;--r-lg:18px;--r-xl:24px;--r-pill:100px;
+  --shadow-sm:0 2px 8px rgba(45,27,105,.07);
+  --shadow-md:0 8px 28px rgba(45,27,105,.1);
+  --shadow-lg:0 16px 44px rgba(45,27,105,.14);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg-main);color:var(--text-dark);line-height:1.6;overflow-x:hidden}
+a{color:var(--teal);text-decoration:none;transition:color .2s}
+a:hover{color:var(--teal-hover)}
+img{max-width:100%;display:block}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.announce{background:linear-gradient(90deg,var(--purple),var(--purple-mid));color:var(--text-light-2);text-align:center;padding:.55rem 1.5rem;font-family:var(--font-head);font-size:.78rem;font-weight:500}
+.announce a{color:var(--gold);font-weight:700;border-bottom:1px solid rgba(212,168,68,.35)}
+nav{position:sticky;top:0;z-index:100;background:linear-gradient(180deg,var(--purple),var(--purple-mid));display:flex;align-items:center;justify-content:space-between;padding:0 4rem;height:78px;box-shadow:0 2px 20px rgba(0,0,0,.25);transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 4px 28px rgba(0,0,0,.35)}
+.nav-logo img{height:56px;width:auto}
+.nav-links{display:flex;align-items:center;gap:.1rem;list-style:none}
+.nav-links a{color:var(--text-light);font-family:var(--font-head);font-size:.88rem;font-weight:500;padding:.45rem .9rem;border-radius:var(--r-sm);transition:background .2s,color .2s}
+.nav-links a:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav-cta{background:var(--teal)!important;color:#0D3232!important;font-weight:700!important;padding:.5rem 1.3rem!important;border-radius:var(--r-md)!important;box-shadow:0 3px 14px rgba(42,191,191,.32)}
+.nav-cta:hover{background:var(--teal-hover)!important;transform:translateY(-1px)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--font-head);font-weight:600;font-size:.95rem;padding:.75rem 1.75rem;border-radius:var(--r-md);cursor:pointer;transition:all .2s;border:none;text-decoration:none}
+.btn-teal{background:var(--teal);color:#0D3232;box-shadow:0 4px 16px rgba(42,191,191,.3)}
+.btn-teal:hover{background:var(--teal-hover);transform:translateY(-2px);color:#0D3232}
+.btn-outline{background:transparent;color:var(--purple-accent);border:2px solid var(--purple-accent)}
+.btn-outline:hover{background:var(--purple-pale);transform:translateY(-1px)}
+.btn-outline-light{background:transparent;color:var(--text-light-2);border:2px solid rgba(255,255,255,.3)}
+.btn-outline-light:hover{background:rgba(255,255,255,.08);color:white}
+.btn-purple{background:var(--purple-accent);color:white;box-shadow:0 4px 18px rgba(74,51,165,.35)}
+.btn-purple:hover{background:var(--purple);transform:translateY(-2px);color:white}
+.btn-light{background:var(--text-light-2);color:var(--purple)}
+.btn-light:hover{background:white;transform:translateY(-1px)}
+.btn-sm{font-size:.82rem;padding:.5rem 1.1rem}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--font-head);font-size:.7rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--teal);margin-bottom:.85rem}
+.eyebrow::before{content:'';width:22px;height:2px;background:var(--teal);border-radius:2px}
+.eyebrow.on-dark{color:var(--teal-light)}
+.eyebrow.on-dark::before{background:var(--teal-light)}
+.section-lg{padding:5.5rem 4rem}
+.section-md{padding:4rem 4rem}
+.section-inner{max-width:1240px;margin:0 auto}
+.section-main{background:var(--bg-main)}
+.section-secondary{background:var(--bg-secondary)}
+.sh{margin-bottom:3rem}
+.sh h2{font-family:var(--font-head);font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;color:var(--text-heading);letter-spacing:-.022em;margin-bottom:.6rem}
+.sh p{color:var(--text-muted);font-size:.97rem;max-width:520px;line-height:1.72}
+.sh.center{text-align:center}
+.sh.center p{margin-left:auto;margin-right:auto}
+.cta-section{background:linear-gradient(180deg,var(--bg-dark),var(--purple-mid));padding:5rem 4rem;text-align:center;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;top:-20%;left:30%;width:40%;height:140%;background:radial-gradient(ellipse,rgba(74,51,165,.2) 0%,transparent 70%);pointer-events:none}
+.cta-inner{position:relative;z-index:1;max-width:640px;margin:0 auto}
+.cta-section h2{font-family:var(--font-head);font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;color:var(--text-light-2);margin-bottom:.75rem;letter-spacing:-.02em}
+.cta-section p{color:rgba(255,255,255,.62);font-size:.97rem;line-height:1.72;margin-bottom:2rem}
+footer{background:var(--bg-dark);padding:4rem 4rem 2rem;border-top:1px solid rgba(255,255,255,.05)}
+.ft-grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.ft-logo{height:44px;width:auto;margin-bottom:.65rem;filter:brightness(0) invert(1);opacity:.7}
+.ft-brand p{font-size:.83rem;line-height:1.76;color:rgba(255,255,255,.35);max-width:255px;margin-bottom:1.4rem}
+.ft-nl-label{font-family:var(--font-head);font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);display:block;margin-bottom:.55rem}
+.ft-nl-form{display:flex;gap:.45rem;margin-bottom:1.4rem}
+.ft-nl-form input{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-sm);color:white;font-family:var(--font-body);font-size:.8rem;padding:.5rem .8rem;outline:none;transition:border-color .2s}
+.ft-nl-form input::placeholder{color:rgba(255,255,255,.25)}
+.ft-nl-form input:focus{border-color:var(--teal)}
+.ft-nl-form button{background:var(--teal);color:#0D3232;border:none;border-radius:var(--r-sm);font-family:var(--font-head);font-weight:700;font-size:.76rem;padding:.5rem .85rem;cursor:pointer;white-space:nowrap;transition:background .2s}
+.ft-nl-form button:hover{background:var(--teal-hover)}
+.ft-socials{display:flex;gap:.5rem}
+.soc{width:32px;height:32px;background:rgba(255,255,255,.05);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:.8rem;transition:background .2s;text-decoration:none;color:rgba(255,255,255,.5)}
+.soc:hover{background:var(--teal);color:#0D3232}
+.ft-col h5{color:rgba(255,255,255,.72);font-family:var(--font-head);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.1rem}
+.ft-col ul{list-style:none}
+.ft-col li{margin-bottom:.52rem}
+.ft-col a{color:rgba(255,255,255,.38);font-size:.82rem;transition:color .2s}
+.ft-col a:hover{color:var(--teal-light)}
+.ft-btm{max-width:1240px;margin:0 auto;border-top:1px solid rgba(255,255,255,.06);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+.ft-btm p{font-size:.74rem;color:rgba(255,255,255,.22)}
+@media(max-width:960px){
+  nav{padding:0 1.5rem}
+  .nav-links{display:none}
+  .section-lg,.section-md{padding-left:1.5rem;padding-right:1.5rem}
+  footer{padding:3rem 1.5rem 1.5rem}
+  .ft-grid{grid-template-columns:1fr 1fr}
+  .cta-section{padding:3.5rem 1.5rem}
+}
+@media(max-width:600px){.ft-grid{grid-template-columns:1fr}}
+</style>
+<style>
+.course-hero{background:linear-gradient(160deg,var(--bg-dark) 0%,var(--purple-mid) 50%,#1a2a40 100%);padding:5.5rem 4rem 6rem;position:relative;overflow:hidden}
+.course-hero::before{content:'';position:absolute;top:-10%;right:-5%;width:55%;height:130%;background:radial-gradient(ellipse,rgba(42,191,191,.08) 0%,transparent 65%);pointer-events:none}
+.ch-inner{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;position:relative;z-index:1}
+.ch-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(212,168,68,.15);border:1px solid rgba(212,168,68,.3);color:var(--gold);font-family:var(--font-head);font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .8rem;border-radius:var(--r-pill);margin-bottom:1rem}
+.ch-inner h1{font-family:var(--font-head);font-size:clamp(2rem,3.5vw,3rem);font-weight:900;color:var(--text-light-2);line-height:1.12;letter-spacing:-.03em;margin-bottom:1rem}
+.ch-inner h1 em{font-style:normal;color:var(--teal-light)}
+.ch-sub{font-size:.97rem;color:rgba(255,255,255,.62);line-height:1.78;margin-bottom:1.8rem;max-width:480px}
+.ch-stats{display:flex;gap:2rem;margin-bottom:2rem;flex-wrap:wrap}
+.chs{text-align:left}
+.chs-n{font-family:var(--font-head);font-size:1.6rem;font-weight:900;color:var(--teal-light);display:block;line-height:1}
+.chs-l{font-size:.7rem;color:rgba(255,255,255,.42);text-transform:uppercase;letter-spacing:.08em;margin-top:.2rem}
+.pricing-card{background:var(--card-bg);border-radius:var(--r-xl);padding:2.5rem;box-shadow:var(--shadow-lg);border:1px solid var(--card-border)}
+.pc-title{font-family:var(--font-head);font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:1.2rem}
+.pricing-options{display:flex;flex-direction:column;gap:.65rem;margin-bottom:1.5rem}
+.po{border:2px solid var(--card-border);border-radius:var(--r-md);padding:1rem 1.2rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:all .2s;background:white}
+.po:hover,.po.selected{border-color:var(--teal);background:var(--teal-pale)}
+.po-label{font-family:var(--font-head);font-size:.88rem;font-weight:700;color:var(--text-heading)}
+.po-sub{font-size:.74rem;color:var(--text-muted);margin-top:.1rem}
+.po-price{font-family:var(--font-head);font-size:1.1rem;font-weight:800;color:var(--purple-accent)}
+.po-price .save{font-size:.62rem;background:var(--teal);color:#0D3232;padding:.08rem .38rem;border-radius:3px;font-weight:700;margin-left:.3rem;vertical-align:middle}
+.modules-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.mod-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--r-md);padding:1.4rem;transition:all .3s;position:relative}
+.mod-card:hover{box-shadow:var(--shadow-md);border-color:rgba(42,191,191,.25)}
+.mod-num{font-family:var(--font-head);font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:.4rem}
+.mod-card h4{font-family:var(--font-head);font-size:.92rem;font-weight:700;color:var(--text-heading);margin-bottom:.4rem;line-height:1.35}
+.mod-card p{font-size:.78rem;color:var(--text-muted);line-height:1.65;margin-bottom:.85rem}
+.mod-price{font-family:var(--font-head);font-size:.82rem;font-weight:700;color:var(--purple-accent)}
+.who-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.who-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--r-lg);padding:1.5rem;border-left:3px solid var(--teal)}
+.who-card h4{font-family:var(--font-head);font-size:.92rem;font-weight:700;color:var(--text-heading);margin-bottom:.4rem}
+.who-card p{font-size:.82rem;color:var(--text-muted);line-height:1.7}
+.guarantee-box{background:linear-gradient(135deg,var(--teal-pale),var(--purple-pale));border:1px solid rgba(42,191,191,.25);border-radius:var(--r-xl);padding:2.5rem 3rem;display:flex;align-items:center;gap:2rem}
+.gb-icon{font-size:3rem;flex-shrink:0}
+.gb-text h3{font-family:var(--font-head);font-size:1.1rem;font-weight:800;color:var(--text-heading);margin-bottom:.4rem}
+.gb-text p{font-size:.86rem;color:var(--text-muted);line-height:1.72}
+@media(max-width:960px){
+  .course-hero{padding:3.5rem 1.5rem 4rem}
+  .ch-inner{grid-template-columns:1fr;gap:3rem}
+  .modules-grid{grid-template-columns:1fr}
+  .who-grid{grid-template-columns:1fr 1fr}
+  .guarantee-box{flex-direction:column;text-align:center;padding:2rem}
+  .section-lg,.section-md{padding-left:1.5rem;padding-right:1.5rem}
+}
+@media(max-width:600px){.who-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="announce">✨ Free Resource: <a href="shop.html">ADHD-Friendly Weekly Planner — grab it free →</a></div>
+<nav id="nav">
+  <a href="index.html" class="nav-logo"><img src="purplelalu-logo-transparent.png" alt="PurpleLalu"></a>
+  <ul class="nav-links">
+    <li><a href="services.html">Services</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="course.html">Course</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html" class="nav-cta">Work With Me</a></li>
+  </ul>
+</nav>
+
+<!-- COURSE HERO -->
+<div class="course-hero">
+  <div class="ch-inner">
+    <div>
+      <div class="ch-badge">🎓 Available Now</div>
+      <h1>Finally Focused:<br><em>Practical Strategies</em> for Thriving with ADHD</h1>
+      <p class="ch-sub">Six modules of real, evidence-informed strategies for ADHD brains. No "just make a list" advice — these are actual tools for the way your brain actually works.</p>
+      <div class="ch-stats">
+        <div class="chs"><span class="chs-n">6</span><span class="chs-l">Modules</span></div>
+        <div class="chs"><span class="chs-n">$17</span><span class="chs-l">Per Module</span></div>
+        <div class="chs"><span class="chs-n">$45</span><span class="chs-l">Foundations Pack (1–3)</span></div>
+        <div class="chs"><span class="chs-n">$70</span><span class="chs-l">Full Course</span></div>
+      </div>
+      <a href="https://gamma.app/docs/yoa0nwal2uuh9n3" target="_blank" rel="noopener" class="btn btn-teal">Start with Module 1</a>
+    </div>
+    <div>
+      <div class="pricing-card">
+        <div class="pc-title">Choose Your Path</div>
+        <div class="pricing-options">
+          <div class="po selected">
+            <div><div class="po-label">Full Course</div><div class="po-sub">All 6 modules — complete system</div></div>
+            <div class="po-price">$70 <span class="save">BEST VALUE</span></div>
+          </div>
+          <div class="po">
+            <div><div class="po-label">Foundations Pack</div><div class="po-sub">Modules 1–3 — start here</div></div>
+            <div class="po-price">$45</div>
+          </div>
+          <div class="po">
+            <div><div class="po-label">Individual Modules</div><div class="po-sub">Pick the one you need most</div></div>
+            <div class="po-price">$17 each</div>
+          </div>
+        </div>
+        <a href="contact.html" class="btn btn-purple" style="width:100%;justify-content:center">Join Waitlist — Coming Soon</a>
+        <p style="font-size:.72rem;color:var(--text-muted);text-align:center;margin-top:.75rem">Choose a module below and open it instantly in Gamma.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODULES -->
+<section class="section-lg section-secondary">
+  <div class="section-inner">
+    <div class="sh reveal">
+      <div class="eyebrow">Course Curriculum</div>
+      <h2>What's Inside the Course</h2>
+      <p>Six focused modules — buy individually or grab the full package. Each module is self-contained, so you can start wherever makes most sense for you.</p>
+    </div>
+    <div class="modules-grid">
+      <div class="mod-card reveal">
+        <div class="mod-num">Module 01 · Foundations</div>
+        <h4>Your Personalized ADHD Life Plan</h4>
+        <p>The neuroscience without the jargon. Learn how your brain actually works and why standard productivity advice consistently falls flat — then build from there.</p>
+        <span class="mod-price">$17 — or included in bundle</span>
+      </div>
+      <div class="mod-card reveal">
+        <div class="mod-num">Module 02 · Focus</div>
+        <h4>Building Focus Systems That Stick</h4>
+        <p>Time blocking, task batching, and environment design for ADHD brains. The goal isn't perfect focus — it's reducing the friction between you and getting started.</p>
+        <span class="mod-price">$17 — or included in bundle</span>
+      </div>
+      <div class="mod-card reveal">
+        <div class="mod-num">Module 03 · Task Management</div>
+        <h4>Getting Things Done Without the Guilt</h4>
+        <p>A task management framework that accounts for ADHD paralysis, interest-based motivation, and the reality that some days you just can't brain. Part of the Foundations Pack.</p>
+        <span class="mod-price">$17 — or included in Foundations Pack ($45)</span>
+      </div>
+      <div class="mod-card reveal">
+        <div class="mod-num">Module 04 · Energy</div>
+        <h4>Managing Energy, Not Just Time</h4>
+        <p>Map your energy patterns, build in strategic rest, and stop scheduling your hardest work during your lowest energy windows. Work with your rhythms, not against them.</p>
+        <span class="mod-price">$17 — or included in full course</span>
+      </div>
+      <div class="mod-card reveal">
+        <div class="mod-num">Module 05 · Routines</div>
+        <h4>Flexible Routines for Unpredictable Brains</h4>
+        <p>Routines that don't shatter when life happens. Learn to build anchors, reset quickly, and stop treating one missed day as a full restart.</p>
+        <span class="mod-price">$17 — or included in full course</span>
+      </div>
+      <div class="mod-card reveal">
+        <div class="mod-num">Module 06 · Sustainability</div>
+        <h4>Sustaining Momentum Long-Term</h4>
+        <p>How to maintain your systems, adapt when things change, and recognize when burnout is creeping in before it derails everything you've built.</p>
+        <span class="mod-price">$17 — or included in full course</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO IT'S FOR -->
+<section class="section-lg section-main">
+  <div class="section-inner">
+    <div class="sh center reveal">
+      <div class="eyebrow">Is This For You?</div>
+      <h2>This Course Is Built For…</h2>
+    </div>
+    <div class="who-grid">
+      <div class="who-card reveal">
+        <h4>ADHD Entrepreneurs</h4>
+        <p>Running a business with an ADHD brain is a whole thing. This course speaks your language and works with how you actually operate.</p>
+      </div>
+      <div class="who-card reveal">
+        <h4>The "Started 14 Systems" Person</h4>
+        <p>If you've tried every productivity method and nothing sticks — it's not you, it's the method. This course explains why and builds something that actually will.</p>
+      </div>
+      <div class="who-card reveal">
+        <h4>Diagnosed or Self-Identifying</h4>
+        <p>Whether you have a formal ADHD diagnosis or just know your brain works differently, the strategies here are built for that reality.</p>
+      </div>
+      <div class="who-card reveal">
+        <h4>The Overwhelmed Creative</h4>
+        <p>Too many ideas, not enough follow-through? This course helps you build the container for your creativity so it doesn't eat you alive.</p>
+      </div>
+      <div class="who-card reveal">
+        <h4>Parents &amp; Caregivers</h4>
+        <p>Managing your own ADHD while also managing everything else is a unique challenge. This course was written with that reality in mind.</p>
+      </div>
+      <div class="who-card reveal">
+        <h4>Anyone Tired of "Just Try Harder"</h4>
+        <p>If you're exhausted by productivity content that assumes everyone's brain works the same way — this is for you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section class="section-md section-secondary">
+  <div class="section-inner">
+    <div class="guarantee-box reveal">
+      <div class="gb-icon">🛡️</div>
+      <div class="gb-text">
+        <h3>No-Nonsense Guarantee</h3>
+        <p>If you purchase a module or the full course and feel it didn't deliver real value, reach out within 7 days of purchase and we'll make it right. See the <a href="refund-policy.html">Refund Policy</a> for full details. This isn't "good luck figuring it out" content — it's meant to actually help.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FREE RESOURCES LINK -->
+<section class="cta-section">
+  <div class="cta-inner reveal">
+    <div class="eyebrow on-dark">Not ready to buy yet?</div>
+    <h2>Start With Something Free</h2>
+    <p>Grab the free ADHD-Friendly Weekly Planner, Daily One Thing Tracker, or AI Prompt Pack — all on the Notion Marketplace, no email required.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <a href="https://www.notion.so/marketplace/templates/daily-one-thing-tracker?from=notion_template_gallery" target="_blank" class="btn btn-teal">Daily One Thing Tracker →</a>
+      <a href="https://www.notion.com/templates/10-ai-prompts-for-adhd-friendly-workflows" target="_blank" class="btn btn-outline-light">10 AI Prompts Pack →</a>
+    </div>
+  </div>
+</section>
+
+<script>
+document.querySelectorAll('.po').forEach(po=>{
+  po.addEventListener('click',()=>{
+    document.querySelectorAll('.po').forEach(p=>p.classList.remove('selected'));
+    po.classList.add('selected');
+  });
+});
+</script>
+<footer>
+  <div class="ft-grid">
+    <div class="ft-brand">
+      <img src="purplelalu-logo.png" alt="PurpleLalu" class="ft-logo">
+      <p>Productivity systems & workflow support for entrepreneurs who want clarity without the overwhelm.</p>
+      <div class="ft-nl-lbl">Stay in the loop</div>
+      <form class="ft-nl" name="newsletter-signup" method="POST" data-netlify="true">
+        <input type="email" name="email" placeholder="Your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+    <div class="ft-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="https://cal.com/purplelalu/systems-audit-clarity-session?overlayCalendar=true" target="_blank">Systems Audit</a></li>
+        <li><a href="https://cal.com/purplelalu/operations-reset-session?overlayCalendar=true" target="_blank">Operations Reset</a></li>
+        <li><a href="https://cal.com/purplelalu/workflow-sop-design-session?overlayCalendar=true" target="_blank">Workflow + SOP Design</a></li>
+        <li><a href="https://cal.com/purplelalu/content-visibility-strategy-session?overlayCalendar=true" target="_blank">Content Strategy</a></li>
+        <li><a href="https://cal.com/purplelalu/guided-focus-session-for-adhd-overwhelmed-creators?overlayCalendar=true" target="_blank">Guided Focus</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h5>Resources</h5>
+      <ul>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="shop.html">Free Resources</a></li>
+        <li><a href="course.html">Finally Focused Course</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h5>Connect</h5>
+      <ul>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="https://cal.com/purplelalu/systems-audit-clarity-session?overlayCalendar=true" target="_blank">Book a Call</a></li>
+        <li><a href="https://linkedin.com/in/purplelalu" target="_blank">LinkedIn</a></li>
+        <li><a href="https://twitter.com/purplelalu" target="_blank">X</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-btm">
+    <p>&copy; 2024 PurpleLalu. All rights reserved.</p>
+    <div class="ft-soc">
+      <a href="https://linkedin.com/in/purplelalu" class="soc" target="_blank">in</a>
+      <a href="https://twitter.com/purplelalu" class="soc" target="_blank">𝕏</a>
+    </div>
+  </div>
+</footer>
+<script>
+  const nav=document.getElementById('nav');
+  window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>40));
+  const reveals=document.querySelectorAll('.reveal');
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>{e.target.classList.add('visible');obs.unobserve(e.target)},(i%4)*80)}});
+  },{threshold:.1});
+  reveals.forEach(r=>obs.observe(r));
+</script>
+</body>
+</html>
+
+

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Part 2 of the Finally Focused series: How to audit your current productivity systems and identify what needs to change.">
+<title>Finally Focused: Part 2 - Auditing Your Systems | PurpleLalu</title>
+<link rel="icon" type="image/png" href="purplelalu-favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --purple:#2D1B69;--purple-accent:#4A33A5;--purple-mid:#3A2385;
+  --purple-soft:#7B5EA7;--purple-pale:#E8E2F5;
+  --teal:#2ABFBF;--teal-hover:#23A6A6;--teal-light:#7ADEDB;--teal-pale:#E6F8F8;
+  --bg-main:#F4F1FA;--bg-secondary:#E8E2F5;--bg-dark:#2D1B69;--bg-dark-2:#241557;
+  --card-bg:#F9F7FD;--card-border:#E6E1F5;
+  --text-dark:#2B2B2B;--text-heading:#2D1B69;--text-muted:#6B6080;
+  --text-light:#CEBFE9;--text-light-2:#E6E1F5;--gold:#D4A844;
+  --font-head:'Outfit',sans-serif;--font-body:'Inter',sans-serif;
+  --r-sm:8px;--r-md:12px;--r-lg:18px;--r-xl:24px;--r-pill:100px;
+  --shadow-sm:0 2px 8px rgba(45,27,105,.07);
+  --shadow-md:0 8px 28px rgba(45,27,105,.1);
+  --shadow-lg:0 16px 44px rgba(45,27,105,.14);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg-main);color:var(--text-dark);line-height:1.6;overflow-x:hidden}
+a{color:var(--teal);text-decoration:none;transition:color .2s}
+a:hover{color:var(--teal-hover)}
+img{max-width:100%;display:block}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.announce{background:linear-gradient(90deg,var(--purple),var(--purple-mid));color:var(--text-light-2);text-align:center;padding:.55rem 1.5rem;font-family:var(--font-head);font-size:.78rem;font-weight:500}
+.announce a{color:var(--gold);font-weight:700;border-bottom:1px solid rgba(212,168,68,.35)}
+nav{position:sticky;top:0;z-index:100;background:linear-gradient(180deg,var(--purple),var(--purple-mid));display:flex;align-items:center;justify-content:space-between;padding:0 4rem;height:78px;box-shadow:0 2px 20px rgba(0,0,0,.25);transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 4px 28px rgba(0,0,0,.35)}
+.nav-logo img{height:56px;width:auto}
+.nav-links{display:flex;align-items:center;gap:.1rem;list-style:none}
+.nav-links a{color:var(--text-light);font-family:var(--font-head);font-size:.88rem;font-weight:500;padding:.45rem .9rem;border-radius:var(--r-sm);transition:background .2s,color .2s}
+.nav-links a:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav-cta{background:var(--teal)!important;color:#0D3232!important;font-weight:700!important;padding:.5rem 1.3rem!important;border-radius:var(--r-md)!important;box-shadow:0 3px 14px rgba(42,191,191,.32)}
+.nav-cta:hover{background:var(--teal-hover)!important;transform:translateY(-1px)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--font-head);font-weight:600;font-size:.95rem;padding:.75rem 1.75rem;border-radius:var(--r-md);cursor:pointer;transition:all .2s;border:none;text-decoration:none}
+.btn-teal{background:var(--teal);color:#0D3232;box-shadow:0 4px 16px rgba(42,191,191,.3)}
+.btn-teal:hover{background:var(--teal-hover);transform:translateY(-2px);color:#0D3232}
+.btn-outline{background:transparent;color:var(--purple-accent);border:2px solid var(--purple-accent)}
+.btn-outline:hover{background:var(--purple-pale);transform:translateY(-1px)}
+.btn-purple{background:var(--purple-accent);color:white;box-shadow:0 4px 18px rgba(74,51,165,.35)}
+.btn-purple:hover{background:var(--purple);transform:translateY(-2px);color:white}
+.page-hero{background:linear-gradient(135deg,var(--purple),var(--purple-mid));color:var(--text-light-2);padding:4rem 4rem 5rem;text-align:center;position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:radial-gradient(ellipse at top,rgba(42,191,191,.06) 0%,transparent 50%);pointer-events:none}
+.ph-inner{max-width:800px;margin:0 auto;position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--font-head);font-size:.78rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--teal-light);background:rgba(42,191,191,.1);padding:.35rem .8rem;border-radius:var(--r-pill);margin-bottom:1rem}
+.page-hero h1{font-family:var(--font-head);font-size:clamp(2.2rem,4vw,3.2rem);font-weight:800;color:white;margin-bottom:.75rem;letter-spacing:-.02em}
+.page-hero h1 em{color:var(--gold);font-style:normal}
+.hero-sub{font-size:1.05rem;color:rgba(255,255,255,.75);line-height:1.7;margin-bottom:2rem;max-width:600px;margin-left:auto;margin-right:auto}
+.section-lg,.section-md{padding:4rem 4rem}
+.section-inner{max-width:1240px;margin:0 auto}
+.section-main{background:var(--bg-main)}
+footer{background:var(--bg-dark);color:var(--text-light);padding:4rem 4rem 2rem}
+.ft-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-bottom:2rem}
+.ft-col h4{font-family:var(--font-head);font-size:1rem;font-weight:700;color:var(--text-light);margin-bottom:1rem}
+.ft-col ul{list-style:none}
+.ft-col li{margin-bottom:.52rem}
+.ft-col a{color:rgba(255,255,255,.38);font-size:.82rem;transition:color .2s}
+.ft-col a:hover{color:var(--teal-light)}
+.ft-btm{max-width:1240px;margin:0 auto;border-top:1px solid rgba(255,255,255,.06);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+.ft-btm p{font-size:.74rem;color:rgba(255,255,255,.22)}
+@media(max-width:960px){
+  nav{padding:0 1.5rem}
+  .nav-links{display:none}
+  .page-hero{padding:3rem 1.5rem 3.5rem}
+  .section-lg,.section-md{padding-left:1.5rem;padding-right:1.5rem}
+  footer{padding:3rem 1.5rem 1.5rem}
+  .ft-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){.ft-grid{grid-template-columns:1fr}}
+</style>
+<style>
+.blog-post{max-width:800px;margin:0 auto}
+.post-header{text-align:center;margin-bottom:3rem}
+.post-meta{display:flex;justify-content:center;gap:2rem;margin-bottom:1.5rem;font-size:.85rem;color:var(--text-muted)}
+.post-content{line-height:1.8;font-size:1.05rem;margin-bottom:2rem}
+.post-content h2{font-family:var(--font-head);font-size:1.8rem;font-weight:700;color:var(--text-heading);margin:2rem 0 1rem}
+.post-content h3{font-family:var(--font-head);font-size:1.4rem;font-weight:600;color:var(--text-heading);margin:1.5rem 0 .8rem}
+.post-content p{margin-bottom:1.2rem}
+.post-content ul{margin-bottom:1.2rem;padding-left:1.5rem}
+.post-content li{margin-bottom:.5rem}
+.series-nav{display:flex;justify-content:space-between;margin:3rem 0 2rem}
+.series-nav a{font-family:var(--font-head);font-weight:600;color:var(--purple-accent);text-decoration:none;padding:.5rem 1rem;border:2px solid var(--purple-accent);border-radius:var(--r-md);transition:all .2s}
+.series-nav a:hover{background:var(--purple-accent);color:white}
+.worksheet-cta{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--r-lg);padding:2rem;text-align:center;margin:2rem 0}
+.worksheet-cta h3{font-family:var(--font-head);font-size:1.2rem;font-weight:700;color:var(--text-heading);margin-bottom:.5rem}
+.worksheet-cta p{margin-bottom:1.5rem;color:var(--text-muted)}
+</style>
+</head>
+<body>
+<div class="announce">✨ Free Resource: <a href="shop.html">ADHD-Friendly Weekly Planner — grab it free →</a></div>
+<nav id="nav">
+  <a href="index.html" class="nav-logo"><img src="purplelalu-logo-transparent.png" alt="PurpleLalu"></a>
+  <ul class="nav-links">
+    <li><a href="services.html">Services</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="course.html">Course</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="https://cal.com/purplelalu/systems-audit-clarity-session?overlayCalendar=true" target="_blank" rel="noopener" class="nav-cta">Book a Call</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="ph-inner">
+    <div class="eyebrow on-dark">Finally Focused Series</div>
+    <h1>Part 2: Auditing Your<br><em>Current Systems</em></h1>
+    <p class="hero-sub">How to evaluate what you have now and identify the gaps that are holding you back.</p>
+  </div>
+</div>
+
+<section class="section-lg section-main">
+  <div class="section-inner">
+    <article class="blog-post reveal">
+      <div class="post-header">
+        <div class="post-meta">
+          <span>ADHD &amp; Focus</span>
+          <span>7 min read</span>
+          <span>March 2026</span>
+        </div>
+      </div>
+
+      <div class="post-content">
+        <p>Before you can build better systems, you need to understand what's not working in your current setup. This audit will help you identify the specific pain points and gaps that are causing friction in your workflow.</p>
+
+        <h2>The 4 Areas to Audit</h2>
+        <p>Every productivity system has four core components that need to work together:</p>
+        <ul>
+          <li><strong>Capture</strong>: How you get tasks and ideas into your system</li>
+          <li><strong>Clarify</strong>: How you process and define what needs to be done</li>
+          <li><strong>Organize</strong>: How you store and categorize your information</li>
+          <li><strong>Review</strong>: How you check progress and adjust as needed</li>
+        </ul>
+
+        <h2>Questions to Ask Yourself</h2>
+        <p>For each area, ask these diagnostic questions:</p>
+        <h3>Capture</h3>
+        <ul>
+          <li>Do you have a reliable way to capture every task and idea?</li>
+          <li>Are you losing important items because you forget to write them down?</li>
+          <li>Is your capture method accessible from anywhere?</li>
+        </ul>
+
+        <div class="worksheet-cta">
+          <h3>Download the Systems Audit Worksheet</h3>
+          <p>Rate your current systems across all four areas and identify your biggest gaps.</p>
+          <a href="worksheets/finally-focused-part-2-worksheet.pdf" class="btn btn-teal">Get the Worksheet</a>
+        </div>
+
+        <h2>Common ADHD System Failures</h2>
+        <p>Watch for these red flags that indicate your system isn't ADHD-friendly:</p>
+        <ul>
+          <li>Too many steps to add a simple task</li>
+          <li>Overwhelming interfaces with too many options</li>
+          <li>Systems that require perfect maintenance</li>
+          <li>Lack of visual cues and reminders</li>
+        </ul>
+
+        <p>In Part 3, we'll start building the foundation of an ADHD-friendly system that actually works for your brain.</p>
+      </div>
+
+      <div class="series-nav">
+        <a href="blog-series-1.html">← Part 1: Why Systems Fail</a>
+        <a href="blog-series-3.html">Part 3: Building Your Foundation →</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-grid">
+    <div class="ft-col">
+      <h4>PurpleLalu</h4>
+      <ul>
+        <li><a href="about.html">About Sabrina</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="course.html">Finally Focused Course</a></li>
+        <li><a href="shop.html">Shop</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="shop.html#freebies">Free Worksheets</a></li>
+        <li><a href="shop.html#templates">Templates</a></li>
+        <li><a href="https://cal.com/purplelalu/systems-audit-clarity-session?overlayCalendar=true" target="_blank" rel="noopener">Book a Call</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="https://linkedin.com/in/sabrinamarie" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://twitter.com/purplelalu" target="_blank" rel="noopener">Twitter</a></li>
+        <li><a href="mailto:hello@purplelalu.com">Email</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Cookie Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-btm">
+    <p>&copy; 2026 PurpleLalu. All rights reserved.</p>
+    <p>Made with ❤️ for creative brains everywhere.</p>
+  </div>
+</footer>
+
+<script>
+  // Intersection Observer for reveal animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('nav');
+    if (window.scrollY > 50) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+  });
+</script>
+</body>
+</html>
+
+

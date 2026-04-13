@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>How to Create a Digital Product Without Overthinking It | PurpleLalu</title>
+</head>
+<body>
+
+<!-- Hero Section -->
+<div style="background: linear-gradient(135deg, #250537 0%, #401579 100%); color: #ffffff; padding: 3rem 2rem; text-align: center; margin-bottom: 2rem;">
+  <h1 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; margin: 0 0 1rem; line-height: 1.2;">How to Create a Digital Product Without Overthinking It</h1>
+  <a href="../worksheets/purplelalu-worksheet-bundle.html#tab3" style="display: inline-block; background: #0095b0; color: #ffffff; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 0.95rem; padding: 0.75rem 1.75rem; border-radius: 5px; text-decoration: none; letter-spacing: 0.03em; transition: background 0.2s ease;" onmouseover="this.style.background='#007a92'" onmouseout="this.style.background='#0095b0'">Get the Digital Product Build Worksheet →</a>
+</div>
+
+<!-- =============================================
+     PURPLELALU BLOG POST — SERIES PART 2
+     "How to Create a Digital Product (Without Overthinking It Into Oblivion)"
+
+     PASTE THIS INTO A WORDPRESS CUSTOM HTML BLOCK.
+
+     BRAND COLORS USED:
+       Deep purple:   #17142b
+       Mid purple:    #401579
+       Lavender:      #9d8dbd
+       Light lavender:#eae6f5
+       Teal accent:   #0095b0
+
+     TO-DO BEFORE PUBLISHING:
+       1. Replace href="#email-opt-in" with your actual email list opt-in URL
+       2. Replace href="/side-hustle-ideas-adhd" with your actual Part 1 slug
+       3. Confirm internal links (/services, /shop) match your WooCommerce slugs
+     ============================================= -->
+
+<style>
+  /* ---- Post wrapper ---- */
+  .pl-post {
+    font-family: 'Inter', sans-serif;
+    color: #17142b;
+    max-width: 780px;
+    margin: 0 auto;
+    line-height: 1.75;
+    font-size: 1.05rem;
+  }
+
+  /* ---- Typography ---- */
+  .pl-post h2 {
+    font-family: 'Playfair Display', serif;
+    color: #17142b;
+    font-size: 1.75rem;
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .pl-post h3 {
+    font-family: 'Playfair Display', serif;
+    color: #401579;
+    font-size: 1.3rem;
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .pl-post p {
+    margin-bottom: 1.25rem;
+  }
+
+  .pl-post a {
+    color: #0095b0;
+    text-decoration: underline;
+  }
+
+  .pl-post a:hover {
+    color: #401579;
+  }
+
+  /* ---- Series badge ---- */
+  .pl-series-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #eae6f5;
+    border: 1px solid #9d8dbd;
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #401579;
+    margin-bottom: 1.25rem;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.02em;
+  }
+
+  /* ---- Intro callout box ---- */
+  .pl-intro-box {
+    background-color: #eae6f5;
+    border-left: 5px solid #401579;
+    border-radius: 6px;
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0 2rem;
+    font-style: italic;
+    color: #250537;
+    font-size: 1.05rem;
+  }
+
+  /* ---- Section divider label ---- */
+  .pl-section-label {
+    display: inline-block;
+    background-color: #401579;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 3px;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ---- Product type tiles ---- */
+  .pl-category-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1.5rem 0 2rem;
+  }
+
+  @media (max-width: 600px) {
+    .pl-category-grid { grid-template-columns: 1fr; }
+  }
+
+  .pl-category-tile {
+    background: #eae6f5;
+    border-radius: 8px;
+    padding: 1.1rem 1.25rem;
+  }
+
+  .pl-category-tile .tile-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.4rem;
+    display: block;
+  }
+
+  .pl-category-tile strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    color: #17142b;
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .pl-category-tile p {
+    margin: 0 0 0.4rem;
+    font-size: 0.9rem;
+    color: #250537;
+  }
+
+  /* ---- Filter cards (steps) ---- */
+  .pl-filter-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 1.5rem 0 2rem;
+  }
+
+  .pl-filter-card {
+    background: #ffffff;
+    border: 1px solid #eae6f5;
+    border-left: 4px solid #9d8dbd;
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+  }
+
+  .pl-filter-card strong {
+    display: block;
+    color: #17142b;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .pl-filter-card p {
+    margin: 0;
+    color: #250537;
+    font-size: 0.97rem;
+  }
+
+  /* ---- Timeline / steps ---- */
+  .pl-timeline {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 2rem;
+    position: relative;
+  }
+
+  .pl-timeline::before {
+    content: '';
+    position: absolute;
+    left: 18px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #eae6f5;
+  }
+
+  .pl-timeline li {
+    position: relative;
+    padding: 0 0 1.25rem 50px;
+    margin: 0;
+  }
+
+  .pl-timeline li:last-child {
+    padding-bottom: 0;
+  }
+
+  .pl-timeline .tl-dot {
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 36px;
+    height: 36px;
+    background: #401579;
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.02em;
+    flex-shrink: 0;
+  }
+
+  .pl-timeline .tl-range {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: #17142b;
+    display: block;
+    font-size: 1rem;
+  }
+
+  .pl-timeline .tl-label {
+    font-weight: 600;
+    color: #401579;
+    font-size: 0.95rem;
+  }
+
+  .pl-timeline p {
+    margin: 0.25rem 0 0;
+    color: #250537;
+    font-size: 0.95rem;
+  }
+
+  .pl-timeline ul {
+    margin: 0.4rem 0 0;
+    padding-left: 1.15rem;
+    font-size: 0.93rem;
+    color: #250537;
+  }
+
+  .pl-timeline ul li {
+    margin-bottom: 0.25rem;
+  }
+
+  /* ---- Trap callouts ---- */
+  .pl-trap-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 1.5rem 0 2rem;
+  }
+
+  .pl-trap {
+    background: #fff8f8;
+    border: 1px solid #f0dde0;
+    border-left: 4px solid #c0445a;
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+  }
+
+  .pl-trap .trap-label {
+    font-weight: 700;
+    color: #c0445a;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  .pl-trap .trap-fix {
+    color: #17142b;
+    margin: 0.35rem 0 0;
+    font-size: 0.95rem;
+  }
+
+  .pl-trap .trap-fix strong {
+    color: #401579;
+  }
+
+  /* ---- Reality check two-col ---- */
+  .pl-reality {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1.25rem 0 2rem;
+  }
+
+  @media (max-width: 560px) {
+    .pl-reality { grid-template-columns: 1fr; }
+  }
+
+  .pl-reality-col {
+    background: #ECF1F1;
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+  }
+
+  .pl-reality-col.pl-reality-col--yes {
+    background: #eae6f5;
+    border-top: 3px solid #401579;
+  }
+
+  .pl-reality-col.pl-reality-col--no {
+    border-top: 3px solid #c0445a;
+  }
+
+  .pl-reality-col .col-title {
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.6rem;
+    display: block;
+    color: #17142b;
+  }
+
+  .pl-reality-col ul {
+    margin: 0;
+    padding-left: 1.15rem;
+    font-size: 0.93rem;
+    color: #250537;
+  }
+
+  .pl-reality-col ul li {
+    margin-bottom: 0.3rem;
+  }
+
+  /* ---- Launch checklist ---- */
+  .pl-checklist {
+    background: #eae6f5;
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin: 1.25rem 0 2rem;
+  }
+
+  .pl-checklist ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .pl-checklist ul li {
+    padding: 0.35rem 0;
+    font-size: 0.97rem;
+    color: #250537;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .pl-checklist ul li::before {
+    content: '✔';
+    color: #401579;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* ---- CTA block ---- */
+  .pl-cta {
+    background: linear-gradient(135deg, #250537 0%, #401579 100%);
+    border-radius: 10px;
+    padding: 2rem 2rem;
+    margin: 2.5rem 0 1rem;
+    text-align: center;
+    color: #ffffff;
+  }
+
+  .pl-cta h2 {
+    font-family: 'Playfair Display', serif;
+    color: #ffffff !important;
+    font-size: 1.55rem;
+    margin: 0 0 0.75rem;
+  }
+
+  .pl-cta p {
+    color: #eae6f5;
+    font-size: 0.98rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .pl-cta a.pl-btn {
+    display: inline-block;
+    background: #0095b0;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0.75rem 1.75rem;
+    border-radius: 5px;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: background 0.2s ease;
+  }
+
+  .pl-cta a.pl-btn:hover {
+    background: #007a92;
+    color: #ffffff;
+  }
+
+  .pl-cta .pl-cta-note {
+    display: block;
+    margin-top: 0.75rem;
+    font-size: 0.82rem;
+    color: #9d8dbd;
+  }
+
+  /* ---- Inline highlight text ---- */
+  .pl-highlight {
+    background: #eae6f5;
+    border-radius: 3px;
+    padding: 1px 5px;
+    color: #401579;
+    font-weight: 600;
+  }
+
+  /* ---- Emoji list styling ---- */
+  .pl-emoji-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0 1.25rem;
+  }
+
+  .pl-emoji-list li {
+    padding: 0.25rem 0;
+    font-size: 0.97rem;
+    color: #250537;
+  }
+
+  /* ---- Horizontal rule ---- */
+  .pl-divider {
+    border: none;
+    border-top: 2px solid #eae6f5;
+    margin: 2.5rem 0;
+  }
+
+  /* ---- Series nav link ---- */
+  .pl-series-nav {
+    background: #ECF1F1;
+    border-radius: 6px;
+    padding: 0.85rem 1.25rem;
+    font-size: 0.9rem;
+    color: #250537;
+    margin-bottom: 2rem;
+  }
+
+  .pl-series-nav a {
+    color: #0095b0;
+    font-weight: 600;
+  }
+</style>
+
+<article class="pl-post">
+
+  <!-- ===== SERIES BADGE ===== -->
+  <div class="pl-series-badge">
+    📦 Digital Hustle Jumpstart — Part 2 of 2
+  </div>
+
+  <!-- ===== SERIES NAV ===== -->
+  <div class="pl-series-nav">
+    📖 Just joining us? Start with <a href="/side-hustle-ideas-adhd">Part 1: How to Pick a Side Hustle You'll Actually Stick With →</a>
+    <!-- ⚠️ Replace /side-hustle-ideas-adhd with your actual Part 1 post slug -->
+  </div>
+
+  <!-- ===== INTRO ===== -->
+  <div class="pl-intro-box">
+    Because your brain will absolutely try to turn a $19 template into a NASA launch sequence
+  </div>
+
+  <p>If you're trying to figure out how to create a digital product, the hardest part usually isn't skill, knowledge, or effort.</p>
+
+  <p>It's the spiral.</p>
+
+  <p>You sit down to "make a simple template," and suddenly you're:</p>
+
+  <ul class="pl-emoji-list">
+    <li>🎨 Redesigning your entire brand identity</li>
+    <li>📖 Building a 12-page style guide no one asked for</li>
+    <li>🔍 Researching 17 platforms simultaneously</li>
+    <li>📺 Watching productivity videos instead of producing anything</li>
+    <li>😶 Questioning your life choices</li>
+    <li>🦙 Considering raising alpacas instead</li>
+  </ul>
+
+  <p>Congratulations. Your brain has activated <strong>Overthink Mode™.</strong></p>
+
+  <p>This post is your permission slip to build the smallest thing that solves a real problem — and ship it before your enthusiasm evaporates into the void where all your other great ideas live.</p>
+
+  <hr class="pl-divider" />
+
+  <!-- ===== WHAT COUNTS ===== -->
+  <span class="pl-section-label">First Things First</span>
+  <h2>What Counts as a Digital Product (Spoiler: Not Just Courses)</h2>
+
+  <p>A digital product is anything you create once and deliver electronically. Not everything needs to be a cinematic masterclass with background music and twelve camera angles.</p>
+
+  <div class="pl-category-grid">
+
+    <div class="pl-category-tile">
+      <span class="tile-icon">📋</span>
+      <strong>Templates</strong>
+      <p>Notion dashboards, spreadsheets, Canva designs, planners — anything people can plug their info into immediately.</p>
+    </div>
+
+    <div class="pl-category-tile">
+      <span class="tile-icon">✅</span>
+      <strong>Checklists</strong>
+      <p>Process guides people can follow step-by-step without having to think too hard. A gift to every overwhelmed brain.</p>
+    </div>
+
+    <div class="pl-category-tile">
+      <span class="tile-icon">📄</span>
+      <strong>Short Guides</strong>
+      <p>Focused "solve one problem" PDFs. Not War and Peace. One problem, one solution, done.</p>
+    </div>
+
+    <div class="pl-category-tile">
+      <span class="tile-icon">🧰</span>
+      <strong>Mini Toolkits</strong>
+      <p>Template + instructions + examples bundled together. Slightly fancier, still achievable in a week.</p>
+    </div>
+
+    <div class="pl-category-tile">
+      <span class="tile-icon">💬</span>
+      <strong>Swipe Files</strong>
+      <p>Scripts, emails, captions, prompts. If you've already figured out the words, let people buy that shortcut.</p>
+    </div>
+
+    <div class="pl-category-tile">
+      <span class="tile-icon">🦙</span>
+      <strong>Not Alpaca Farms</strong>
+      <p>Just checking. If it saves time, reduces confusion, or removes friction — people will pay for it. Humans adore shortcuts.</p>
+    </div>
+
+  </div>
+
+  <hr class="pl-divider" />
+
+  <!-- ===== SMALLEST SHIPPABLE PRODUCT ===== -->
+  <span class="pl-section-label">The Core Rule</span>
+  <h2>The "Smallest Shippable Product" Rule</h2>
+
+  <p>Your job is not to build <em>"the ultimate system for every possible scenario."</em> Your job is to deliver <span class="pl-highlight">one clear outcome.</span></p>
+
+  <p>Ask yourself: <em>What is the minimum someone needs to get a result?</em></p>
+
+  <div class="pl-reality">
+    <div class="pl-reality-col pl-reality-col--yes">
+      <span class="col-title">✅ Your V1 Needs</span>
+      <ul>
+        <li>To be functional</li>
+        <li>To be clear</li>
+        <li>To be deliverable</li>
+        <li>To be useful immediately</li>
+      </ul>
+    </div>
+    <div class="pl-reality-col pl-reality-col--no">
+      <span class="col-title">❌ Your V1 Does NOT Need</span>
+      <ul>
+        <li>A cinematic brand experience</li>
+        <li>A 47-step automation</li>
+        <li>A private members portal</li>
+        <li>Emotional closure</li>
+        <li>A foreword by a celebrity</li>
+      </ul>
+    </div>
+  </div>
+
+  <p>You can add bells and whistles later. First, make something that actually works.</p>
+
+  <hr class="pl-divider" />
+
+  <!-- ===== THE STEPS ===== -->
+  <span class="pl-section-label">The Process</span>
+  <h2>Five Steps to Build and Ship (Without Losing Your Mind)</h2>
+
+  <ul class="pl-timeline">
+
+    <li>
+      <div class="tl-dot">01</div>
+      <span class="tl-range">Step 1</span>
+      <span class="tl-label">Choose a Problem People Already Pay to Fix</span>
+      <p>Strong first products are urgent, easy to explain, narrow in scope, and genuinely pain-relieving. If someone can't understand the value in one sentence, they won't understand why they should buy it. Some examples that actually work:</p>
+      <ul>
+        <li>"Weekly CEO Review checklist for solopreneurs"</li>
+        <li>"Client onboarding email + dashboard kit"</li>
+        <li>"Simple content calendar template"</li>
+        <li>"Main Quest planning worksheet"</li>
+      </ul>
+    </li>
+
+    <li>
+      <div class="tl-dot">02</div>
+      <span class="tl-range">Step 2</span>
+      <span class="tl-label">Pick a Format That Won't Destroy You</span>
+      <p>Start with something you can build in days, not months. Templates, checklists, short guides, and mini bundles are your best starting formats. Save massive courses, complex apps, and multi-month builds for after you've survived your first launch. We're aiming for momentum, not martyrdom.</p>
+    </li>
+
+    <li>
+      <div class="tl-dot">03</div>
+      <span class="tl-range">Step 3</span>
+      <span class="tl-label">Build the Smallest Working Version</span>
+      <p>Think IKEA instructions, not Tolstoy. Your V1 only needs to solve the problem, be understandable, and deliver the promised outcome. <strong>Done &gt; perfect. Every single time.</strong></p>
+    </li>
+
+    <li>
+      <div class="tl-dot">04</div>
+      <span class="tl-range">Step 4</span>
+      <span class="tl-label">Follow a Simple Build Workflow</span>
+      <p>In order, and resist the urge to improvise chaos:</p>
+      <ul>
+        <li><strong>Outline the promise</strong> — what result does the buyer get?</li>
+        <li><strong>Draft the content</strong> — messy first pass allowed. Encouraged, even.</li>
+        <li><strong>Format it</strong> — pick ONE format (Notion, PDF, Canva, spreadsheet). Not five because you got excited.</li>
+        <li><strong>Add a quick-start guide</strong> — tell people exactly how to use the thing. You are not telepathic and neither are they.</li>
+        <li><strong>Set up delivery</strong> — download link, Notion duplicate link, or email delivery. If buyers can't access it easily, they will assume you ran away to start that alpaca farm.</li>
+      </ul>
+    </li>
+
+    <li>
+      <div class="tl-dot">05</div>
+      <span class="tl-range">Step 5</span>
+      <span class="tl-label">Validate Before You "Perfect"</span>
+      <p>You do not need strangers on the internet to crown your product worthy before you're allowed to sell it. Pick one validation method and go:</p>
+      <ul>
+        <li><strong>Beta offer</strong> — limited spots, lower price, feedback included</li>
+        <li><strong>Pre-sell</strong> — sell first, build immediately after (yes, this is legal)</li>
+        <li><strong>Soft launch</strong> — share with your email list and socials quietly</li>
+      </ul>
+    </li>
+
+  </ul>
+
+  <hr class="pl-divider" />
+
+  <!-- ===== TRAPS ===== -->
+  <span class="pl-section-label">Avoid These</span>
+  <h2>Common Traps (A Greatest Hits Album)</h2>
+
+  <div class="pl-trap-list">
+
+    <div class="pl-trap">
+      <span class="trap-label">🪤 Trap: Tool Rabbit Holes</span>
+      <p class="trap-fix">Researching platforms feels productive but produces exactly nothing. You have done extensive market research on six tools you will never use. <strong>Fix: Pick one tool. Finish there. Ship the thing.</strong></p>
+    </div>
+
+    <div class="pl-trap">
+      <span class="trap-label">🪤 Trap: Scope Creep</span>
+      <p class="trap-fix">"Oh, I'll just add one more feature…" Suddenly it's a 200-page monster with a dedicated FAQ section and a bonus module. <strong>Fix: Ship V1. Improve later. Version 2 exists for a reason.</strong></p>
+    </div>
+
+    <div class="pl-trap">
+      <span class="trap-label">🪤 Trap: Perfectionism in a Trenchcoat</span>
+      <p class="trap-fix">Fancy does not equal effective. Clear instructions beat aesthetic perfection every single time. Your beautifully branded PDF that no one can understand is not the goal. <strong>Fix: If it works and it's clear, it's ready.</strong></p>
+    </div>
+
+  </div>
+
+  <hr class="pl-divider" />
+
+  <!-- ===== LAUNCH CHECKLIST ===== -->
+  <span class="pl-section-label">The Launch</span>
+  <h2>Your Simple Launch Checklist</h2>
+
+  <p>You don't need a launch runway with fireworks, a countdown timer, and a coordinated social media campaign. You need five things:</p>
+
+  <div class="pl-checklist">
+    <ul>
+      <li>A clear promise (one sentence, what they get)</li>
+      <li>A working product (functional, tested, deliverable)</li>
+      <li>A way to buy (shop page, payment link, DM — pick one)</li>
+      <li>A way to deliver (automatic download, email, Notion link)</li>
+      <li>One place to announce it (email list, one social platform)</li>
+    </ul>
+  </div>
+
+  <p>That's it. Boring. Functional. Profitable.</p>
+
+  <hr class="pl-divider" />
+
+  <!-- ===== WRAP ===== -->
+  <span class="pl-section-label">Your Next Step</span>
+  <h2>Stop Decorating the Idea. Ship the Thing.</h2>
+
+  <p>Here's your entire action plan, condensed to four lines:</p>
+
+  <ul class="pl-emoji-list">
+    <li>👉 Pick one problem.</li>
+    <li>👉 Choose one format.</li>
+    <li>👉 Build the smallest useful version.</li>
+    <li>👉 Release it into the wild.</li>
+  </ul>
+
+  <p>You can improve a shipped product. You cannot improve an idea that lives in your head like a decorative houseplant — it just sits there looking nice and occasionally makes you feel guilty.</p>
+
+  <!-- ===== CTA ===== -->
+  <div class="pl-cta">
+    <h2>Get the Worksheets. Actually Use Them.</h2>
+    <p>The Main Quest Hustle Selector and Smallest Shippable Product Planner are coming — get on the list and you'll be the first to grab them. No fluff, no spam. Just tools that actually help.</p>
+    <!-- ⚠️ REPLACE href="#email-opt-in" WITH YOUR ACTUAL EMAIL LIST OPT-IN URL BEFORE PUBLISHING -->
+    <a href="#email-opt-in" class="pl-btn">Join the List + Get the Worksheets →</a>
+    <span class="pl-cta-note">Already know what you're building? → <a href="/shop" style="color:#eae6f5;">Browse PurpleLalu templates in the shop</a></span>
+  </div>
+
+</article>
+
+</body>
+</html>
+

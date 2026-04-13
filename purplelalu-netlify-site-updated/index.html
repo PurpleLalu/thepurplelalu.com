@@ -1,0 +1,1040 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PurpleLalu — Practical Systems for Creative Brains</title>
+<link rel="icon" type="image/png" href="purplelalu-favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pl-purple-main:#401579;
+  --pl-purple-accent:#9d8dbd;
+  --pl-purple-mid:#250537;
+  --pl-purple-soft:#9d8dbd;
+  --pl-purple-pale:#eeecf1;
+  --pl-purple-ghost:#f3f1f7;
+  --pl-teal:#0095b0;
+  --pl-teal-hover:#007f93;
+  --pl-teal-link:#008da0;
+  --pl-teal-light:#a5f1f4;
+  --pl-teal-pale:#daf5f6;
+  --pl-bg-main:#edf4f3;
+  --pl-bg-secondary:#eeecf1;
+  --pl-bg-alt1:#f4eff9;
+  --pl-bg-alt2:#e8f2f3;
+  --pl-bg-alt3:#eef1f7;
+  --pl-bg-dark:#250537;
+  --pl-bg-dark-2:#401579;
+  --pl-card-bg:#ffffff;
+  --pl-border:#d0c9dd;
+  --pl-card-border:#d8d0ea;
+  --pl-text-dark:#2B2340;
+  --pl-text-heading:#250537;
+  --pl-text-muted:#5e5b75;
+  --pl-text-light:#eae8f3;
+  --pl-text-light-2:#f8f7fc;
+  --pl-gold:#D4A844;
+  --font-head:'Playfair Display',serif;
+  --font-body:'Inter',sans-serif;
+  --r-sm:8px;--r-md:12px;--r-lg:18px;--r-xl:24px;--r-pill:100px;
+  --shadow-xs:0 2px 6px rgba(45,27,105,.06);
+  --shadow-sm:0 4px 12px rgba(45,27,105,.08);
+  --shadow-md:0 8px 28px rgba(45,27,105,.11);
+  --shadow-lg:0 16px 44px rgba(45,27,105,.14);
+  --shadow-xl:0 24px 60px rgba(45,27,105,.18);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--pl-bg-main);color:var(--pl-text-dark);overflow-x:hidden;line-height:1.6}
+h1,h2,h3,h4,h5,h6{font-family:var(--font-head);}
+a{text-decoration:none;color:var(--pl-teal);transition:color .2s}
+a:hover{color:var(--pl-teal-link)}
+img{max-width:100%;display:block}
+
+.announce{background:linear-gradient(90deg,var(--pl-purple-main),var(--pl-purple-mid));text-align:center;padding:.6rem 1.5rem;font-family:var(--font-head);font-size:.8rem;font-weight:500;color:rgba(230,225,245,.8)}
+.announce a{color:var(--pl-gold);font-weight:700;border-bottom:1px solid rgba(212,168,68,.35)}
+.announce a:hover{border-color:var(--pl-gold);color:var(--pl-gold)}
+
+nav{position:sticky;top:0;z-index:100;background:linear-gradient(180deg,var(--pl-purple-main),var(--pl-purple-mid));display:flex;align-items:center;justify-content:space-between;padding:0 4rem;height:80px;box-shadow:0 2px 20px rgba(0,0,0,.25);transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 4px 32px rgba(0,0,0,.35)}
+.nav-logo img{height:56px;width:auto;display:block}
+.nav-links{display:flex;align-items:center;gap:.1rem;list-style:none}
+.nav-links a{color:var(--pl-text-light);font-family:var(--font-head);font-size:.88rem;font-weight:500;padding:.45rem .95rem;border-radius:var(--r-sm);transition:background .2s,color .2s}
+.nav-links a:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav-cta{background:var(--pl-teal)!important;color:#0D3232!important;font-weight:700!important;padding:.5rem 1.4rem!important;border-radius:var(--r-md)!important;box-shadow:0 3px 14px rgba(42,191,191,.32)}
+.nav-cta:hover{background:var(--pl-teal-hover)!important;color:#0D3232!important;transform:translateY(-1px);box-shadow:0 6px 20px rgba(42,191,191,.4)!important}
+
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--font-head);font-weight:600;font-size:.95rem;padding:.8rem 1.85rem;border-radius:var(--r-md);cursor:pointer;transition:all .2s;border:none;text-decoration:none}
+.btn-primary{background:var(--pl-teal);color:#0D3232;box-shadow:0 4px 18px rgba(42,191,191,.3)}
+.btn-primary:hover{background:var(--pl-teal-hover);color:#0D3232;transform:translateY(-2px);box-shadow:0 8px 26px rgba(42,191,191,.4)}
+.btn-secondary{background:transparent;color:var(--pl-purple-accent);border:2px solid var(--pl-purple-accent)}
+.btn-secondary:hover{background:var(--pl-bg-secondary);color:var(--pl-purple-accent);transform:translateY(-1px)}
+.btn-light{background:rgba(255,255,255,.12);color:var(--pl-text-light-2);border:1.5px solid rgba(255,255,255,.18)}
+.btn-light:hover{background:rgba(255,255,255,.2);color:#fff;transform:translateY(-1px)}
+.btn-sm{font-size:.82rem;padding:.5rem 1.15rem}
+
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--font-head);font-size:.7rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--pl-teal);margin-bottom:.85rem}
+.eyebrow::before{content:'';width:22px;height:2px;background:var(--pl-teal);border-radius:2px}
+.eyebrow.light{color:var(--pl-teal-light)}
+.eyebrow.light::before{background:var(--pl-teal-light)}
+
+.hero{background:linear-gradient(160deg,rgba(64,21,121,.96) 0%,rgba(37,5,55,.95) 55%,rgba(40,12,80,.95) 100%),url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&q=80&auto=format&fit=crop') center/cover no-repeat;padding:7.5rem 4rem 8rem;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-15%;left:-8%;width:55%;height:140%;background:radial-gradient(ellipse,rgba(0,149,176,.08) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-25%;right:8%;width:50%;height:130%;background:radial-gradient(ellipse,rgba(157,141,189,.22) 0%,transparent 70%);pointer-events:none}
+.hero-left{max-width:760px;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
+.hero h1{font-family:var(--font-head);font-size:clamp(2.3rem,4.2vw,3.5rem);font-weight:800;line-height:1.1;color:var(--pl-text-light-2);margin-bottom:1.2rem;letter-spacing:-.025em}
+.hero h1 em{font-style:normal;color:#ffffff}
+.hero-sub{font-size:1.05rem;color:rgba(255,255,255,.78);line-height:1.78;margin-bottom:2.4rem;max-width:580px;text-align:center}
+.hero-actions{display:flex;gap:.9rem;flex-wrap:wrap;align-items:center;justify-content:center;margin-bottom:2.4rem}
+.hero-proof{display:flex;align-items:center;justify-content:center;gap:.8rem;font-size:.8rem;color:rgba(255,255,255,.48)}
+.proof-avatars{display:flex}
+.pa{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.15);margin-left:-6px;font-family:var(--font-head);font-size:.6rem;font-weight:700;display:flex;align-items:center;justify-content:center;color:#fff}
+.pa:first-child{margin-left:0}
+.pa1{background:var(--pl-purple-accent)}.pa2{background:var(--pl-teal);color:#0D3232}.pa3{background:var(--pl-gold);color:#2B1A00}.pa4{background:#4a5568}
+
+.hero-right{position:relative;z-index:1}
+.showcase{background:var(--pl-card-bg);border:1px solid var(--pl-card-border);border-radius:var(--r-xl);padding:2rem 2rem 1.75rem;box-shadow:var(--shadow-xl);position:relative}
+.showcase::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--pl-teal),var(--pl-purple-accent),var(--pl-teal));border-radius:var(--r-xl) var(--r-xl) 0 0}
+.sc-eye{font-family:var(--font-head);font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--pl-text-muted);margin-bottom:1.1rem}
+.sc-item{display:flex;align-items:center;gap:.95rem;padding:.8rem .9rem;border-radius:var(--r-md);border:1px solid transparent;transition:all .2s;text-decoration:none;color:inherit;margin-bottom:.35rem}
+.sc-item:last-of-type{margin-bottom:0}
+.sc-item:hover{background:var(--pl-purple-pale);border-color:rgba(74,51,165,.18);transform:translateX(3px)}
+.sc-icon{width:40px;height:40px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.sc-p{background:var(--pl-purple-pale)}.sc-t{background:var(--pl-teal-pale)}
+.sc-info{flex:1;min-width:0}
+.sc-name{font-family:var(--font-head);font-weight:600;font-size:.86rem;color:var(--pl-text-heading);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-type{font-size:.69rem;color:#9b93b0;margin-top:.08rem}
+.sc-price{font-family:var(--font-head);font-weight:700;font-size:.88rem;color:var(--pl-purple-accent);flex-shrink:0}
+.sc-free{background:var(--pl-teal);color:#0D3232;font-family:var(--font-head);font-size:.62rem;font-weight:800;padding:.18rem .55rem;border-radius:var(--r-pill);letter-spacing:.06em}
+.sc-div{height:1px;background:var(--pl-card-border);margin:1rem 0 .9rem}
+.sc-foot{display:flex;justify-content:space-between;align-items:center}
+.sc-browse{font-family:var(--font-head);font-size:.79rem;font-weight:600;color:var(--pl-purple-accent);display:inline-flex;align-items:center;gap:.35rem;transition:gap .2s}
+.sc-browse:hover{gap:.6rem;color:var(--pl-purple-accent)}
+.cpill{display:inline-flex;align-items:center;gap:.45rem;background:linear-gradient(135deg,var(--pl-purple-main),var(--pl-purple-mid));color:var(--pl-text-light);padding:.45rem .9rem;border-radius:var(--r-sm);font-family:var(--font-head);font-size:.73rem;font-weight:600;border:1px solid rgba(206,191,233,.18);transition:transform .2s;text-decoration:none}
+.cpill:hover{transform:translateY(-1px);color:var(--pl-text-light)}
+.cpill-badge{background:var(--pl-gold);color:#2B1A00;font-size:.57rem;font-weight:800;padding:.1rem .38rem;border-radius:3px;letter-spacing:.06em}
+
+.ticker{background:#261A52;overflow:hidden;padding:.9rem 0;white-space:nowrap;border-top:1px solid rgba(42,191,191,.25);border-bottom:1px solid rgba(42,191,191,.25);box-shadow:0 4px 20px rgba(0,0,0,.35);position:relative;z-index:2}
+.ticker-inner{display:inline-flex;animation:scroll 28s linear infinite}
+.ticker-inner span{color:rgba(220,212,240,.8);font-family:var(--font-head);font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:0 2.5rem}
+.tick-dot{color:rgba(122,222,219,.8);font-size:.55rem;vertical-align:middle}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.paths{background:var(--pl-bg-main);padding:5.5rem 4rem}
+.paths-inner{max-width:1240px;margin:0 auto}
+.s-intro{text-align:center;margin-bottom:3rem}
+.s-intro h2{font-family:var(--font-head);font-size:clamp(1.8rem,2.8vw,2.4rem);font-weight:800;color:var(--pl-text-heading);letter-spacing:-.025em;margin-bottom:.55rem}
+.s-intro p{color:var(--pl-text-muted);font-size:1rem;max-width:480px;margin:0 auto}
+.paths-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.path-card{background:var(--pl-card-bg);border:1px solid var(--pl-card-border);border-radius:var(--r-lg);padding:1.9rem 1.7rem;position:relative;overflow:hidden;transition:all .3s;text-decoration:none;color:inherit;display:block}
+.path-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--bar,var(--pl-teal));transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.path-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:rgba(42,191,191,.25)}
+.path-card:hover::before{transform:scaleX(1)}
+.path-icon{font-size:1.85rem;margin-bottom:.95rem;display:block}
+.path-card h3{font-family:var(--font-head);font-size:1rem;font-weight:700;color:var(--pl-text-heading);margin-bottom:.5rem}
+.path-card p{font-size:.83rem;color:var(--pl-text-muted);line-height:1.65;margin-bottom:1.1rem}
+.path-lnk{font-family:var(--font-head);font-size:.79rem;font-weight:700;color:var(--pl-teal);display:inline-flex;align-items:center;gap:.35rem;transition:gap .2s}
+.path-card:hover .path-lnk{gap:.6rem}
+
+.mission{background:linear-gradient(180deg,var(--pl-bg-dark),var(--pl-purple-mid));padding:6rem 4rem;text-align:center;position:relative;overflow:hidden}
+.mission::before{content:'';position:absolute;top:-25%;left:25%;width:50%;height:150%;background:radial-gradient(ellipse,rgba(42,191,191,.08) 0%,transparent 70%);pointer-events:none}
+.mission-inner{max-width:700px;margin:0 auto;position:relative;z-index:1}
+.mission h2{font-family:var(--font-head);font-size:clamp(2rem,3.8vw,3rem);font-weight:800;color:var(--pl-text-light-2);line-height:1.15;margin-bottom:1.4rem;letter-spacing:-.025em}
+.mission h2 em{font-style:normal;color:var(--pl-teal-light)}
+.mission p{font-size:1.02rem;color:rgba(255,255,255,.62);line-height:1.8;margin-bottom:.75rem}
+.mission-coda{font-family:var(--font-head);font-size:1rem;font-weight:600;color:var(--pl-teal-light);margin-top:1.5rem}
+
+.services{background:var(--pl-bg-secondary);padding:5.5rem 4rem}
+.cw{max-width:1240px;margin:0 auto}
+.s-hdr{margin-bottom:2.8rem}
+.s-hdr h2{font-family:var(--font-head);font-size:clamp(1.8rem,2.8vw,2.4rem);font-weight:800;color:var(--pl-text-heading);letter-spacing:-.025em;margin-bottom:.55rem}
+.s-hdr p{color:var(--pl-text-muted);font-size:.97rem;max-width:520px;line-height:1.72}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.svc{background:var(--pl-card-bg);border:1px solid var(--pl-card-border);border-radius:var(--r-lg);padding:2rem;transition:all .3s}
+.svc:hover{background:var(--pl-bg-main);box-shadow:var(--shadow-lg);transform:translateY(-4px);border-color:rgba(42,191,191,.22)}
+.svc-num{font-family:var(--font-head);font-size:.67rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--pl-teal);margin-bottom:.9rem;display:flex;align-items:center;gap:.5rem}
+.svc-num::before{content:'';width:18px;height:2px;background:var(--pl-teal);border-radius:2px}
+.svc h3{font-family:var(--font-head);font-size:1.08rem;font-weight:700;color:var(--pl-text-heading);margin-bottom:.6rem}
+.svc p{font-size:.84rem;color:var(--pl-text-muted);line-height:1.7;margin-bottom:1.2rem}
+.svc-checks{display:flex;flex-direction:column;gap:.45rem;margin-bottom:1.4rem}
+.svc-check{display:flex;align-items:center;gap:.6rem;font-size:.82rem;color:var(--pl-text-dark)}
+.svc-check::before{content:'✓';width:18px;height:18px;background:var(--pl-teal);color:#0D3232;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.58rem;font-weight:800;flex-shrink:0}
+.svc-lnk{font-family:var(--font-head);font-size:.8rem;font-weight:700;color:var(--pl-teal);display:inline-flex;align-items:center;gap:.35rem;transition:gap .2s,color .2s}
+.svc-lnk:hover{gap:.6rem;color:var(--pl-teal-link)}
+.ctr{text-align:center;margin-top:2.5rem}
+
+.products{background:var(--pl-bg-main);padding:5.5rem 4rem}
+.prod-hdr{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:1.8rem}
+.cb{background:linear-gradient(135deg,var(--pl-purple-main) 0%,var(--pl-purple-mid) 60%,#1a2a40 100%);border-radius:var(--r-lg);padding:2.4rem 3rem;display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center;position:relative;overflow:hidden;border:1px solid rgba(206,191,233,.1);margin-bottom:1.2rem}
+.cb::after{content:'';position:absolute;right:-5%;top:-30%;width:45%;height:160%;background:radial-gradient(ellipse,rgba(42,191,191,.1) 0%,transparent 70%);pointer-events:none}
+.cb-eye{font-family:var(--font-head);font-size:.67rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--pl-teal-light);margin-bottom:.6rem;display:flex;align-items:center;gap:.5rem}
+.cb-badge{background:var(--pl-gold);color:#2B1A00;font-size:.57rem;font-weight:800;padding:.1rem .4rem;border-radius:3px;letter-spacing:.06em}
+.cb h3{font-family:var(--font-head);font-size:1.42rem;font-weight:800;color:#fff;margin-bottom:.5rem}
+.cb p{color:rgba(255,255,255,.62);font-size:.87rem;line-height:1.72;max-width:480px;margin-bottom:1.4rem}
+.cb-stats{display:flex;gap:2rem}
+.cb-stat span:first-child{font-family:var(--font-head);font-size:1.35rem;font-weight:800;color:var(--pl-teal-light);display:block}
+.cb-stat span:last-child{font-size:.68rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em}
+.cb-right{display:flex;flex-direction:column;gap:.75rem;align-items:flex-end;position:relative;z-index:1;flex-shrink:0}
+.cb-price{text-align:right}
+.cb-price-lbl{font-size:.68rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:.1rem}
+.cb-price-num{font-family:var(--font-head);font-size:2rem;font-weight:800;color:#fff}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-bottom:1rem}
+.prod{background:var(--pl-card-bg);border:1px solid var(--pl-card-border);border-radius:var(--r-lg);overflow:hidden;transition:all .3s;box-shadow:var(--shadow-xs)}
+.prod:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:rgba(42,191,191,.22)}
+.prod-thumb{height:120px;display:flex;align-items:center;justify-content:center;font-size:2.4rem}
+.pt-p{background:linear-gradient(135deg,var(--pl-purple-main),var(--pl-purple-accent))}
+.pt-t{background:linear-gradient(135deg,#14878a,var(--pl-teal))}
+.pt-g{background:linear-gradient(135deg,#7A5710,var(--pl-gold))}
+.prod-body{padding:1.2rem}
+.prod-cat{font-family:var(--font-head);font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--pl-teal);margin-bottom:.3rem}
+.prod-body h4{font-family:var(--font-head);font-size:.89rem;font-weight:700;color:var(--pl-text-heading);line-height:1.3;margin-bottom:.4rem}
+.prod-body p{font-size:.78rem;color:var(--pl-text-muted);line-height:1.6;margin-bottom:.9rem}
+.prod-foot{display:flex;align-items:center;justify-content:space-between}
+.prod-price{font-family:var(--font-head);font-weight:700;font-size:.9rem;color:var(--pl-teal)}
+.prod-btn{background:var(--pl-teal-pale);color:var(--pl-teal);font-family:var(--font-head);font-size:.75rem;font-weight:700;padding:.36rem .8rem;border-radius:var(--r-sm);border:none;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block}
+.prod-btn:hover{background:var(--pl-teal);color:#0D3232}
+
+.freebie{background:linear-gradient(180deg,var(--pl-bg-dark),var(--pl-purple-mid));padding:5.5rem 4rem;position:relative;overflow:hidden}
+.freebie::before{content:'';position:absolute;bottom:-20%;right:5%;width:40%;height:120%;background:radial-gradient(ellipse,rgba(42,191,191,.07) 0%,transparent 70%);pointer-events:none}
+.freebie-inner{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;position:relative;z-index:1}
+.freebie h2{font-family:var(--font-head);font-size:clamp(1.8rem,2.8vw,2.4rem);font-weight:800;color:var(--pl-text-light-2);margin-bottom:.8rem;letter-spacing:-.025em;line-height:1.2}
+.freebie-sub{color:rgba(255,255,255,.6);line-height:1.78;font-size:.95rem;margin-bottom:1.6rem}
+.free-list{display:flex;flex-direction:column;gap:.6rem}
+.free-li{display:flex;align-items:center;gap:.75rem;font-family:var(--font-head);font-size:.86rem;font-weight:500;color:var(--pl-text-light-2)}
+.free-li::before{content:'✓';width:20px;height:20px;background:var(--pl-teal);color:#0D3232;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:800;flex-shrink:0}
+.freebie-box{background:var(--pl-card-bg);border-radius:var(--r-xl);padding:2.4rem;box-shadow:var(--shadow-xl);border:1px solid rgba(206,191,233,.12)}
+.freebie-box h3{font-family:var(--font-head);font-size:1.18rem;font-weight:800;color:var(--pl-text-heading);margin-bottom:.4rem}
+.freebie-box .fb-sub{font-size:.83rem;color:var(--pl-text-muted);margin-bottom:1.5rem;line-height:1.6}
+.free-note{font-size:.69rem;color:#b0a8c0;text-align:center;margin-top:1rem}
+
+.blog{background:var(--pl-bg-alt3);padding:5.5rem 4rem}
+.blog-hdr{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:2.4rem}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.blog-card{background:var(--pl-card-bg);border:1px solid var(--pl-card-border);border-radius:var(--r-lg);overflow:hidden;transition:all .3s;text-decoration:none;color:inherit;display:block;box-shadow:var(--shadow-xs)}
+.blog-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:rgba(42,191,191,.22)}
+.b-thumb{height:140px;display:flex;align-items:center;justify-content:center;font-size:2.8rem}
+.bt-p{background:var(--pl-purple-pale)}.bt-t{background:var(--pl-teal-pale)}
+.bt-d{background:linear-gradient(135deg,var(--pl-purple-main),var(--pl-purple-mid))}
+.blog-body{padding:1.35rem}
+.blog-cat{font-family:var(--font-head);font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--pl-teal);margin-bottom:.4rem}
+.blog-body h4{font-family:var(--font-head);font-size:.93rem;font-weight:700;color:var(--pl-text-heading);line-height:1.4;margin-bottom:.4rem}
+.blog-body p{font-size:.79rem;color:var(--pl-text-muted);line-height:1.6;margin-bottom:.85rem}
+.blog-meta{font-size:.72rem;color:#9b93b0}
+
+.about{background:var(--pl-bg-alt1);padding:5.5rem 4rem}
+.about-inner{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-vis{background:linear-gradient(135deg,var(--pl-purple-pale),var(--pl-teal-pale));border-radius:var(--r-xl);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:5rem;border:1px solid var(--pl-card-border);box-shadow:var(--shadow-md)}
+.about h2{font-family:var(--font-head);font-size:clamp(1.8rem,2.8vw,2.3rem);font-weight:800;color:var(--pl-text-heading);margin-bottom:.85rem;letter-spacing:-.025em;line-height:1.2}
+.about p{color:var(--pl-text-muted);line-height:1.76;font-size:.94rem;margin-bottom:.9rem}
+.vpills{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.1rem 0 1.9rem}
+.vp{background:var(--pl-card-bg);border:1px solid var(--pl-card-border);color:var(--pl-text-heading);font-family:var(--font-head);font-size:.75rem;font-weight:600;padding:.3rem .8rem;border-radius:var(--r-pill)}
+
+.cta-band{background:linear-gradient(180deg,var(--pl-bg-dark),var(--pl-purple-mid));padding:5rem 4rem;text-align:center;position:relative;overflow:hidden}
+.cta-band::before{content:'';position:absolute;top:-20%;left:30%;width:40%;height:140%;background:radial-gradient(ellipse,rgba(74,51,165,.18) 0%,transparent 70%);pointer-events:none}
+.cta-inner{max-width:640px;margin:0 auto;position:relative;z-index:1}
+.cta-band h2{font-family:var(--font-head);font-size:clamp(1.8rem,2.8vw,2.4rem);font-weight:800;color:var(--pl-text-light-2);margin-bottom:.75rem;letter-spacing:-.025em}
+.cta-band p{color:rgba(255,255,255,.6);font-size:1rem;line-height:1.72;margin-bottom:2rem}
+
+footer{background:var(--pl-bg-dark);padding:4rem 4rem 2rem;border-top:1px solid rgba(255,255,255,.05)}
+.ft-grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.ft-logo{height:44px;width:auto;margin-bottom:.65rem;filter:brightness(0) invert(1);opacity:.7}
+.ft-brand p{font-size:.83rem;line-height:1.76;color:rgba(255,255,255,.35);max-width:255px;margin-bottom:1.4rem}
+.ft-nl-lbl{font-family:var(--font-head);font-size:.67rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.32);display:block;margin-bottom:.5rem}
+.ft-nl{display:flex;gap:.4rem;margin-bottom:1.3rem}
+.ft-nl input{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-sm);color:#fff;font-family:var(--font-body);font-size:.79rem;padding:.48rem .78rem;outline:none;transition:border-color .2s}
+.ft-nl input::placeholder{color:rgba(255,255,255,.22)}
+.ft-nl input:focus{border-color:var(--pl-teal)}
+.ft-nl button{background:var(--pl-teal);color:#0D3232;border:none;border-radius:var(--r-sm);font-family:var(--font-head);font-weight:700;font-size:.75rem;padding:.48rem .85rem;cursor:pointer;transition:background .2s;white-space:nowrap}
+.ft-nl button:hover{background:var(--pl-teal-hover)}
+.ft-soc{display:flex;gap:.45rem}
+.soc{width:32px;height:32px;background:rgba(255,255,255,.05);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:.78rem;transition:background .2s;text-decoration:none;color:rgba(255,255,255,.4)}
+.soc:hover{background:var(--pl-teal);color:#0D3232}
+.ft-col h5{color:rgba(255,255,255,.72);font-family:var(--font-head);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.1rem}
+.ft-col ul{list-style:none}
+.ft-col li{margin-bottom:.52rem}
+.ft-col a{color:rgba(255,255,255,.37);font-size:.82rem;transition:color .2s}
+.ft-col a:hover{color:var(--pl-teal-light)}
+.ft-btm{max-width:1240px;margin:0 auto;border-top:1px solid rgba(255,255,255,.06);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+.ft-btm p{font-size:.74rem;color:rgba(255,255,255,.22)}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:1100px){
+  .paths-grid{grid-template-columns:repeat(2,1fr)}
+  .prod-grid{grid-template-columns:repeat(2,1fr)}
+  .cb{grid-template-columns:1fr;gap:1.5rem}
+  .cb-right{align-items:flex-start;flex-direction:row;flex-wrap:wrap}
+}
+@media(max-width:960px){
+  nav{padding:0 1.5rem}
+  .hero,.who,.paths,.services,.outcomes,.products,.why,.freebie,.blog,.about,.cta-band,footer{padding-left:1.5rem;padding-right:1.5rem}
+  .hero{padding:5rem 1.5rem 5.5rem}
+  .svc-grid,.blog-grid{grid-template-columns:1fr}
+  .prod-grid{grid-template-columns:1fr}
+  .who-grid,.out-grid,.why-grid{grid-template-columns:1fr!important}
+  .freebie-inner,.about-inner{grid-template-columns:1fr;gap:2.5rem}
+  .ft-grid{grid-template-columns:1fr 1fr}
+  .prob-grid{grid-template-columns:1fr 1fr!important}
+  .process-grid{grid-template-columns:1fr 1fr!important}
+  .faq-layout{grid-template-columns:1fr!important;gap:2.5rem!important}
+  .who-coda{flex-direction:column;gap:1.2rem}
+}
+@media(max-width:600px){
+  nav .nav-links{display:none}
+  .paths-grid{grid-template-columns:1fr}
+  .ft-grid{grid-template-columns:1fr}
+  .prob-grid{grid-template-columns:1fr!important}
+  .process-grid{grid-template-columns:1fr!important}
+}
+
+/* WHO THIS IS FOR */
+.who{background:var(--pl-bg-main);padding:5.5rem 4rem}
+.who-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;margin-top:2.8rem}
+.who-card{background:var(--pl-card-bg);border:1px solid var(--pl-card-border);border-radius:var(--r-lg);padding:1.8rem;display:flex;gap:1.1rem;align-items:flex-start;transition:all .3s}
+.who-card:hover{box-shadow:var(--shadow-md);border-color:rgba(42,191,191,.22);transform:translateY(-3px)}
+.who-check{width:26px;height:26px;background:var(--pl-teal);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:800;color:#0D3232;flex-shrink:0;margin-top:.15rem}
+.who-card h4{font-family:var(--font-head);font-size:.95rem;font-weight:700;color:var(--pl-text-heading);margin-bottom:.4rem}
+.who-card p{font-size:.82rem;color:var(--pl-text-muted);line-height:1.68}
+.who-coda{margin-top:2.8rem;background:linear-gradient(135deg,var(--pl-purple-main),var(--pl-purple-mid));border-radius:var(--r-lg);padding:1.8rem 2.4rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.who-coda p{font-family:var(--font-head);font-size:1rem;font-weight:600;color:var(--pl-text-light-2);max-width:560px;line-height:1.55}
+
+/* OUTCOMES */
+.outcomes{background:var(--pl-bg-alt2);padding:5.5rem 4rem}
+.out-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;margin-top:2.8rem}
+.out-card{background:var(--pl-card-bg);border:1px solid var(--pl-card-border);border-radius:var(--r-lg);padding:1.8rem;transition:all .3s}
+.out-card:hover{box-shadow:var(--shadow-md);border-color:rgba(42,191,191,.22);transform:translateY(-3px)}
+.out-icon{width:40px;height:40px;background:var(--pl-teal-pale);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:1rem}
+.out-card h4{font-family:var(--font-head);font-size:.97rem;font-weight:700;color:var(--pl-text-heading);margin-bottom:.4rem}
+.out-card p{font-size:.82rem;color:var(--pl-text-muted);line-height:1.68}
+.out-coda{margin-top:2.5rem;text-align:center;font-family:var(--font-head);font-size:.97rem;font-weight:600;color:var(--pl-text-heading)}
+.out-coda em{font-style:normal;color:var(--pl-teal)}
+
+/* WHY DIFFERENT */
+.why{background:var(--pl-bg-main);padding:5.5rem 4rem}
+.why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;margin-top:2.8rem}
+.why-card{background:var(--pl-card-bg);border:1px solid var(--pl-card-border);border-radius:var(--r-lg);padding:1.8rem;transition:all .3s;position:relative;overflow:hidden}
+.why-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:var(--pl-teal);transition:height .3s}
+.why-card:hover::before{height:100%}
+.why-card:hover{box-shadow:var(--shadow-md);transform:translateY(-3px)}
+.why-card h4{font-family:var(--font-head);font-size:.97rem;font-weight:700;color:var(--pl-text-heading);margin-bottom:.4rem}
+.why-card p{font-size:.82rem;color:var(--pl-text-muted);line-height:1.68}
+
+/* CARD BASE (used in problems section) */
+.card{background:var(--pl-card-bg);border:1px solid var(--pl-card-border);border-radius:var(--r-lg);padding:1.8rem;transition:all .3s}
+.card:hover{box-shadow:var(--shadow-md);transform:translateY(-3px)}
+
+</style>
+</head>
+
+<body>
+
+<div class="announce">✨ Free Resource: <form name="free-pack-signup" method="POST" data-netlify="true" style="display:inline"><input type="email" name="email" placeholder="Your email" required style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:4px;padding:.2rem .4rem;color:white;font-size:.8rem;margin-right:.5rem"><button type="submit" style="background:var(--pl-teal);color:#0D3232;border:none;border-radius:4px;padding:.2rem .6rem;font-size:.8rem;cursor:pointer">Get Free Pack</button></form></div>
+
+<nav id="nav">
+  <a href="index.html" class="nav-logo"><img src="purplelalu-logo-transparent.png" alt="PurpleLalu"></a>
+  <ul class="nav-links">
+    <li><a href="services.html">Services</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="course.html">Course</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html" class="nav-cta">Work With Me</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════════════════════════
+     1. HERO
+══════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="eyebrow light" style="justify-content:center">Practical Systems &middot; Creative Brains</div>
+    <h1>Stop Starting Over. Build Systems That Actually Stick.</h1>
+    <p class="hero-sub">Simple workflows, tools, and systems designed to help you stay consistent, follow through, and run your life or business without the chaos.</p>
+    <div class="hero-actions">
+      <a href="shop.html" class="btn btn-primary">Explore the Shop</a>
+      <a href="#freebies" class="btn btn-light">Grab a Free Resource</a>
+    </div>
+    <div class="hero-proof">
+      <div class="proof-avatars">
+        <div class="pa pa1">MR</div><div class="pa pa2">JK</div><div class="pa pa3">AT</div><div class="pa pa4">SL</div>
+      </div>
+      <span>Helping creators, solopreneurs, and service providers build systems that actually stick.</span>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>Notion Systems</span><span class="tick-dot">✦</span><span>Workflow Design</span><span class="tick-dot">✦</span><span>Operations Kits</span><span class="tick-dot">✦</span><span>Focus Strategies</span><span class="tick-dot">✦</span><span>SOP Templates</span><span class="tick-dot">✦</span><span>Content Planning</span><span class="tick-dot">✦</span><span>Business Operations</span><span class="tick-dot">✦</span><span>Finally Focused Course</span><span class="tick-dot">✦</span><span>Productivity Systems</span><span class="tick-dot">✦</span><span>Strategy Sessions</span><span class="tick-dot">✦</span>
+    <span>Notion Systems</span><span class="tick-dot">✦</span><span>Workflow Design</span><span class="tick-dot">✦</span><span>Operations Kits</span><span class="tick-dot">✦</span><span>Focus Strategies</span><span class="tick-dot">✦</span><span>SOP Templates</span><span class="tick-dot">✦</span><span>Content Planning</span><span class="tick-dot">✦</span><span>Business Operations</span><span class="tick-dot">✦</span><span>Finally Focused Course</span><span class="tick-dot">✦</span><span>Productivity Systems</span><span class="tick-dot">✦</span><span>Strategy Sessions</span><span class="tick-dot">✦</span>
+  </div>
+</div>
+
+<!-- FEATURED PRODUCTS STRIP -->
+<section style="background:#250537;padding:1.4rem 4rem;border-bottom:1px solid rgba(255,255,255,.08)">
+  <div style="max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:2.5rem;flex-wrap:wrap;justify-content:space-between">
+    <span style="font-family:var(--font-head);font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.28);white-space:nowrap">&#10022; Featured</span>
+    <div style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;flex:1;justify-content:center">
+      <a href="https://thepurplelalu.gumroad.com/l/operations-starter-kit" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:.6rem;text-decoration:none;padding:.45rem .9rem;border-radius:8px;border:1px solid rgba(255,255,255,.06);transition:border-color .2s;background:rgba(255,255,255,.03)" onmouseover="this.style.borderColor='rgba(0,149,176,.3)'" onmouseout="this.style.borderColor='rgba(255,255,255,.06)'">
+        <span style="font-size:.95rem">⚙️</span>
+        <div style="display:flex;flex-direction:column;gap:.1rem">
+          <span style="font-family:var(--font-head);font-size:.8rem;font-weight:600;color:rgba(255,255,255,.65)">Operations Starter Kit</span>
+          <span style="font-family:var(--font-head);font-size:.68rem;color:rgba(255,255,255,.35)">Get your business backend running smoothly.</span>
+        </div>
+        <span style="font-family:var(--font-head);font-size:.74rem;font-weight:700;color:var(--pl-teal-light)">$47</span>
+      </a>
+      <a href="https://thepurplelalu.gumroad.com/l/finally-focused-module-1" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:.6rem;text-decoration:none;padding:.45rem .9rem;border-radius:8px;border:1px solid rgba(255,255,255,.06);transition:border-color .2s;background:rgba(255,255,255,.03)" onmouseover="this.style.borderColor='rgba(0,149,176,.3)'" onmouseout="this.style.borderColor='rgba(255,255,255,.06)'">
+        <span style="font-size:.95rem">🧠</span>
+        <div style="display:flex;flex-direction:column;gap:.1rem">
+          <span style="font-family:var(--font-head);font-size:.8rem;font-weight:600;color:rgba(255,255,255,.65)">Finally Focused: Module 1</span>
+          <span style="font-family:var(--font-head);font-size:.68rem;color:rgba(255,255,255,.35)">Start building ADHD-friendly systems.</span>
+        </div>
+        <span style="font-family:var(--font-head);font-size:.74rem;font-weight:700;color:var(--pl-teal-light)">$17</span>
+      </a>
+      <a href="https://thepurplelalu.gumroad.com/l/small-business-starter-edition" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:.6rem;text-decoration:none;padding:.45rem .9rem;border-radius:8px;border:1px solid rgba(255,255,255,.06);transition:border-color .2s;background:rgba(255,255,255,.03)" onmouseover="this.style.borderColor='rgba(0,149,176,.3)'" onmouseout="this.style.borderColor='rgba(255,255,255,.06)'">
+        <span style="font-size:.95rem">💼</span>
+        <div style="display:flex;flex-direction:column;gap:.1rem">
+          <span style="font-family:var(--font-head);font-size:.8rem;font-weight:600;color:rgba(255,255,255,.65)">Small Business Starter Edition</span>
+          <span style="font-family:var(--font-head);font-size:.68rem;color:rgba(255,255,255,.35)">Operations kit for growing businesses.</span>
+        </div>
+        <span style="font-family:var(--font-head);font-size:.74rem;font-weight:700;color:var(--pl-teal-light)">$67</span>
+      </a>
+    </div>
+    <a href="shop.html" style="font-family:var(--font-head);font-size:.76rem;font-weight:600;color:rgba(42,191,191,.7);white-space:nowrap;text-decoration:none;transition:color .2s" onmouseover="this.style.color='var(--pl-teal)'" onmouseout="this.style.color='rgba(42,191,191,.7)'">Browse all &rarr;</a>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     2. WHO THIS IS FOR
+══════════════════════════════════ -->
+<section class="who">
+  <div class="cw">
+    <div class="s-hdr reveal">
+      <div class="eyebrow">Who PurpleLalu is for</div>
+      <h2>If any of this sounds like your daily reality, you're exactly who PurpleLalu was built for.</h2>
+    </div>
+    <div class="who-grid">
+      <div class="who-card reveal">
+        <div class="who-check">✓</div>
+        <div>
+          <h4>You're juggling too many tools</h4>
+          <p>Tasks, notes, and client work are scattered across multiple apps and nothing talks to each other.</p>
+        </div>
+      </div>
+      <div class="who-card reveal">
+        <div class="who-check">✓</div>
+        <div>
+          <h4>Your business lives inside your head</h4>
+          <p>Processes aren't documented, systems feel fragile, and things break when you're overwhelmed.</p>
+        </div>
+      </div>
+      <div class="who-card reveal">
+        <div class="who-check">✓</div>
+        <div>
+          <h4>Admin work is eating your day</h4>
+          <p>Emails, scheduling, follow-ups, and organizing tasks are pulling focus from the work that actually matters.</p>
+        </div>
+      </div>
+      <div class="who-card reveal">
+        <div class="who-check">✓</div>
+        <div>
+          <h4>You want better systems, not more productivity guilt</h4>
+          <p>You're tired of rigid advice that doesn't match how your brain actually works.</p>
+        </div>
+      </div>
+    </div>
+    <div class="who-coda reveal">
+      <p>PurpleLalu helps turn scattered workflows into simple systems that actually stick.</p>
+      <a href="contact.html" class="btn btn-primary">Let's Fix Your Workflow</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     3. COMMON PROBLEMS
+══════════════════════════════════ -->
+<section style="background:var(--pl-bg-alt1);padding:5.5rem 4rem">
+  <div class="cw">
+    <div class="reveal" style="margin-bottom:3rem">
+      <div class="eyebrow">Sound familiar?</div>
+      <h2 style="font-family:var(--font-head);font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;color:var(--pl-text-heading);letter-spacing:-.022em;margin-bottom:.55rem">These are the problems most clients come to me with.</h2>
+      <p style="color:var(--pl-text-muted);font-size:.97rem;max-width:520px;line-height:1.72">If any of these feel uncomfortably familiar, you're in the right place.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem" class="prob-grid">
+      <div class="card reveal" style="border-left:3px solid var(--pl-teal)">
+        <div style="font-size:1.5rem;margin-bottom:.75rem">😵‍💫</div>
+        <h4 style="font-family:var(--font-head);font-size:.95rem;font-weight:700;color:var(--pl-text-heading);margin-bottom:.45rem">"I have tasks scattered across 5 different apps and none of them talk to each other."</h4>
+        <p style="font-size:.82rem;color:var(--pl-text-muted);line-height:1.7">Fragmented systems create mental overhead. A single organized workflow hub fixes this.</p>
+      </div>
+      <div class="card reveal" style="border-left:3px solid var(--pl-teal)">
+        <div style="font-size:1.5rem;margin-bottom:.75rem">🔁</div>
+        <h4 style="font-family:var(--font-head);font-size:.95rem;font-weight:700;color:var(--pl-text-heading);margin-bottom:.45rem">"I spend more time managing my business than actually running it."</h4>
+        <p style="font-size:.82rem;color:var(--pl-text-muted);line-height:1.7">Admin work and repetitive tasks shouldn't eat your whole day. Systems and automation change that.</p>
+      </div>
+      <div class="card reveal" style="border-left:3px solid var(--pl-teal)">
+        <div style="font-size:1.5rem;margin-bottom:.75rem">📋</div>
+        <h4 style="font-family:var(--font-head);font-size:.95rem;font-weight:700;color:var(--pl-text-heading);margin-bottom:.45rem">"Nothing is documented. If I stopped working today, everything would fall apart."</h4>
+        <p style="font-size:.82rem;color:var(--pl-text-muted);line-height:1.7">SOPs and process documentation mean your business can run without you holding every piece in your head.</p>
+      </div>
+      <div class="card reveal" style="border-left:3px solid var(--pl-teal)">
+        <div style="font-size:1.5rem;margin-bottom:.75rem">🧠</div>
+        <h4 style="font-family:var(--font-head);font-size:.95rem;font-weight:700;color:var(--pl-text-heading);margin-bottom:.45rem">"I know what I need to do — I just can't get myself to start."</h4>
+        <p style="font-size:.82rem;color:var(--pl-text-muted);line-height:1.7">ADHD paralysis and task overwhelm are system problems, not willpower problems. The right structure removes the friction.</p>
+      </div>
+      <div class="card reveal" style="border-left:3px solid var(--pl-teal)">
+        <div style="font-size:1.5rem;margin-bottom:.75rem">📬</div>
+        <h4 style="font-family:var(--font-head);font-size:.95rem;font-weight:700;color:var(--pl-text-heading);margin-bottom:.45rem">"My inbox is a disaster and following up with clients feels like a part-time job."</h4>
+        <p style="font-size:.82rem;color:var(--pl-text-muted);line-height:1.7">Inbox management, client communication systems, and follow-up workflows can all be organized and largely automated.</p>
+      </div>
+      <div class="card reveal" style="border-left:3px solid var(--pl-teal)">
+        <div style="font-size:1.5rem;margin-bottom:.75rem">🌀</div>
+        <h4 style="font-family:var(--font-head);font-size:.95rem;font-weight:700;color:var(--pl-text-heading);margin-bottom:.45rem">"I've tried every productivity system. None of them stick."</h4>
+        <p style="font-size:.82rem;color:var(--pl-text-muted);line-height:1.7">Most systems are built for neurotypical brains in predictable environments. Systems built around <em>your</em> actual work style are different.</p>
+      </div>
+    </div>
+    <div class="reveal" style="text-align:center;margin-top:3rem">
+      <a href="contact.html" class="btn btn-primary">Let's Solve This &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     4. SERVICES
+══════════════════════════════════ -->
+<section class="services">
+  <div class="cw">
+    <div class="s-hdr reveal">
+      <div class="eyebrow">What we do</div>
+      <h2>Sessions Built Around Your Actual Business</h2>
+      <p>Focused strategy and implementation sessions — no retainers, no fluff, just clear outcomes and systems you can actually use.</p>
+    </div>
+    <div class="svc-grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="svc reveal">
+        <div class="svc-num">Service 01</div>
+        <h3>Systems Audit + Clarity Session</h3>
+        <p>If your business feels chaotic behind the scenes, this session will help you identify what's not working and what needs to change.</p>
+        <div class="svc-checks">
+          <div class="svc-check">Identify your biggest bottlenecks</div>
+          <div class="svc-check">Immediate wins you can implement now</div>
+          <div class="svc-check">A focused plan to move forward</div>
+        </div>
+        <div style="font-family:var(--font-head);font-size:.82rem;font-weight:700;color:var(--pl-teal);margin-bottom:.9rem">Investment: $97</div>
+        <a href="https://cal.com/purplelalu/systems-audit-clarity-session?overlayCalendar=true" target="_blank" class="svc-lnk">Book Now &rarr;</a>
+      </div>
+      <div class="svc reveal">
+        <div class="svc-num">Service 02</div>
+        <h3>Operations Reset Session</h3>
+        <p>If your day-to-day operations feel messy, reactive, or overwhelming, this session will help you reset and organize your core systems.</p>
+        <div class="svc-checks">
+          <div class="svc-check">Inbox and calendar organization</div>
+          <div class="svc-check">Client communication workflows</div>
+          <div class="svc-check">Task and workflow management</div>
+        </div>
+        <div style="font-family:var(--font-head);font-size:.82rem;font-weight:700;color:var(--pl-teal);margin-bottom:.9rem">Investment: $197</div>
+        <a href="https://cal.com/purplelalu/operations-reset-session?overlayCalendar=true" target="_blank" class="svc-lnk">Book Now &rarr;</a>
+      </div>
+      <div class="svc reveal">
+        <div class="svc-num">Service 03</div>
+        <h3>Workflow + SOP Design Session</h3>
+        <p>If your business relies too much on memory or constant decision-making, this session will help you create clear, repeatable systems.</p>
+        <div class="svc-checks">
+          <div class="svc-check">Process documentation</div>
+          <div class="svc-check">Delegation structure</div>
+          <div class="svc-check">Repeatable workflows</div>
+        </div>
+        <div style="font-family:var(--font-head);font-size:.82rem;font-weight:700;color:var(--pl-teal);margin-bottom:.9rem">Investment: $197</div>
+        <a href="https://cal.com/purplelalu/workflow-sop-design-session?overlayCalendar=true" target="_blank" class="svc-lnk">Book Now &rarr;</a>
+      </div>
+      <div class="svc reveal">
+        <div class="svc-num">Service 04</div>
+        <h3>Content + Visibility Strategy Session</h3>
+        <p>If you're showing up inconsistently online or unsure what to post, this session will give you a clear, simple strategy.</p>
+        <div class="svc-checks">
+          <div class="svc-check">Content direction and planning</div>
+          <div class="svc-check">Posting systems and consistency</div>
+          <div class="svc-check">SEO and profile optimization</div>
+        </div>
+        <div style="font-family:var(--font-head);font-size:.82rem;font-weight:700;color:var(--pl-teal);margin-bottom:.9rem">Investment: $127</div>
+        <a href="https://cal.com/purplelalu/content-visibility-strategy-session?overlayCalendar=true" target="_blank" class="svc-lnk">Book Now &rarr;</a>
+      </div>
+      <div class="svc reveal">
+        <div class="svc-num">Service 05</div>
+        <h3>Guided Focus Session</h3>
+        <p>Struggling to start, stay focused, or finish what you already know how to do? This session gives you a calm, judgment-free space to actually get things done.</p>
+        <div class="svc-checks">
+          <div class="svc-check">Start tasks without overthinking</div>
+          <div class="svc-check">Stay focused without spiraling</div>
+          <div class="svc-check">Real-time accountability support</div>
+        </div>
+        <div style="font-family:var(--font-head);font-size:.82rem;font-weight:700;color:var(--pl-teal);margin-bottom:.9rem">Investment: $29</div>
+        <a href="https://cal.com/purplelalu/guided-focus-session-for-adhd-overwhelmed-creators?overlayCalendar=true" target="_blank" class="svc-lnk">Book Now &rarr;</a>
+      </div>
+    </div>
+    <div class="ctr reveal"><a href="services.html" class="btn btn-secondary">View All Services &rarr;</a></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     5. WHAT CLIENTS WALK AWAY WITH
+══════════════════════════════════ -->
+<section class="outcomes">
+  <div class="cw">
+    <div class="s-hdr reveal">
+      <div class="eyebrow">The results</div>
+      <h2>What Clients Walk Away With</h2>
+      <p>Working together isn't about adding more tools. It's about building systems that make your work easier every single day.</p>
+    </div>
+    <div class="out-grid">
+      <div class="out-card reveal">
+        <div class="out-icon">🗂️</div>
+        <h4>One clear system for your work</h4>
+        <p>Tasks, planning, and processes organized in one place — instead of scattered across apps, sticky notes, and memory.</p>
+      </div>
+      <div class="out-card reveal">
+        <div class="out-icon">📄</div>
+        <h4>Documented workflows</h4>
+        <p>Processes that run smoothly even when you're not thinking about them. Your business stops living inside your head.</p>
+      </div>
+      <div class="out-card reveal">
+        <div class="out-icon">🧘</div>
+        <h4>Less daily mental overhead</h4>
+        <p>You stop wondering what you forgot or where things are hiding. Your systems handle the remembering.</p>
+      </div>
+      <div class="out-card reveal">
+        <div class="out-icon">📈</div>
+        <h4>A business that runs more smoothly</h4>
+        <p>Instead of constantly patching chaos, your operations have structure that scales with you.</p>
+      </div>
+    </div>
+    <div class="out-coda reveal">Better systems don't just save time. They give you <em>clarity and breathing room.</em></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     6. DIGITAL PRODUCTS
+══════════════════════════════════ -->
+<section class="products">
+  <div class="cw">
+    <div class="prod-hdr reveal">
+      <div>
+        <div class="eyebrow">Digital Products</div>
+        <h2>Tools that help you get your work and life together</h2>
+        <p>Start with templates and systems designed for overwhelmed brains. No fluff, no filler — just practical tools you'll actually use.</p>
+      </div>
+      <a href="shop.html" class="btn btn-secondary btn-sm" style="flex-shrink:0">Shop All Products</a>
+    </div>
+    <div class="cb reveal">
+      <div>
+        <div class="cb-eye"><span>New Course</span><span class="cb-badge">AVAILABLE NOW</span></div>
+        <h3>Finally Focused</h3>
+        <p style="font-family:var(--font-head);font-size:.78rem;color:var(--pl-teal-light);font-weight:600;margin-bottom:.3rem;letter-spacing:.03em">6 modules built for ADHD brains — practical strategies that work with how your mind actually works.</p>
+        <p>From understanding your brain to building your personalized ADHD life plan. No "just try harder." Just real systems that actually fit.</p>
+        <div class="cb-stats">
+          <div class="cb-stat"><span>6</span><span>Modules</span></div>
+          <div class="cb-stat"><span>$17</span><span>Per Module</span></div>
+          <div class="cb-stat"><span>$67</span><span>Full Course</span></div>
+        </div>
+      </div>
+      <div class="cb-right">
+        <div class="cb-price"><span class="cb-price-lbl">Starting from</span><span class="cb-price-num">$17</span></div>
+        <a href="course.html" class="btn btn-primary">Explore the Course</a>
+      </div>
+    </div>
+    <div class="prod-grid">
+      <div class="prod reveal">
+        <div class="prod-thumb pt-p">⚙️</div>
+        <div class="prod-body">
+          <div class="prod-cat">Notion Template</div>
+          <h4>Operations Starter Kit</h4>
+          <p>Get your business backend running smoothly. The universal kit with everything you need to organize your operations from day one.</p>
+          <div class="prod-foot"><span class="prod-price">$47</span><a href="https://thepurplelalu.gumroad.com/l/operations-starter-kit" target="_blank" rel="noopener noreferrer" class="prod-btn">Get it &rarr;</a></div>
+        </div>
+      </div>
+      <div class="prod reveal">
+        <div class="prod-thumb pt-t">💼</div>
+        <div class="prod-body">
+          <div class="prod-cat">Notion Template</div>
+          <h4>Freelancer Edition — Operations Kit</h4>
+          <p>Everything in the starter kit plus freelance-specific systems for client management, proposals, and project tracking.</p>
+          <div class="prod-foot"><span class="prod-price">$27</span><a href="https://thepurplelalulife.gumroad.com" target="_blank" rel="noopener noreferrer" class="prod-btn">Shop it on Gumroad &rarr;</a></div>
+        </div>
+      </div>
+      <div class="prod reveal">
+        <div class="prod-thumb pt-g">🏢</div>
+        <div class="prod-body">
+          <div class="prod-cat">Notion Template</div>
+          <h4>Small Business Edition — Operations Kit</h4>
+          <p>Built for small business owners — includes team workflows, SOPs, and operational systems designed to scale with you.</p>
+          <div class="prod-foot"><span class="prod-price">$37</span><a href="https://thepurplelalulife.gumroad.com" target="_blank" rel="noopener noreferrer" class="prod-btn">Shop it on Gumroad &rarr;</a></div>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--pl-text-muted);font-size:.82rem;margin-top:1.2rem">
+      See all products including the <a href="shop.html" style="color:var(--pl-teal);font-weight:600">Complete Bundle ($67) and more &rarr;</a>
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     7. PROCESS / WORKING TOGETHER
+══════════════════════════════════ -->
+<section style="background:linear-gradient(180deg,var(--pl-bg-dark),var(--pl-purple-mid));padding:5.5rem 4rem;position:relative;overflow:hidden">
+  <div style="position:absolute;top:-20%;left:20%;width:60%;height:140%;background:radial-gradient(ellipse,rgba(42,191,191,.06) 0%,transparent 70%);pointer-events:none"></div>
+  <div class="cw" style="position:relative;z-index:1">
+    <div class="reveal" style="margin-bottom:3.5rem;text-align:center">
+      <div class="eyebrow light">The process</div>
+      <h2 style="font-family:var(--font-head);font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;color:var(--pl-text-light-2);letter-spacing:-.022em;margin-bottom:.6rem">What Working Together Looks Like</h2>
+      <p style="color:rgba(255,255,255,.6);font-size:.97rem;max-width:560px;line-height:1.78;margin:0 auto">Simple, straightforward, and built around your actual work — not a rigid framework.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem" class="process-grid">
+      <div class="reveal" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:2rem;position:relative">
+        <div style="width:44px;height:44px;background:var(--pl-teal);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1.1rem">🔍</div>
+        <div style="font-family:var(--font-head);font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--pl-teal-light);margin-bottom:.45rem">Step 01</div>
+        <h4 style="font-family:var(--font-head);font-size:1rem;font-weight:700;color:white;margin-bottom:.55rem">Discovery</h4>
+        <p style="font-size:.82rem;color:rgba(255,255,255,.55);line-height:1.72">We review your workflows, tools, and daily tasks to identify bottlenecks and chaos.</p>
+      </div>
+      <div class="reveal" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:2rem">
+        <div style="width:44px;height:44px;background:var(--pl-teal);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1.1rem">🗺️</div>
+        <div style="font-family:var(--font-head);font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--pl-teal-light);margin-bottom:.45rem">Step 02</div>
+        <h4 style="font-family:var(--font-head);font-size:1rem;font-weight:700;color:white;margin-bottom:.55rem">Workflow Mapping</h4>
+        <p style="font-size:.82rem;color:rgba(255,255,255,.55);line-height:1.72">We design a simpler system that organizes tasks, processes, and automation.</p>
+      </div>
+      <div class="reveal" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:2rem">
+        <div style="width:44px;height:44px;background:var(--pl-teal);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1.1rem">⚙️</div>
+        <div style="font-family:var(--font-head);font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--pl-teal-light);margin-bottom:.45rem">Step 03</div>
+        <h4 style="font-family:var(--font-head);font-size:1rem;font-weight:700;color:white;margin-bottom:.55rem">Implementation</h4>
+        <p style="font-size:.82rem;color:rgba(255,255,255,.55);line-height:1.72">Your workflows are built and organized so everything works together.</p>
+      </div>
+      <div class="reveal" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:2rem">
+        <div style="width:44px;height:44px;background:var(--pl-teal);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1.1rem">🤝</div>
+        <div style="font-family:var(--font-head);font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--pl-teal-light);margin-bottom:.45rem">Step 04</div>
+        <h4 style="font-family:var(--font-head);font-size:1rem;font-weight:700;color:white;margin-bottom:.55rem">Support</h4>
+        <p style="font-size:.82rem;color:rgba(255,255,255,.55);line-height:1.72">Optional ongoing support to keep systems clean and running smoothly.</p>
+      </div>
+    </div>
+    <div class="reveal" style="margin-top:3rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:var(--r-lg);padding:2rem 2.5rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;text-align:left">
+      <div>
+        <p style="font-family:var(--font-head);font-size:1.05rem;font-weight:700;color:var(--pl-text-light-2);margin-bottom:.3rem">Ready to get started?</p>
+        <p style="font-size:.87rem;color:rgba(255,255,255,.5);line-height:1.65">Every engagement starts with a simple conversation about what's not working.</p>
+      </div>
+      <div style="display:flex;gap:.9rem;flex-wrap:wrap">
+        <a href="contact.html" class="btn btn-primary">Start a Conversation</a>
+        <a href="services.html" class="btn btn-light">See All Services</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     8. WHY PURPLELALU IS DIFFERENT
+══════════════════════════════════ -->
+<section class="why">
+  <div class="cw">
+    <div class="s-hdr reveal">
+      <div class="eyebrow">Why work with PurpleLalu</div>
+      <h2>Systems Built for Real Workflows</h2>
+      <p>Not theoretical productivity frameworks. Everything is designed around how your work actually happens.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <h4>Tools that fit your brain</h4>
+        <p>Some clients use Notion. Others use ClickUp, Google tools, or something else entirely. The goal is simplicity and sustainability — not tool loyalty.</p>
+      </div>
+      <div class="why-card reveal">
+        <h4>Designed for overwhelmed humans</h4>
+        <p>Many systems fail because they assume perfect discipline. PurpleLalu systems are built to survive messy real life — because that's what real life actually is.</p>
+      </div>
+      <div class="why-card reveal">
+        <h4>Practical support, not productivity hype</h4>
+        <p>No guru routines. No "just wake up at 5am" advice. Just practical systems that make your actual day easier.</p>
+      </div>
+      <div class="why-card reveal">
+        <h4>Tested inside a real business first</h4>
+        <p>Every system and tool shared through PurpleLalu has been tested inside the business first. If it doesn't work in practice, it doesn't get recommended.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     9. FREE RESOURCE / LEAD MAGNET
+══════════════════════════════════ -->
+<section class="freebie" id="freebies">
+  <div class="freebie-inner">
+    <div class="reveal">
+      <div class="eyebrow light">Free resources</div>
+      <h2>Start with something free</h2>
+      <p class="freebie-sub">Get the "I Tried My Best" Productivity Pack — free tools for real, imperfect humans.</p>
+      <div class="free-list">
+        <div class="free-li">Productivity templates and checklists</div>
+        <div class="free-li">ADHD-friendly task management</div>
+        <div class="free-li">Workflow starters for overwhelmed brains</div>
+      </div>
+    </div>
+    <div class="freebie-box reveal">
+      <h3>Get the free "I Tried My Best" Pack 🎁</h3>
+      <p class="fb-sub">Productivity tools for real, imperfect humans. Enter your email to get instant access.</p>
+      <form name="free-pack-signup" method="POST" data-netlify="true" style="margin-top:1.2rem">
+        <input type="email" name="email" placeholder="Your email" required style="width:100%;padding:.5rem;border-radius:6px;border:1px solid rgba(0,0,0,.1);background:white;color:#333;font-size:.9rem;margin-bottom:.75rem">
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Get Free Pack &rarr;</button>
+      </form>
+      <p class="free-note" style="margin-top:1.2rem">Want more tools? Check out the full <a href="shop.html" style="color:var(--pl-teal)">resources page &rarr;</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     10. BLOG
+══════════════════════════════════ -->
+<section class="blog">
+  <div class="cw">
+    <div class="blog-hdr reveal">
+      <div>
+        <div class="eyebrow">From the blog</div>
+        <h2>Notes, systems, and smarter ways to work</h2>
+        <p>Real experiments, workflow systems, and productivity ideas for overwhelmed creators.</p>
+      </div>
+      <a href="blog.html" class="btn btn-secondary btn-sm" style="flex-shrink:0">Visit the Blog</a>
+    </div>
+    <div class="blog-grid">
+      <a href="blog.html" class="blog-card reveal">
+        <div class="b-thumb bt-p">📖</div>
+        <div class="blog-body">
+          <div class="blog-cat">Productivity</div>
+          <h4>The Morning Routine Myth: Why Productivity Isn't One-Size-Fits-All</h4>
+          <p>Stop forcing yourself into routines built for neurotypical brains. Here's what actually works.</p>
+          <span class="blog-meta">5 min read</span>
+        </div>
+      </a>
+      <a href="blog.html" class="blog-card reveal">
+        <div class="b-thumb bt-t">🔧</div>
+        <div class="blog-body">
+          <div class="blog-cat">Notion &amp; Tools</div>
+          <h4>How to Build a Second Brain You'll Actually Use in 30 Days</h4>
+          <p>The problem isn't the tool. It's the setup. A step-by-step guide to building it right.</p>
+          <span class="blog-meta">7 min read</span>
+        </div>
+      </a>
+      <a href="blog.html" class="blog-card reveal">
+        <div class="b-thumb bt-d" style="color:rgba(255,255,255,.8)">🧠</div>
+        <div class="blog-body">
+          <div class="blog-cat">ADHD &amp; Focus</div>
+          <h4>Why Your ADHD Brain Isn't Broken — Your System Is</h4>
+          <p>The uncomfortable truth about productivity advice and frameworks that fit neurodivergent minds.</p>
+          <span class="blog-meta">6 min read</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     11. ABOUT
+══════════════════════════════════ -->
+<section class="about">
+  <div class="about-inner">
+    <div class="about-vis reveal">🧠</div>
+    <div class="reveal">
+      <div class="eyebrow">About PurpleLalu</div>
+      <h2>Hi, I'm the brain behind PurpleLalu</h2>
+      <p>I'm building PurpleLalu as a creative business rooted in better systems, useful tools, and honest learning in public. Part digital product studio, part workflow playground, part "there has to be a better way than this."</p>
+      <p>The goal is simple: help creative people work with more clarity and less chaos. I test every system and tool I share inside my own business first — if it doesn't hold up in real life, it doesn't make the cut.</p>
+      <div class="vpills">
+        <span class="vp">Clarity over chaos</span>
+        <span class="vp">Practical creativity</span>
+        <span class="vp">Honest learning</span>
+        <span class="vp">Useful systems</span>
+        <span class="vp">Sustainable progress</span>
+      </div>
+      <a href="about.html" class="btn btn-secondary">Read More About PurpleLalu</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     12. CTA
+══════════════════════════════════ -->
+<section class="cta-band">
+  <div class="cta-inner reveal">
+    <div class="eyebrow light">Let's work together</div>
+    <h2>Need help getting your systems under control?</h2>
+    <p>Whether you need workflow setup, support behind the scenes, or someone to help turn the chaos into something usable — let's talk.</p>
+    <a href="contact.html" class="btn btn-primary">Start a Conversation</a>
+    <div style="margin-top:2rem;text-align:center">
+      <p style="color:rgba(255,255,255,.8);font-size:.9rem;margin-bottom:1rem">Or grab a free ADHD-friendly planner to get started:</p>
+      <form name="free-planner-signup" method="POST" data-netlify="true" style="display:flex;gap:.5rem;max-width:400px;margin:0 auto;justify-content:center">
+        <input type="email" name="email" placeholder="Your email" required style="flex:1;padding:.5rem;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:white;font-size:.9rem">
+        <button type="submit" class="btn btn-light" style="padding:.5rem 1rem;font-size:.9rem">Get Free Planner</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     13. FAQ
+══════════════════════════════════ -->
+<section style="background:var(--pl-bg-main);padding:5.5rem 4rem">
+  <div class="cw">
+    <div style="display:grid;grid-template-columns:1fr 2fr;gap:5rem;align-items:start" class="faq-layout">
+      <div class="reveal">
+        <div class="eyebrow">Questions</div>
+        <h2 style="font-family:var(--font-head);font-size:clamp(1.8rem,2.8vw,2.3rem);font-weight:800;color:var(--pl-text-heading);letter-spacing:-.022em;line-height:1.2;margin-bottom:1rem">Everything you need to know before reaching out — or just scrolling.</h2>
+        <p style="color:var(--pl-text-muted);font-size:.9rem;line-height:1.75;margin-bottom:2rem">Still have a question that isn't here? Feel free to reach out directly.</p>
+        <a href="contact.html" class="btn btn-secondary">Ask a Question</a>
+      </div>
+      <div class="reveal" style="display:flex;flex-direction:column;gap:.6rem">
+
+        <div class="faq-hp" style="background:var(--pl-card-bg);border:1px solid var(--pl-card-border);border-radius:12px;overflow:hidden">
+          <button class="faq-hp-btn" style="width:100%;text-align:left;background:none;border:none;padding:1.2rem 1.5rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem">
+            <span style="font-family:var(--font-head);font-size:.9rem;font-weight:700;color:var(--pl-text-heading)">What is PurpleLalu and what does it offer?</span>
+            <span class="faq-hp-icon" style="color:var(--pl-teal);font-size:1.1rem;flex-shrink:0;transition:transform .2s">+</span>
+          </button>
+          <div class="faq-hp-body" style="display:none;padding:0 1.5rem 1.2rem;font-size:.84rem;color:var(--pl-text-muted);line-height:1.75">PurpleLalu helps entrepreneurs simplify their work with workflow systems, done-for-you setups, virtual assistant support, and digital products — all designed around how real creative brains actually work.</div>
+        </div>
+
+        <div class="faq-hp" style="background:var(--pl-card-bg);border:1px solid var(--pl-card-border);border-radius:12px;overflow:hidden">
+          <button class="faq-hp-btn" style="width:100%;text-align:left;background:none;border:none;padding:1.2rem 1.5rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem">
+            <span style="font-family:var(--font-head);font-size:.9rem;font-weight:700;color:var(--pl-text-heading)">What types of clients do you typically work with?</span>
+            <span class="faq-hp-icon" style="color:var(--pl-teal);font-size:1.1rem;flex-shrink:0;transition:transform .2s">+</span>
+          </button>
+          <div class="faq-hp-body" style="display:none;padding:0 1.5rem 1.2rem;font-size:.84rem;color:var(--pl-text-muted);line-height:1.75">Most clients are entrepreneurs, small business owners, creators, and professionals who feel overwhelmed by their daily operations. If your systems feel messy, your tasks are scattered, or you're spending too much time on admin instead of growing — PurpleLalu can help.</div>
+        </div>
+
+        <div class="faq-hp" style="background:var(--pl-card-bg);border:1px solid var(--pl-card-border);border-radius:12px;overflow:hidden">
+          <button class="faq-hp-btn" style="width:100%;text-align:left;background:none;border:none;padding:1.2rem 1.5rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem">
+            <span style="font-family:var(--font-head);font-size:.9rem;font-weight:700;color:var(--pl-text-heading)">What kinds of workflow systems can you help set up?</span>
+            <span class="faq-hp-icon" style="color:var(--pl-teal);font-size:1.1rem;flex-shrink:0;transition:transform .2s">+</span>
+          </button>
+          <div class="faq-hp-body" style="display:none;padding:0 1.5rem 1.2rem;font-size:.84rem;color:var(--pl-text-muted);line-height:1.75">Task and project management systems, process documentation and SOPs, workflow mapping, productivity dashboards, and automation for repetitive tasks. The goal is always to make your daily work simpler and easier to maintain.</div>
+        </div>
+
+        <div class="faq-hp" style="background:var(--pl-card-bg);border:1px solid var(--pl-card-border);border-radius:12px;overflow:hidden">
+          <button class="faq-hp-btn" style="width:100%;text-align:left;background:none;border:none;padding:1.2rem 1.5rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem">
+            <span style="font-family:var(--font-head);font-size:.9rem;font-weight:700;color:var(--pl-text-heading)">Do you offer ongoing virtual assistant support?</span>
+            <span class="faq-hp-icon" style="color:var(--pl-teal);font-size:1.1rem;flex-shrink:0;transition:transform .2s">+</span>
+          </button>
+          <div class="faq-hp-body" style="display:none;padding:0 1.5rem 1.2rem;font-size:.84rem;color:var(--pl-text-muted);line-height:1.75">Yes. In addition to workflow setup, PurpleLalu can provide ongoing operational support depending on availability — including inbox management, task organization, documentation updates, system maintenance, and general admin support.</div>
+        </div>
+
+        <div class="faq-hp" style="background:var(--pl-card-bg);border:1px solid var(--pl-card-border);border-radius:12px;overflow:hidden">
+          <button class="faq-hp-btn" style="width:100%;text-align:left;background:none;border:none;padding:1.2rem 1.5rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem">
+            <span style="font-family:var(--font-head);font-size:.9rem;font-weight:700;color:var(--pl-text-heading)">What tools and platforms do you work with?</span>
+            <span class="faq-hp-icon" style="color:var(--pl-teal);font-size:1.1rem;flex-shrink:0;transition:transform .2s">+</span>
+          </button>
+          <div class="faq-hp-body" style="display:none;padding:0 1.5rem 1.2rem;font-size:.84rem;color:var(--pl-text-muted);line-height:1.75">Notion, Google Workspace, ClickUp, scheduling platforms, and automation tools are common. The focus is always on tools that are simple, sustainable, and easy for clients to maintain long term — not the trendiest stack.</div>
+        </div>
+
+        <div class="faq-hp" style="background:var(--pl-card-bg);border:1px solid var(--pl-card-border);border-radius:12px;overflow:hidden">
+          <button class="faq-hp-btn" style="width:100%;text-align:left;background:none;border:none;padding:1.2rem 1.5rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem">
+            <span style="font-family:var(--font-head);font-size:.9rem;font-weight:700;color:var(--pl-text-heading)">Are your services customized?</span>
+            <span class="faq-hp-icon" style="color:var(--pl-teal);font-size:1.1rem;flex-shrink:0;transition:transform .2s">+</span>
+          </button>
+          <div class="faq-hp-body" style="display:none;padding:0 1.5rem 1.2rem;font-size:.84rem;color:var(--pl-text-muted);line-height:1.75">Yes. Every client's workflow is different, so services are tailored to your specific business. The goal is to create systems that actually work for your daily operations — not a one-size-fits-all structure forced onto your reality.</div>
+        </div>
+
+        <div class="faq-hp" style="background:var(--pl-card-bg);border:1px solid var(--pl-card-border);border-radius:12px;overflow:hidden">
+          <button class="faq-hp-btn" style="width:100%;text-align:left;background:none;border:none;padding:1.2rem 1.5rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem">
+            <span style="font-family:var(--font-head);font-size:.9rem;font-weight:700;color:var(--pl-text-heading)">How long does it take to implement workflow systems?</span>
+            <span class="faq-hp-icon" style="color:var(--pl-teal);font-size:1.1rem;flex-shrink:0;transition:transform .2s">+</span>
+          </button>
+          <div class="faq-hp-body" style="display:none;padding:0 1.5rem 1.2rem;font-size:.84rem;color:var(--pl-text-muted);line-height:1.75">It depends on the complexity of your existing setup. Smaller workflow improvements can often be implemented quickly, while larger operational restructuring takes additional planning time. The focus is always on building systems that will remain useful long after the setup is done.</div>
+        </div>
+
+        <div class="faq-hp" style="background:var(--pl-card-bg);border:1px solid var(--pl-card-border);border-radius:12px;overflow:hidden">
+          <button class="faq-hp-btn" style="width:100%;text-align:left;background:none;border:none;padding:1.2rem 1.5rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem">
+            <span style="font-family:var(--font-head);font-size:.9rem;font-weight:700;color:var(--pl-text-heading)">Do you also sell digital products?</span>
+            <span class="faq-hp-icon" style="color:var(--pl-teal);font-size:1.1rem;flex-shrink:0;transition:transform .2s">+</span>
+          </button>
+          <div class="faq-hp-body" style="display:none;padding:0 1.5rem 1.2rem;font-size:.84rem;color:var(--pl-text-muted);line-height:1.75">Yes. PurpleLalu offers productivity tools, templates, and digital resources designed to help entrepreneurs stay organized independently. Available in the <a href="shop.html" style="color:var(--pl-teal)">shop</a> — they can be used alongside services or completely on their own.</div>
+        </div>
+
+        <div class="faq-hp" style="background:var(--pl-card-bg);border:1px solid var(--pl-card-border);border-radius:12px;overflow:hidden">
+          <button class="faq-hp-btn" style="width:100%;text-align:left;background:none;border:none;padding:1.2rem 1.5rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem">
+            <span style="font-family:var(--font-head);font-size:.9rem;font-weight:700;color:var(--pl-text-heading)">Where are your services available?</span>
+            <span class="faq-hp-icon" style="color:var(--pl-teal);font-size:1.1rem;flex-shrink:0;transition:transform .2s">+</span>
+          </button>
+          <div class="faq-hp-body" style="display:none;padding:0 1.5rem 1.2rem;font-size:.84rem;color:var(--pl-text-muted);line-height:1.75">PurpleLalu provides remote virtual assistant and workflow support — clients can work from anywhere.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     14. FOOTER
+══════════════════════════════════ -->
+<footer>
+  <div class="ft-grid">
+    <div class="ft-brand">
+      <img src="purplelalu-logo.png" alt="PurpleLalu" class="ft-logo">
+      <p>Productivity systems & workflow support for entrepreneurs who want clarity without the overwhelm.</p>
+      <div class="ft-nl-lbl">Stay in the loop</div>
+      <form class="ft-nl" name="newsletter-signup" method="POST" data-netlify="true">
+        <input type="email" name="email" placeholder="Your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+    <div class="ft-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="https://cal.com/purplelalu/systems-audit-clarity-session?overlayCalendar=true" target="_blank">Systems Audit</a></li>
+        <li><a href="https://cal.com/purplelalu/operations-reset-session?overlayCalendar=true" target="_blank">Operations Reset</a></li>
+        <li><a href="https://cal.com/purplelalu/workflow-sop-design-session?overlayCalendar=true" target="_blank">Workflow + SOP Design</a></li>
+        <li><a href="https://cal.com/purplelalu/content-visibility-strategy-session?overlayCalendar=true" target="_blank">Content Strategy</a></li>
+        <li><a href="https://cal.com/purplelalu/guided-focus-session-for-adhd-overwhelmed-creators?overlayCalendar=true" target="_blank">Guided Focus</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h5>Resources</h5>
+      <ul>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="shop.html">Free Resources</a></li>
+        <li><a href="course.html">Finally Focused Course</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h5>Connect</h5>
+      <ul>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="https://cal.com/purplelalu/systems-audit-clarity-session?overlayCalendar=true" target="_blank">Book a Call</a></li>
+        <li><a href="https://linkedin.com/in/purplelalu" target="_blank">LinkedIn</a></li>
+        <li><a href="https://twitter.com/purplelalu" target="_blank">X</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-btm">
+    <p>&copy; 2024 PurpleLalu. All rights reserved.</p>
+    <div class="ft-soc">
+      <a href="https://linkedin.com/in/purplelalu" class="soc" target="_blank">in</a>
+      <a href="https://twitter.com/purplelalu" class="soc" target="_blank">𝕏</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.faq-hp-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item=btn.parentElement;
+    const body=item.querySelector('.faq-hp-body');
+    const icon=item.querySelector('.faq-hp-icon');
+    const isOpen=body.style.display==='block';
+    document.querySelectorAll('.faq-hp-body').forEach(b=>b.style.display='none');
+    document.querySelectorAll('.faq-hp-icon').forEach(i=>{i.textContent='+';i.style.transform='rotate(0deg)'});
+    if(!isOpen){body.style.display='block';icon.textContent='×';icon.style.transform='rotate(0deg)'}
+  });
+});
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+const obs=new IntersectionObserver((e)=>e.forEach((r,i)=>{if(r.isIntersecting){setTimeout(()=>{r.target.classList.add('visible');obs.unobserve(r.target);},(i%4)*85)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+</script>
+</body>
+</html>
+
+
